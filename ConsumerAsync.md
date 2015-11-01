@@ -20,16 +20,16 @@ using (var schedulerContainer = new SchedulerContainer())
         	scheduler.Configuration.MaximumThreads = 8;
             scheduler.Configuration.MinimumThreads = 0;
         	var factory = schedulerContainer.CreateTaskFactory(scheduler);
-                using (var queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
+            using (var queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
+            {
+            	using (
+                var queue = queueContainer.CreateConsumerQueueScheduler(queueName, connectionString, factory)
+                 )
                 {
-                	using (
-                	var queue = queueContainer.CreateConsumerQueueScheduler(queueName, connectionString, factory)
-                            )
-                        {
-                            queue.Start<SimpleMessage>(Handle);
-                            Console.WriteLine("Processing messages - press any key to stop");
-                            Console.ReadKey((true));
-                        }
+                	queue.Start<SimpleMessage>(Handle);
+                    Console.WriteLine("Processing messages - press any key to stop");
+                    Console.ReadKey((true));
+               }
  		}
 	}
 }
