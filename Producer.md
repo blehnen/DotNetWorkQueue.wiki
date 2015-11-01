@@ -2,6 +2,24 @@
 
 The message can be any serializable class. Messages can be sent in a few different ways.
 
+##### Creating the queue 
+
+Creating the queue is pretty straightforward. You'll need to specify the transport you want to use.
+
+```csharp
+using (var queueContainer = new QueueContainer<InitModule>())
+{
+	using (var queue = queueContainer.CreateProducer<YourMessageClass>(queueName, connectionString))
+	{
+		...
+	}
+}
+```
+
+If you dispose of the container, all queues created from the container will be disposed as well. If you will be sending many messages over time, you should hang on to the container/queues instead of constantly creating them.
+
+The send commands are thread safe.
+
 ##### A single message with no additional message metadata
 
 ```csharp
@@ -32,8 +50,8 @@ All methods return the result of the operation. This includes the following:
 
 - A boolean indicating if an error occurred
 - An exception containing the error, if an error occurred.
-- Information about the sent message
-	-The Message ID
+- Information about the sent message, assuming no errors
+	-The message ID
     -The correlation ID
 
 Methods that take in a collection of messages return a collection of results. The collection contains a boolean named 'HasErrors' that will indicate if any result failed.
