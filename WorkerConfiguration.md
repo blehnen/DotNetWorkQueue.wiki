@@ -11,7 +11,7 @@ The worker count property sets how many threads are used to de-queue and process
 queue.Configuration.Worker.WorkerCount = 4;
 ```
 
-You can tell the queue to use a single worker to poll the transport for new work. The other workers will be worken up when work is found.
+You can tell the queue to use a single worker to poll the transport for new work. The other workers will be worker up when work is found.
 
 NOTE: This setting has not or little affect on transports that don't require polling. For instance, the Redis transport notifies workers of new work without using polling.
 

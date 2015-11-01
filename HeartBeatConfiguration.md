@@ -2,7 +2,7 @@
 
 The heart beat configuration controls how often heartbeats are issued, and how long before a record is considered to be outside of the heartbeat window.
 
-The interval controls how often the heartbeat will be updated, inside of the hearbest time. A value of 2 is usaually acceptable here.
+The interval controls how often the heartbeat will be updated, inside of the heartbeats time. A value of 2 is usually acceptable here.
 
 ```csharp
 queue.Configuration.HeartBeat.Interval = 2;
