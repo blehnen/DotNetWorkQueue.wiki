@@ -22,13 +22,13 @@ The send commands are thread safe.
 
 Messages can be sent in a few different ways.
 
-##### A single message with no additional message metadata
+###### A single message with no additional message metadata
 
 ```csharp
 var result = queue.Send(new SimpleMessage {Message = "Hello World"});
 ```
 
-##### A single message with additional metadata, such as a message delay
+###### A single message with additional metadata, such as a message delay
 
 ```csharp
 var data = new AdditionalMessageData();
@@ -36,13 +36,13 @@ data.SetDelay(TimeSpan.FromMinutes(1));
 var result = queue.Send(new SimpleMessage {Message = "Hello World"}, data);
 ```
 
-##### A collection of messages with or without additional metadata. Note that this operation is not necessarily atomic
+###### A collection of messages with or without additional metadata. Note that this operation is not necessarily atomic
 
 ```csharp
 var result = queue.Send(messageList);
 ```
 
-##### All of the above commands have async methods as well
+###### All of the above commands have async methods as well
 
 ```csharp
 var result = await queue.SendAsync(new SimpleMessage {Message = "Hello World"});
