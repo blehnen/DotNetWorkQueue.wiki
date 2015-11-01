@@ -55,7 +55,7 @@ private void Handle(IReceivedMessage<SimpleMessage> m, IWorkerNotification n)
     CreateRpcModuleIfNeeded(connection.QueueName, connection.ConnectionString);
 
     //send the response
-    RpcQueues[connection.QueueName].Send(new SimpleResponse {Message = DateTime.UtcNow.ToString(System.Globalization.CultureInfo.InvariantCulture) },
+   var result = RpcQueues[connection.QueueName].Send(new SimpleResponse {Message = DateTime.UtcNow.ToString(System.Globalization.CultureInfo.InvariantCulture) },
     RpcQueues[connection.QueueName].CreateResponse(message.MessageId, timeOut));
 }
 
@@ -76,6 +76,12 @@ private void Dispose(bool disposing)
     RpcQueues.Clear();
     _queueContainer.Dispose();
 }
+```
+
+You may also send the response via async
+```csharp
+var result = await RpcQueues[connection.QueueName].SendAsync(new SimpleResponse {Message = DateTime.UtcNow.ToString(System.Globalization.CultureInfo.InvariantCulture) },
+    RpcQueues[connection.QueueName].CreateResponse(message.MessageId, timeOut));
 ```
 
 You may use a default scheduler and factory by not passing one to the creation logic. However, this means you will be unable to change their configuration. It also means you won't be able to re-use the scheduler with multiple queues.

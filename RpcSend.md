@@ -1,6 +1,6 @@
 #### Sending a message and receiving a response
 
-It's possible to use the work queue to perform remote procedure calls. Performance varies; generally speaking, you would be better off using a messaging system that supports this pattern.  However, if you need this ability, the work queue does support it.
+It's possible to use the work queue to perform remote procedure calls. Performance varies; generally speaking, you would be better off using a messaging system that explictly supports this pattern. However, if you need this ability, the work queue does support it.
 
 Here is an example of how to send a request using the SQL server transport. In order for a reply to be received, an [RpcConsumer](https://github.com/blehnen/DotNetWorkQueue/wiki/RpcConsumer) must be running as well.
 
@@ -41,6 +41,11 @@ using (var queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
 }
 ```
 
+You may also send the request via async
+```csharp
+var response = await rpcSend.SendAsync(new SimpleMessage(), TimeSpan.FromSeconds(5));
+```
+
 ##### Stopping the queue
 
 To stop the queue, call dispose on it.
@@ -49,4 +54,4 @@ To stop the queue, call dispose on it.
 queue.Dispose();
 ```
 
-Dispose is blocking operation.
+Dispose is a blocking operation.
