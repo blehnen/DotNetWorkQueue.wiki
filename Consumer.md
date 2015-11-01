@@ -17,13 +17,13 @@ using (var queueContainer = new QueueContainer<QueueInit>())
 	using (var queue = queueContainer.CreateConsumer(queueName, connectionString))
     {
     	queue.Configuration.Worker.WorkerCount = 4;
-		queue.Start<SimpleMessage>(HandleMessages);
+		queue.Start<SimpleMessage>(Handle);
 		Console.WriteLine("Processing messages - press any key to stop");
         Console.ReadKey((true));
     }
 }
 
-private void HandleMessages(IReceivedMessage<SimpleMessage> m, IWorkerNotification n)
+private void Handle(IReceivedMessage<SimpleMessage> m, IWorkerNotification n)
 {
 	//processing logic goes here
 }

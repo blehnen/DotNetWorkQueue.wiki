@@ -26,7 +26,7 @@ using (var schedulerContainer = new SchedulerContainer())
                 	var queue = queueContainer.CreateConsumerQueueScheduler(queueName, connectionString, factory)
                             )
                         {
-                            queue.Start<SimpleMessage>(HandleMessages);
+                            queue.Start<SimpleMessage>(Handle);
                             Console.WriteLine("Processing messages - press any key to stop");
                             Console.ReadKey((true));
                         }
@@ -34,7 +34,7 @@ using (var schedulerContainer = new SchedulerContainer())
 	}
 }
 
-private void HandleMessages(IReceivedMessage<SimpleMessage> m, IWorkerNotification n)
+private void Handle(IReceivedMessage<SimpleMessage> m, IWorkerNotification n)
 {
 	//processing logic goes here
 }
