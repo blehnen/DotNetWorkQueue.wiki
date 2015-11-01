@@ -1,8 +1,8 @@
 #### Producing messages
 
-The message can be any serializable class. Messages can be sent in a few different ways.
+The message can be any serializable class.
 
-##### Creating the queue 
+##### Creating the queue
 
 Creating the queue is pretty straightforward. You'll need to specify the transport you want to use.
 
@@ -19,6 +19,8 @@ using (var queueContainer = new QueueContainer<InitModule>())
 If you dispose of the container, all queues created from the container will be disposed as well. If you will be sending many messages over time, you should hang on to the container/queues instead of constantly creating them.
 
 The send commands are thread safe.
+
+Messages can be sent in a few different ways.
 
 ##### A single message with no additional message metadata
 
