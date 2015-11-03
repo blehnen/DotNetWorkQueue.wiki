@@ -25,3 +25,22 @@ The Delayed processing monintor time setting controls how often the script that 
 ```csharp
 queue.Configuration.Options().DelayedProcessingMonitorTime = TimeSpan.FromSeconds(1);
 ```
+
+The redis transport supports a few different ways to obtain the current time
+
+- From the local machine
+
+The current clock on the machine running the queue will be used to obtain the current time. This should only be used if all machines accessing a queue have in-sync clocks.
+
+- Redis server
+
+From the redis server itself. If using clustering, all machines in the cluster should have in-sync clocks.
+
+- NTP client
+
+A NTP client can be used. While this can be a little slow to obtain the time, it provides the safest option if syncing the clients or redis server is not an option.
+
+```csharp
+queue.Configuration.Options().TimeServer = TimeLocations.RedisServer;
+```
+
