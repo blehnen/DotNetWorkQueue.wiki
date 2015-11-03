@@ -41,6 +41,6 @@ From the redis server itself. If using clustering, all machines in the cluster s
 A NTP client can be used. While this can be a little slow to obtain the time, it provides the safest option if syncing the clients or redis server is not an option.
 
 ```csharp
-queue.Configuration.Options().TimeServer = TimeLocations.RedisServer;
+queue.Configuration.Options().TimeServer = TimeLocations.SntpServer;
 ```
 
