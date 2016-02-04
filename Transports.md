@@ -14,11 +14,9 @@ No idea if this will work on the windows version; needs to be tested still to fi
 
 #####Potential future transports
 
-* [LMDB](http://symas.com/mdb/)
+* [SQLite](http://www.sqlite.org/)
 
-Was able to get a producer/consumer up and running; however, running into numerous issues. The queue requires writes in order to de-queue; LMDB works best with write-once, read-many. The queue however needs to write-many, read-once, write- more. That's not working out so well so far.
-
-Will need to consider another canidate for a presient, but serverless transport. SQLite may be an option, but last I checked, write transactions block all other transaction; that won't perform well.  However, for an 'offline' queue, that might be acceptable.
+Basic work has been started on a SQLite transport. Consuming and producing messages with multiple readers/writers is working. A fair amount of work remains to get this into a state that is ready for release.
 
 * [NSQ](http://nsq.io/)
 
