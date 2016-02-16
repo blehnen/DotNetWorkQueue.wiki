@@ -32,7 +32,7 @@ using (var createQueueContainer = new QueueCreationContainer<SqLiteMessageQueueI
 
 ######Usage
 
-* [SQL Server Options](https://github.com/blehnen/DotNetWorkQueue/wiki/SqlServerOptions)
+* [SQLite Options](https://github.com/blehnen/DotNetWorkQueue/wiki/SQLiteOptions)
 
 [**Producer**]
 
