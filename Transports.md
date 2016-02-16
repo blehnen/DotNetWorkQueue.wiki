@@ -12,12 +12,11 @@ Only tested on linux; version 3.0.2
 
 No idea if this will work on the windows version; needs to be tested still to find out.
 
+* [SQLite](https://github.com/blehnen/DotNetWorkQueue/wiki/SQLiteTransport)
+
+The core SQLite C# driver is used; tested on version 1.0.99
+
 #####Potential future transports
-
-* [SQLite](http://www.sqlite.org/)
-
-Basic work has been started on a SQLite transport. Consuming and producing messages with multiple readers/writers is working. A fair amount of work remains to get this into a state that is ready for release.
-
 * [NSQ](http://nsq.io/)
 
 Have not started investigation.

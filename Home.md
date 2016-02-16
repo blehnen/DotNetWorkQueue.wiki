@@ -2,7 +2,7 @@
 
 This library was created to handle distributed work. It was also created due to a specific requirement; the only service guaranteed to be available was Microsoft SQL server.
 
-A redis transport was added afterwards. Lua scripting is used to handle the operations.
+A redis transport was added afterwards. Lua scripting is used to handle the operations. A SQLite transport was added in 2016.
 
 The following features are available. Transports may also support additional features. Note that some features depend on how you have configured the transport. For instance, if Redis crashes, you may loose messages not yet committed to disk.
 
@@ -18,7 +18,7 @@ The following features are available. Transports may also support additional fea
 
 #### License
 
-Copyright © 2015 Brian Lehnen
+Copyright © 2016 Brian Lehnen
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Lesser General Public License as published by
