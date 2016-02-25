@@ -42,7 +42,7 @@ using (var queueContainer = new QueueContainer<RedisQueueInit>())
 
 private void HandleMessages(IReceivedMessage<SimpleMessage> m, IWorkerNotification n)
 {
-	n.Log.Debug($"Processing Message {m.Body.Message}");
+	n.Log.Log(DotNetWorkQueue.Logging.LogLevel.Debug, () => $"Processing Message {m.Body.Message}");
 }
 
 ```

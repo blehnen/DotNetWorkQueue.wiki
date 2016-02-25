@@ -40,7 +40,7 @@ For example, here is how you can check to see if canelazation is requested, and 
 ```csharp
 if (notifications.TransportSupportsRollback && notifications.WorkerStopping.CancelWorkToken.IsCancellationRequested)
 {
-	notifications.Log.Debug("Cancel has been requested - aborting");
+	notifications.Log.Log(DotNetWorkQueue.Logging.LogLevel.Debug, () => "Cancel has been requested - aborting");
 	notifications.WorkerStopping.CancelWorkToken.ThrowIfCancellationRequested();
 }
 ```
