@@ -2,6 +2,11 @@
 
 The redis transport uses LUA scripting to enqueue and dequeue records.
 
+It has been tested on the following platforms
+
+Ubuntu / Redis 3.0.2
+Windows Server 2008R2 / Redis 3.0.501
+
 It supports the following
 
 - Message Delay
