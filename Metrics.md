@@ -13,9 +13,9 @@ using (var metrics = new Net.Metrics("rootMetricsName"))
 
 	using (var queueContainer = new QueueContainer<InitModule>(
     	serviceRegister =>
-                        serviceRegister.Register<IMetrics>(() => metrics, 				LifeStyles.Singleton))
+                        serviceRegister.Register<IMetrics>(() => metrics, LifeStyles.Singleton))
 	{
-		using (var queue = queueContainer.CreateProducer<YourMessageClass>				(queueName, connectionString))
+		using (var queue = queueContainer.CreateProducer<YourMessageClass>(queueName, connectionString))
 		{
 			...
 		}
