@@ -23,6 +23,7 @@ using (var schedulerContainer = new SchedulerContainer())
         	scheduler.Configuration.MaximumThreads = 8;
             scheduler.Configuration.MinimumThreads = 0;
         	var factory = schedulerContainer.CreateTaskFactory(scheduler);
+            scheduler.Start();
             using (var _queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
             {
             	using (
