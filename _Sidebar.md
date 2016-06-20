@@ -11,7 +11,7 @@
 		* [Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsyncConfiguration)
 		* [WorkGroups](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsyncWorkGroup)
 	* [RpcSend](https://github.com/blehnen/DotNetWorkQueue/wiki/RpcSend)
-	* [RpcLinqSend](https://github.com/blehnen/DotNetWorkQueue/wiki/RpcLinqLinqSend)
+	* [RpcLinqSend](https://github.com/blehnen/DotNetWorkQueue/wiki/RpcLinqSend)
 		* [Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/RpcSendConfiguration)
 	* [RpcConsumer](https://github.com/blehnen/DotNetWorkQueue/wiki/RpcConsumer)
 	* [RpcLinqConsumer](https://github.com/blehnen/DotNetWorkQueue/wiki/RpcLinqConsumer)
