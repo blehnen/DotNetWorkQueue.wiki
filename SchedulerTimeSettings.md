@@ -4,9 +4,9 @@ You may inject time providers from any transport into a scheduler or into a tran
 
 [**Scheduler**]
 
+```csharp
 private static List<IDisposable> _extraQueueContainers;
 
-```csharp
 //all schedulers created from this container will get the indicated time provider
 using (var jobContainer = new JobSchedulerContainer(QueueCreation))
 {
