@@ -25,3 +25,7 @@
 		* [Posion Messages](https://github.com/blehnen/DotNetWorkQueue/wiki/RedisPoisonMessages)
 	* [SQLite](https://github.com/blehnen/DotNetWorkQueue/wiki/SQLiteTransport)
 		* [In Memory Database](https://github.com/blehnen/DotNetWorkQueue/wiki/SQLiteInMemoryDB)
+1. [Job Scheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/Scheduler)
+	* [Time Settings](https://github.com/blehnen/DotNetWorkQueue/wiki/SchedulerTimeSettings)
+	* [Queue Creation](https://github.com/blehnen/DotNetWorkQueue/wiki/SchedulerQueueCreation)
+	* [Redundant Schedulers](https://github.com/blehnen/DotNetWorkQueue/wiki/SchedulerRedundancy)
