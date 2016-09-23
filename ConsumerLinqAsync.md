@@ -16,10 +16,10 @@ using (var schedulerContainer = new SchedulerContainer())
 {
 	using (var scheduler = schedulerContainer.CreateTaskScheduler())
         {
-        	scheduler.Configuration.MaximumThreads = 8;
-            scheduler.Configuration.MinimumThreads = 0;
         	var factory = schedulerContainer.CreateTaskFactory(scheduler);
-            scheduler.Start();
+            factory.scheduler.Configuration.MaximumThreads = 8;
+            factory.scheduler.Configuration.MinimumThreads = 0;
+            factory.scheduler.Start();
             using (var queueContainer = new QueueContainer<QueueInit>())
             {
             	using (
