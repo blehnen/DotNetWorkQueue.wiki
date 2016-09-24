@@ -9,6 +9,7 @@ In order for the time windows to be calculated correctly by the consumers, there
 There are a couple of options:
 
 1) Ensure that all machines running scheduler or consumer instances have in-sync clocks.
+
 2) Use a common time provider for all schedulers and consumers. The same instance isn't required, but they should all be the same type.
 
 See [Time Settings](https://github.com/blehnen/DotNetWorkQueue/wiki/SchedulerTimeSettings) for details on injecting time providers
