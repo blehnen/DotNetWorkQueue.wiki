@@ -18,7 +18,7 @@ The following features are available. Transports may also support additional fea
 
 #### License
 
-Copyright © 2016-2019 Brian Lehnen
+Copyright © 2016-2020 Brian Lehnen
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Lesser General Public License as published by
