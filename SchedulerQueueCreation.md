@@ -5,10 +5,11 @@ By default, the scheduler will create queues using the transport default setting
 This example assumes a scheduler instance named 'scheduler' has already been created.
 
 ```csharp
+var queueConnection = new QueueConnection("sampleSQL", connectionString);
 using (var jobQueueCreation =
 	new JobQueueCreationContainer<SqlServerMessageQueueInit>())
 {
-	using (var createQueue = jobQueueCreation.GetQueueCreation<SqlServerJobQueueCreation>("sampleSQL", 			connectionString))
+	using (var createQueue = jobQueueCreation.GetQueueCreation<SqlServerJobQueueCreation>(queueConnection))
 	{
     	createQueue.Options.EnableDelayedProcessing = false;
         createQueue.Options.EnableHeartBeat = false;

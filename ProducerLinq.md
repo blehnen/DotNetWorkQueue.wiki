@@ -21,9 +21,10 @@ queue.Send(new LinqExpressionToRun("(message, workerNotification) => new TestCla
 Creating the queue is pretty straightforward. You'll need to specify the transport you want to use. Unlike the POCO queues, you do not need to specify the type when creating the queue. Any producer queue can send any Linq statement.
 
 ```csharp
+var queueConnection = new QueueConnection(queueName, connectionString);
 using (var queueContainer = new QueueContainer<InitModule>())
 {
-	using (var queue = queueContainer.CreateMethodProducer(queueName, connectionString))
+	using (var queue = queueContainer.CreateMethodProducer(queueConnection))
     {
 		...
 	}

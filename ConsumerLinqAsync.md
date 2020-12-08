@@ -12,6 +12,7 @@ You'll need the following
 - The name of the queue
 
 ```csharp
+var queueConnection = new QueueConnection(queueName, connectionString);
 using (var schedulerContainer = new SchedulerContainer())
 {
 	using (var scheduler = schedulerContainer.CreateTaskScheduler())
@@ -23,7 +24,7 @@ using (var schedulerContainer = new SchedulerContainer())
             using (var queueContainer = new QueueContainer<QueueInit>())
             {
             	using (
-                var queue = queueContainer.CreateConsumerMethodQueueScheduler(queueName, connectionString, factory)
+                var queue = queueContainer.CreateConsumerMethodQueueScheduler(queueConnection, factory)
                  )
                 {
                 	queue.Start();

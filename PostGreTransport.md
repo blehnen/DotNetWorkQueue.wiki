@@ -18,9 +18,10 @@ The PostGre transport requries that the queue be created before usage. This can 
 //Create the queue if it doesn't exist
 var queueName = "testing";
 var connectionString = "Server=V-SQL;Port=5432;Database=IntegrationTesting;Integrated Security=true;";
+var queueConnection = new QueueConnection(queueName, connectionString);
 using (var createQueueContainer = new QueueCreationContainer<PostgreSqlMessageQueueInit>())
 {
-	using (var createQueue = createQueueContainer.GetQueueCreation<PostgreSqlMessageQueueCreation>(queueName, connectionString))
+	using (var createQueue = createQueueContainer.GetQueueCreation<PostgreSqlMessageQueueCreation>(queueConnection))
 	{
 		if (!createQueue.QueueExists)
 		{
@@ -37,9 +38,10 @@ using (var createQueueContainer = new QueueCreationContainer<PostgreSqlMessageQu
 [**Producer**]
 
 ```csharp
+var queueConnection = new QueueConnection(queueName, connectionString);
 using (var queueContainer = new QueueContainer<PostgreSqlMessageQueueInit>())
 {
-	using (var queue = queueContainer.CreateProducer<SimpleMessage>(queueName, connectionString))
+	using (var queue = queueContainer.CreateProducer<SimpleMessage>(queueConnection))
     {
 		queue.Send(new SimpleMessage {Message = "Hello World"});
     }
@@ -49,9 +51,10 @@ using (var queueContainer = new QueueContainer<PostgreSqlMessageQueueInit>())
 [**Consumer**]
 
 ```csharp
+var queueConnection = new QueueConnection(queueName, connectionString);
 using (var queueContainer = new QueueContainer<PostgreSqlMessageQueueInit>())
 {
-	using (var queue = queueContainer.CreateConsumer(queueName, connectionString))
+	using (var queue = queueContainer.CreateConsumer(queueConnection))
     {
 		queue.Start<SimpleMessage>(HandleMessages);
 		Console.WriteLine("Processing messages - press any key to stop");

@@ -14,7 +14,8 @@ You'll need the following
 ```csharp
 using (var queueContainer = new QueueContainer<QueueInit>())
 {
-	using (var queue = queueContainer.CreateConsumer(queueName, connectionString))
+    var queueConnection = new QueueConnection(queueName, connectionString);
+	using (var queue = queueContainer.CreateConsumer(queueConnection))
     {
     	queue.Configuration.Worker.WorkerCount = 4;
 		queue.Start<SimpleMessage>(Handle);

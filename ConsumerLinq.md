@@ -11,9 +11,10 @@ You'll need the following
 - The name of the queue
 
 ```csharp
+var queueConnection = new QueueConnection(queueName, connectionString);
 using (var queueContainer = new QueueContainer<QueueInit>())
 {
-	using (var queue = queueContainer.CreateMethodConsumer(queueName, connectionString))
+	using (var queue = queueContainer.CreateMethodConsumer(queueConnection))
     {
     	queue.Configuration.Worker.WorkerCount = 4;
         queue.Start();

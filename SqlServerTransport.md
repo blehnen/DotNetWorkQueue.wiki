@@ -18,9 +18,10 @@ The SQL transport requries that the queue be created before usage. This can be d
 //Create the queue if it doesn't exist
 var queueName = "testing";
 var connectionString = "Server=V-SQL;Application Name=SQLProducer;Database=TestR;Trusted_Connection=True;";
+var queueConnection = new QueueConnection(queueName, connectionString);
 using (var createQueueContainer = new QueueCreationContainer<SqlServerMessageQueueInit>())
 {
-	using (var createQueue = createQueueContainer.GetQueueCreation<SqlServerMessageQueueCreation>(queueName, connectionString))
+	using (var createQueue = createQueueContainer.GetQueueCreation<SqlServerMessageQueueCreation>(queueConnection))
 	{
 		if (!createQueue.QueueExists)
 		{
@@ -40,7 +41,7 @@ using (var createQueueContainer = new QueueCreationContainer<SqlServerMessageQue
 ```csharp
 using (var queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
 {
-	using (var queue = queueContainer.CreateProducer<SimpleMessage>(queueName, connectionString))
+	using (var queue = queueContainer.CreateProducer<SimpleMessage>(queueConnection))
     {
 		queue.Send(new SimpleMessage {Message = "Hello World"});
     }
@@ -52,7 +53,7 @@ using (var queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
 ```csharp
 using (var queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
 {
-	using (var queue = queueContainer.CreateConsumer(queueName, connectionString))
+	using (var queue = queueContainer.CreateConsumer(queueConnection))
     {
 		queue.Start<SimpleMessage>(HandleMessages);
 		Console.WriteLine("Processing messages - press any key to stop");
@@ -66,3 +67,27 @@ private void HandleMessages(IReceivedMessage<SimpleMessage> message, IWorkerNoti
 }
 
 ```
+
+[**Using a Schema other than 'dbo'**]
+
+'dbo' is the default schema that a queue will be created and then accessed in. You may specifiy a different schema on the connection properties; this same schema must be set whenever you access the queue.
+
+```csharp
+var queueName = "testing";
+var connectionString = "Server=V-SQL;Application Name=SQLProducer;Database=TestR;Trusted_Connection=True;";
+var schema = "test1";
+var settings = new Dictionary<string, string>();
+settings.SetSchema(schema); //use built in ext. method to set schema
+var queueConnection = new QueueConnection(queueName, connectionString, settings);
+using (var queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
+{
+	using (var queue = queueContainer.CreateConsumer(queueConnection))
+    {
+		queue.Start<SimpleMessage>(HandleMessages);
+		Console.WriteLine("Processing messages - press any key to stop");
+        Console.ReadKey((true));
+    }
+}
+```
+
+The above will use a schema named 'test1' instead of 'dbo'.

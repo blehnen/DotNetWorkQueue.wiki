@@ -7,9 +7,10 @@ The message can be any serializable class.
 Creating the queue is pretty straightforward. You'll need to specify the transport you want to use.
 
 ```csharp
+var queueConnection = new QueueConnection(queueName, connectionString);
 using (var queueContainer = new QueueContainer<InitModule>())
 {
-	using (var queue = queueContainer.CreateProducer<YourMessageClass>(queueName, connectionString))
+	using (var queue = queueContainer.CreateProducer<YourMessageClass>(queueConnection))
 	{
 		...
 	}

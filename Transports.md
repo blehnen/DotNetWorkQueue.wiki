@@ -23,12 +23,9 @@ This has been tested on
 
 Ubuntu / Redis 3.0.2
 
-Windows Server 2008R2 / Redis 3.0.501
-
 
 
 * [SQLite](https://github.com/blehnen/DotNetWorkQueue/wiki/SQLiteTransport)
-
 
 
 The core SQLite C# driver is used; tested on version 1.0.101

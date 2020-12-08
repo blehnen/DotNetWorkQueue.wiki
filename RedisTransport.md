@@ -24,9 +24,10 @@ Unlike the SQL server transport, the queues do not need to be created before usa
 ```csharp
 var queueName = "example";
 var connectionString = "192.168.0.212";
+var queueConnection = new QueueConnection(queueName, connectionString);
 using (var queueContainer = new QueueContainer<RedisQueueInit>())
 {
-	using (var queue = queueContainer.CreateProducer<SimpleMessage.SimpleMessage>(queueName, connectionString))
+	using (var queue = queueContainer.CreateProducer<SimpleMessage.SimpleMessage>(queueConnection))
 	{
 		queue.Send(new SimpleMessage.SimpleMessage{Message = "hello world"});
 	}
@@ -35,9 +36,10 @@ using (var queueContainer = new QueueContainer<RedisQueueInit>())
 
 [**Consumer**]
 ```csharp
+var queueConnection = new QueueConnection(queueName, connectionString);
 using (var queueContainer = new QueueContainer<RedisQueueInit>())
 {
-	using (var queue = queueContainer.CreateConsumer(queueName, connectionString))
+	using (var queue = queueContainer.CreateConsumer(queueConnection))
     {
 		queue.Start<SimpleMessage.SimpleMessage>(HandleMessages);
         Console.WriteLine("Processing messages - press any key to stop");

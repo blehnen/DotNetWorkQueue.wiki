@@ -17,8 +17,7 @@ The above example creates a workgroup with a max concurrency level of 1 and a ma
 To assign the workgroup to the queue, pass it in when creating the queue.
 
 ```csharp
-var queue = queueContainer.CreateConsumerQueueScheduler(queueName,
-                       connection, taskFactory, group);
+var queue = queueContainer.CreateConsumerQueueScheduler(queueConnection, taskFactory, group);
 ```
 
 This queue will only be able to use a max of one thread in the scheduler, and can have at most 1 item queued in the scheduler.

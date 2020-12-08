@@ -23,8 +23,9 @@ using (var schedulerContainer = new SchedulerContainer())
             factory.scheduler.Start();
             using (var queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
             {
+            	var queueConnection = new QueueConnection(queueName, connectionString);
             	using (
-                var queue = queueContainer.CreateConsumerQueueScheduler(queueName, connectionString, factory)
+                var queue = queueContainer.CreateConsumerQueueScheduler(queueConnection, factory)
                  )
                 {
                 	queue.Start<SimpleMessage>(Handle);

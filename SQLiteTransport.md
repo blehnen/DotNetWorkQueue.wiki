@@ -18,9 +18,10 @@ The SQLite transport requries that the queue be created before usage. This can b
 //Create the queue if it doesn't exist
 var queueName = "testing";
 var connectionString = @"Data Source=c:\queue.db;Version=3;";
+var queueConnection = new QueueConnection(queueName, connectionString);
 using (var createQueueContainer = new QueueCreationContainer<SqLiteMessageQueueInit>())
 {
-	using (var createQueue = createQueueContainer.GetQueueCreation<SqLiteMessageQueueCreation>(queueName, connectionString))
+	using (var createQueue = createQueueContainer.GetQueueCreation<SqLiteMessageQueueCreation>(queueConnection))
     {
     	if (!createQueue.QueueExists)
         {
@@ -39,7 +40,7 @@ using (var createQueueContainer = new QueueCreationContainer<SqLiteMessageQueueI
 ```csharp
 using (var queueContainer = new QueueContainer<SqLiteMessageQueueInit>())
 {
-	using (var queue = queueContainer.CreateProducer<SimpleMessage>(queueName, connectionString))
+	using (var queue = queueContainer.CreateProducer<SimpleMessage>(queueConnection))
     {
     	queue.Send(new SimpleMessage { Message = "Hello World" });
     }
@@ -51,7 +52,7 @@ using (var queueContainer = new QueueContainer<SqLiteMessageQueueInit>())
 ```csharp
 using (var queueContainer = new QueueContainer<SqLiteMessageQueueInit>())
 {
-	using (var queue = queueContainer.CreateConsumer(queueName, connectionString))
+	using (var queue = queueContainer.CreateConsumer(queueConnection))
     {
     	queue.Start<SimpleMessage>(HandleMessages);
         Console.WriteLine("Processing messages - press any key to stop");
