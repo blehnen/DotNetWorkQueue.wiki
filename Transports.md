@@ -35,6 +35,9 @@ The core SQLite C# driver is used; tested on version 1.0.101
 
 Postgre 9.5+ is required. Tested on windows.
 
+* [LiteDb](https://github.com/blehnen/DotNetWorkQueue/wiki/LiteDbTransport)
+
+LiteDb 5.0+ is required. Tested on windows.
 #####Potential future transports
 
 * [NSQ](http://nsq.io/)
