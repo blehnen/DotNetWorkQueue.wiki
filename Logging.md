@@ -24,7 +24,7 @@ var loggerFactory = LoggerFactory.Create(builder =>
 
 
 //when obtaining a queuecontainer, register the logging factory
-container.Register<ILoggerFactory>(() => logFactory, LifeStyles.Singleton);
+container.Register<ILoggerFactory>(() => loggerFactory, LifeStyles.Singleton);
 ```
 
 The integration tests uses a custom log provider to log errors - it can be found [Here](https://github.com/blehnen/DotNetWorkQueue/blob/master/Source/DotNetWorkQueue.IntegrationTests.Shared/LoggerShared.cs)
