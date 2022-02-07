@@ -42,10 +42,10 @@ private static string WhereClause()
 private static List<SqlParameter> Parameters(int dayOfWeek)
 {
 	var list = new List<SqlParameter>();
-    var userParam = new SqlParameter("@DayOfWeek", SqlDbType.Int)
-    {
-    	Value = dayOfWeek
-    };
+	var userParam = new SqlParameter("@DayOfWeek", SqlDbType.Int)
+	{
+		Value = dayOfWeek
+	};
 	list.Add(userParam);
 	return list;
 }
