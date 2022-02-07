@@ -46,8 +46,8 @@ private static List<SqlParameter> Parameters(int dayOfWeek)
     {
     	Value = dayOfWeek
     };
-    list.Add(userParam);
- 	return list;
+	list.Add(userParam);
+	return list;
 }
 ```
 
