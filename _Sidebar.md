@@ -11,6 +11,7 @@
 		* [Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsyncConfiguration)
 		* [WorkGroups](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsyncWorkGroup)
 1. [Logging](https://github.com/blehnen/DotNetWorkQueue/wiki/Logging)
+1. [Admin](https://github.com/blehnen/DotNetWorkQueue/wiki/Admin)
 1. [Metrics](https://github.com/blehnen/DotNetWorkQueue/wiki/Metrics)
 1. [Trace](https://github.com/blehnen/DotNetWorkQueue/wiki/Trace)
 1. [Message Interception](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageInterception)
