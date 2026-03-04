@@ -1,0 +1,101 @@
+#### Dashboard API
+
+The Dashboard API provides a REST interface for monitoring and managing DotNetWorkQueue queues across all transports. It is built on ASP.NET Core and includes Swagger/OpenAPI documentation.
+
+##### Features
+
+- Monitor message counts by status (Waiting, Processing, Error, Processed)
+- Inspect message bodies, headers, and configuration
+- Detect stale messages via heartbeat tracking
+- Manage error messages (view, requeue, delete)
+- Edit message bodies, reset stale messages, delete messages
+- Query scheduled jobs
+- Supports all transports: SQL Server, PostgreSQL, SQLite, LiteDb, Redis
+
+##### Installation
+
+Install the Dashboard API NuGet package:
+
+```
+Install-Package DotNetWorkQueue.Dashboard.Api
+```
+
+You will also need the transport package(s) for the queues you want to monitor (e.g., `DotNetWorkQueue.Transport.SqlServer`).
+
+##### Setup
+
+Register the dashboard in your ASP.NET Core application:
+
+```csharp
+using DotNetWorkQueue.Dashboard.Api;
+using DotNetWorkQueue.Transport.SqlServer.Basic;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDotNetWorkQueueDashboard(options =>
+{
+    options.EnableSwagger = true;
+
+    options.AddConnection<SqlServerMessageQueueInit>(
+        "Server=myserver;Database=mydb;Trusted_Connection=true;",
+        conn =>
+        {
+            conn.DisplayName = "Production SQL Server";
+            conn.AddQueue("OrderQueue");
+            conn.AddQueue("NotificationQueue");
+        });
+});
+
+var app = builder.Build();
+app.UseDotNetWorkQueueDashboard();
+app.MapControllers();
+app.Run();
+```
+
+Multiple connections and transports can be registered in a single dashboard instance:
+
+```csharp
+builder.Services.AddDotNetWorkQueueDashboard(options =>
+{
+    options.AddConnection<SqlServerMessageQueueInit>(sqlConnString, conn =>
+    {
+        conn.DisplayName = "SQL Server";
+        conn.AddQueue("OrderQueue");
+    });
+
+    options.AddConnection<RedisQueueInit>(redisConnString, conn =>
+    {
+        conn.DisplayName = "Redis";
+        conn.AddQueue("CacheQueue");
+    });
+});
+```
+
+##### Configuration-based setup
+
+Connections can also be driven from `appsettings.json`. See the [sample project](https://github.com/blehnen/DotNetWorkQueue.Samples) for a full example using configuration binding.
+
+```json
+{
+  "Dashboard": {
+    "EnableSwagger": true,
+    "Connections": [
+      {
+        "Transport": "SqlServer",
+        "ConnectionString": "Server=myserver;Database=mydb;Trusted_Connection=true;",
+        "DisplayName": "Production DB",
+        "Queues": [ "OrderQueue", "NotificationQueue" ]
+      }
+    ]
+  }
+}
+```
+
+##### Swagger
+
+Swagger UI is enabled by default. Once the application is running, navigate to `/swagger` to explore and test the API endpoints.
+
+##### Next steps
+
+- [Dashboard Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration) — Options, authorization, and interceptor setup
+- [Dashboard API Reference](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi) — Full endpoint documentation

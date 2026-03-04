@@ -1,0 +1,132 @@
+#### Dashboard API Reference
+
+All endpoints are under `/api/v1/dashboard`. When Swagger is enabled, interactive documentation is available at `/swagger`.
+
+##### Connections
+
+###### GET `/api/v1/dashboard/connections`
+
+Returns all registered connections with their queue counts.
+
+###### GET `/api/v1/dashboard/connections/{connectionId}/queues`
+
+Returns all queues for a specific connection.
+
+###### GET `/api/v1/dashboard/connections/{connectionId}/jobs`
+
+Returns all scheduled jobs for a connection.
+
+##### Queue Status
+
+###### GET `/api/v1/dashboard/queues/{queueId}/status`
+
+Returns message counts by status:
+
+| Field | Description |
+|-------|-------------|
+| `waiting` | Messages waiting to be processed |
+| `processing` | Messages currently being processed |
+| `error` | Messages that failed processing |
+| `total` | Total message count |
+
+###### GET `/api/v1/dashboard/queues/{queueId}/features`
+
+Returns which features are enabled for the queue (priority, status, heartbeat, etc.).
+
+##### Messages
+
+###### GET `/api/v1/dashboard/queues/{queueId}/messages`
+
+Returns a paged list of messages.
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `pageIndex` | 0 | Zero-based page index |
+| `pageSize` | 25 | Number of messages per page |
+| `status` | null | Filter by status (Waiting, Processing, Error, Processed) |
+
+###### GET `/api/v1/dashboard/queues/{queueId}/messages/count`
+
+Returns the total message count, optionally filtered by `status`.
+
+###### GET `/api/v1/dashboard/queues/{queueId}/messages/{messageId}`
+
+Returns a single message by ID.
+
+###### GET `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/body`
+
+Returns the decoded message body and type information. If the queue uses [message interceptors](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageInterception), the same interceptors must be registered on the dashboard to decode the body. See [Dashboard Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration).
+
+###### GET `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/headers`
+
+Returns the deserialized message headers.
+
+##### Stale Messages
+
+###### GET `/api/v1/dashboard/queues/{queueId}/messages/stale`
+
+Returns messages with stale heartbeats — messages in Processing status that have not sent a heartbeat within the threshold.
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `thresholdSeconds` | 60 | Heartbeat age threshold in seconds |
+| `pageIndex` | 0 | Zero-based page index |
+| `pageSize` | 25 | Number of messages per page |
+
+###### POST `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/reset`
+
+Resets a stale message from Processing back to Waiting status. Returns 204 on success, 404 if not found.
+
+##### Errors
+
+###### GET `/api/v1/dashboard/queues/{queueId}/errors`
+
+Returns a paged list of error messages.
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `pageIndex` | 0 | Zero-based page index |
+| `pageSize` | 25 | Number of messages per page |
+
+###### GET `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/retries`
+
+Returns the error retry history for a specific message.
+
+###### POST `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/requeue`
+
+Moves an error message back to Waiting status for reprocessing. Returns 204 on success, 404 if not found.
+
+###### DELETE `/api/v1/dashboard/queues/{queueId}/errors`
+
+Deletes all error messages for the queue. Returns the count of deleted messages.
+
+##### Message Operations
+
+###### DELETE `/api/v1/dashboard/queues/{queueId}/messages/{messageId}`
+
+Deletes a single message. Returns 204 on success, 404 if not found.
+
+###### PUT `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/body`
+
+Updates a message body. The body is re-encoded using the queue's serialization and interceptors.
+
+Request body:
+
+```json
+{
+  "body": "<JSON string>"
+}
+```
+
+| Response | Meaning |
+|----------|---------|
+| 204 | Updated successfully |
+| 400 | Invalid request |
+| 404 | Message not found |
+| 409 | Message is currently being processed |
+
+##### Configuration
+
+###### GET `/api/v1/dashboard/queues/{queueId}/configuration`
+
+Returns the raw queue configuration as JSON.
