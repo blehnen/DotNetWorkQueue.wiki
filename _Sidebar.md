@@ -18,6 +18,7 @@
 1. [Dashboard](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard)
 	* [Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration)
 	* [API Reference](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi)
+	* [Dashboard UI](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi)
 1. [Transports](https://github.com/blehnen/DotNetWorkQueue/wiki/Transports)
 	* [SQL Server](https://github.com/blehnen/DotNetWorkQueue/wiki/SqlServerTransport)
 		* [Additonal dequeue columns](https://github.com/blehnen/DotNetWorkQueue/wiki/UserDequeueColumns)

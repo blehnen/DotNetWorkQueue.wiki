@@ -6,6 +6,7 @@
 |----------|------|---------|-------------|
 | `EnableSwagger` | bool | `true` | Enables Swagger/OpenAPI UI at `/swagger` |
 | `AuthorizationPolicy` | string | `null` | ASP.NET Core authorization policy name applied to all dashboard endpoints |
+| `ApiKey` | string | `null` | When set, all endpoints require an `X-Api-Key` header matching this value |
 
 ##### Adding connections
 
@@ -70,6 +71,19 @@ builder.Services.AddDotNetWorkQueueDashboard(options =>
 ```
 
 When set, all dashboard controllers require the specified policy. When `null` (default), endpoints are open with no authorization.
+
+##### API key authentication
+
+To secure endpoints with an API key, set the `ApiKey` option:
+
+```csharp
+builder.Services.AddDotNetWorkQueueDashboard(options =>
+{
+    options.ApiKey = "my-secret-key";
+});
+```
+
+All requests must then include the `X-Api-Key` header with the matching value. When Swagger is enabled and an API key is configured, the Swagger UI will include an API key input field.
 
 ##### Error handling
 

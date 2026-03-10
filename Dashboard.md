@@ -99,3 +99,4 @@ Swagger UI is enabled by default. Once the application is running, navigate to `
 
 - [Dashboard Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration) — Options, authorization, and interceptor setup
 - [Dashboard API Reference](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi) — Full endpoint documentation
+- [Dashboard UI](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi) — Blazor Server web interface for the dashboard

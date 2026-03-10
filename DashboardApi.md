@@ -77,6 +77,10 @@ Returns messages with stale heartbeats — messages in Processing status that ha
 
 Resets a stale message from Processing back to Waiting status. Returns 204 on success, 404 if not found.
 
+###### POST `/api/v1/dashboard/queues/{queueId}/messages/reset-all`
+
+Resets all stale messages from Processing back to Waiting status. Returns the count of reset messages.
+
 ##### Errors
 
 ###### GET `/api/v1/dashboard/queues/{queueId}/errors`
@@ -95,6 +99,10 @@ Returns the error retry history for a specific message.
 ###### POST `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/requeue`
 
 Moves an error message back to Waiting status for reprocessing. Returns 204 on success, 404 if not found.
+
+###### POST `/api/v1/dashboard/queues/{queueId}/errors/requeue-all`
+
+Requeues all error messages back to Waiting status. Returns the count of requeued messages.
 
 ###### DELETE `/api/v1/dashboard/queues/{queueId}/errors`
 
