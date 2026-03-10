@@ -1,44 +1,29 @@
 #### Metrics
 
-Metrics are provided via [App.Metrics](https://github.com/AppMetrics/AppMetrics). This is provided via a seperate assembly - DotNetWorkQueue.AppMetrics
+Metrics are provided via `System.Diagnostics.Metrics` in the core library. No additional package is needed.
 
-######Usage
+Metrics are enabled by default. The following metric types are recorded:
 
-Add a reference to both DotNetWorkQueue.AppMetrics and App.Metrics. You'll need to create an instance, and inject it into the queue container. Each queue will then report metrics to this instance of App.Metrics.  You may share the same instance of App.Metrics among any number of containers/queues.
+- **Counter** — State tracking (up/down counts)
+- **Meter** — Rate measurement (events per second)
+- **Histogram** — Distribution of values
+- **Timer** — Duration tracking
+- **Gauge** — Observable values via lambda functions
+
+##### Collecting metrics
+
+To collect and export metrics, configure [OpenTelemetry.Metrics](https://github.com/open-telemetry/opentelemetry-dotnet) in your host application. DotNetWorkQueue does not require any specific exporter — use whichever backend you prefer (Prometheus, OTLP, Console, etc.).
 
 ```csharp
- var configuration = new ConfigurationBuilder()
-                .SetBasePath(Directory.GetCurrentDirectory())
-                .AddJsonFile("metricsettings.json")
-                .Build();
+using OpenTelemetry;
+using OpenTelemetry.Metrics;
 
-var influxOptions = new MetricsReportingInfluxDbOptions();
-configuration.GetSection(nameof(MetricsReportingInfluxDbOptions)).Bind(influxOptions);
-
-var metricsRoot = new MetricsBuilder()
-	.Configuration.ReadFrom(configuration)
-    .Configuration.Configure(
-    options =>
-    {
-    	 options.AddServerTag();
-         options.AddAppTag(appName);
-    })
-    .Report.ToInfluxDb(influxOptions)
+var meterProvider = Sdk.CreateMeterProviderBuilder()
+    .AddMeter("DotNetWorkQueue")
+    .AddPrometheusExporter()
     .Build();
-
-
-var metrics = new DotNetWorkQueue.AppMetrics.Metrics(metricsRoot);
-container.RegisterNonScopedSingleton<IMetrics>(metrics);
-
-var scheduler = new AppMetricsTaskScheduler(
-TimeSpan.FromSeconds(3),
-async () =>
-{
-	await Task.WhenAll(metricsRoot.ReportRunner.RunAllAsync());
-});
-scheduler.Start();
 ```
 
-The above code creates a new AppMetrics module and injects it into the queue container. Any queue created from this container will report metrics to this instance.
+##### Disabling metrics
 
-See [Sample](https://github.com/blehnen/DotNetWorkQueue/blob/master/Source/Samples/SampleShared/Injectors.cs)
+If you do not configure an OpenTelemetry exporter, metrics are still recorded internally but have no performance overhead beyond the `System.Diagnostics.Metrics` instrumentation.

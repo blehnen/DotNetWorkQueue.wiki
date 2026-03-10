@@ -1,8 +1,8 @@
 #### Admin
 
-A basic admin module is available. This will be expanded in the future.  Currently, options are very limited.
+**Note:** The admin module remains available but has been superseded by the [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard), which provides a full REST interface and optional [web UI](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi) for queue monitoring and management.
 
-It can be created via the queue container, and provides access to methods to interact with data in the queue itself.
+The basic admin module can be created via the queue container, and provides access to methods to interact with data in the queue itself.
 
 ```csharp
  var admin = creator.CreateAdminFunctions(queueConnection);
