@@ -8,7 +8,7 @@ The LiteDb transport uses LiteDb databases to store messages. It supports the fo
 
 The LiteDb transport requries that the queue be created before usage. This can be done manually, or via the queue creation classes.
 
-######Creating queues
+###### Creating queues
 
 * [Queue Creation Options](https://github.com/blehnen/DotNetWorkQueue/wiki/LiteDbQueueCreationOptions)
 
@@ -32,7 +32,7 @@ using (var createQueueContainer = new QueueCreationContainer<LiteDbMessageQueueI
  }
 ```
 
-######Usage
+###### Usage
 
 * [LiteDb Options](https://github.com/blehnen/DotNetWorkQueue/wiki/LiteDbOptions)
 

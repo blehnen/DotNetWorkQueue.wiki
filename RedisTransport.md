@@ -12,15 +12,16 @@ It supports the following
 - Message Delay
 - Message Expiration
 
-######Configuration
+###### Configuration
 
 Unlike the SQL server transport, the queues do not need to be created before usage.
 
 * [Redis Options](https://github.com/blehnen/DotNetWorkQueue/wiki/RedisOptions)
 
-######Usage
+###### Usage
 
 [**Producer**]
+
 ```csharp
 var queueName = "example";
 var connectionString = "192.168.0.212";
@@ -35,6 +36,7 @@ using (var queueContainer = new QueueContainer<RedisQueueInit>())
 ```
 
 [**Consumer**]
+
 ```csharp
 var queueConnection = new QueueConnection(queueName, connectionString);
 using (var queueContainer = new QueueContainer<RedisQueueInit>())

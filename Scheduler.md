@@ -1,6 +1,6 @@
 #### Job Scheduler
 
-Jobs may be scheduled using [Schyntax ](https://github.com/schyntax/cs-schyntax). The scheduler and consumers are seperate; schedulers don't process any work, they queue it for processing by a consumer.  The standard LINQ consumers are used to process work enqueued by a scheduler / schedule.
+Jobs may be scheduled using [Schyntax](https://github.com/schyntax/cs-schyntax). The scheduler and consumers are seperate; schedulers don't process any work, they queue it for processing by a consumer.  The standard LINQ consumers are used to process work enqueued by a scheduler / schedule.
 
 Any LINQ statement that a linq producer supports can be scheduled using the scheduler.
 
@@ -8,7 +8,7 @@ Multiple schedulers with the same scheduler may be ran if needed for redundancy.
 
 Generally speaking, you may get funny results if you are using multiple machines and the clocks are not in sync. The server based transports tend to provide solutions for this if you can't sync the clocks of the local machines; see the WIKI.
 
-See [Schyntax ](https://github.com/schyntax/schyntax) for event scheduling format.
+See [Schyntax](https://github.com/schyntax/schyntax) for event scheduling format.
 
 [**Scheduler**]
 
@@ -61,7 +61,7 @@ private static void SchedulerOnOnJobQueueException(IScheduledJob scheduledJob, E
 
 ```
 
-To consume / process scheduled jobs, a [Linq Consumer ](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerLinq) is used
+To consume / process scheduled jobs, a [Linq Consumer](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerLinq) is used
 
 
 ##### Stopping the scheduler

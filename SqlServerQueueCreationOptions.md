@@ -7,11 +7,13 @@ When creating a new SQL queue, there are various features that you can enable an
 You may add additional columns to the queue status table. When sending messages, you can then include data to populate your custom columns. User columns are stored on the status table.
 
 Add a user defined column named 'OrderID'
+
 ```csharp
 createQueue.Options.AdditionalColumns.Add(new Column("OrderID", ColumnTypes.Bigint, true, null));
 ```
 
 Sending user defined data with a message. Note that this data is not returned with the message when de-queuing
+
 ```csharp
 var data = new AdditionalMessageData();
 data.AdditionalMetaData.Add(new AdditionalMetaData<Int64>("OrderID", 1234));
@@ -43,6 +45,7 @@ You can tell the queue to keep the de-queue transaction open until the message i
 ```csharp
 createQueue.Options.EnableHoldTransactionUntilMessageCommited = true;
 ```
+
 - Enable Heartbeat
 
 The queue can be configured to support heart beats. If a worker dies, other workers will be able to dequeue the message. This option cannot be enabled if transactions are being held.

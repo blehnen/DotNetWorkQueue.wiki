@@ -20,6 +20,7 @@ SQLite will release the database if no open connections to the database are pres
 The below example uses option #2.
 
 ##### Sample Code
+
 ```csharp
 public class SimpleMessage
 {

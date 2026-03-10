@@ -10,7 +10,7 @@ The SQL server transport uses SQL tables to store messages. It supports the foll
 
 The SQL transport requries that the queue be created before usage. This can be done manually, or via the queue creation classes.
 
-######Creating queues
+###### Creating queues
 
 * [Queue Creation Options](https://github.com/blehnen/DotNetWorkQueue/wiki/SqlServerQueueCreationOptions)
 
@@ -32,7 +32,7 @@ using (var createQueueContainer = new QueueCreationContainer<SqlServerMessageQue
 }
 ```
 
-######Usage
+###### Usage
 
 * [SQL Server Options](https://github.com/blehnen/DotNetWorkQueue/wiki/SqlServerOptions)
 

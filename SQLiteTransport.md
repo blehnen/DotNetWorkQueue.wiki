@@ -10,7 +10,7 @@ The SQLite transport uses SQLite databases to store messages. It supports the fo
 
 The SQLite transport requries that the queue be created before usage. This can be done manually, or via the queue creation classes.
 
-######Creating queues
+###### Creating queues
 
 * [Queue Creation Options](https://github.com/blehnen/DotNetWorkQueue/wiki/SQLiteQueueCreationOptions)
 
@@ -31,7 +31,7 @@ using (var createQueueContainer = new QueueCreationContainer<SqLiteMessageQueueI
  }
 ```
 
-######Usage
+###### Usage
 
 * [SQLite Options](https://github.com/blehnen/DotNetWorkQueue/wiki/SQLiteOptions)
 

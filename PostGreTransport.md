@@ -10,7 +10,7 @@ The PostGre transport uses SQL tables to store messages. It supports the followi
 
 The PostGre transport requries that the queue be created before usage. This can be done manually, or via the queue creation classes.
 
-######Creating queues
+###### Creating queues
 
 * [Queue Creation Options](https://github.com/blehnen/DotNetWorkQueue/wiki/PostGreQueueCreationOptions)
 
@@ -31,7 +31,7 @@ using (var createQueueContainer = new QueueCreationContainer<PostgreSqlMessageQu
 }
 ```
 
-######Usage
+###### Usage
 
 * [PostGre Options](https://github.com/blehnen/DotNetWorkQueue/wiki/PostGreOptions)
 

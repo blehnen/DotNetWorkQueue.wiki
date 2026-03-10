@@ -16,7 +16,7 @@ The Dashboard API provides a REST interface for monitoring and managing DotNetWo
 
 Install the Dashboard API NuGet package:
 
-```
+```powershell
 Install-Package DotNetWorkQueue.Dashboard.Api
 ```
 

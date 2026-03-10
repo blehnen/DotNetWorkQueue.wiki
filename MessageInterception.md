@@ -17,7 +17,8 @@ This interceptor will encrypt the message after serialization and decrypt on deq
 
 Message interceptors are ran in the order you provide. So, if you are using both compression and encryption, make sure you specify the compression module first.
 
-######Registering the interceptors - Producer
+###### Registering the interceptors - Producer
+
 ```csharp
 var queueContainer = new QueueContainer<TTransportInit>(serviceRegister => serviceRegister.RegisterCollection<IMessageInterceptor>(new[]
 {
@@ -34,7 +35,7 @@ In the above example, we are
 - registering the encryption second
 - registering the encryption configuration so that we have a key/vector to use
 
-######Registering the interceptors - Consumer
+###### Registering the interceptors - Consumer
 
 ```csharp
 var queueContainer = new QueueContainer<TTransportInit>(
@@ -45,7 +46,7 @@ Convert.FromBase64String("aaaaaaaaaaa=")), LifeStyles.Singleton));
 
 The consumers only need the configuration. They will re-create the interceptors used by the producers as needed. You may register them just like the producer, but it's not required.
 
-######Creating your own interceptors
+###### Creating your own interceptors
 
 You can create your own message interceptors. Inherit from the IMessageInterceptor interface. Usage is the same as above; however, for the consumer, you may need to inject your custom interceptor to ensure that the queue can create it.
 

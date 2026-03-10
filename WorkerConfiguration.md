@@ -7,6 +7,7 @@ For Sync queues, the worker handles both the de-queue of the work and the proces
 For the Async queues, the worker de-queues items, but hands off processing to another thread. While its expected that only 1 worker is used for Async queues, multiple workers may be used. This might be needed if the tasks are very short lived, and the transport can't dequeue quick enough to keep the task factory at full capacity.
 
 The worker count property sets how many threads are used to de-queue and process work
+
 ```csharp
 queue.Configuration.Worker.WorkerCount = 4;
 ```
