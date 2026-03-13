@@ -138,3 +138,58 @@ Request body:
 ###### GET `/api/v1/dashboard/queues/{queueId}/configuration`
 
 Returns the raw queue configuration as JSON.
+
+##### Maintenance
+
+###### GET `/api/v1/dashboard/queues/{queueId}/maintenance`
+
+Returns the maintenance service status for the queue. Only meaningful when `HostMaintenance` is enabled for the queue in the dashboard configuration. See [Maintenance Mode](https://github.com/blehnen/DotNetWorkQueue/wiki/MaintenanceMode).
+
+| Field | Description |
+|-------|-------------|
+| `hostMaintenance` | Whether the dashboard is configured to host maintenance for this queue |
+| `isRunning` | Whether the maintenance service is currently running |
+| `lastRunUtc` | UTC timestamp of the last completed maintenance run (null if not yet run) |
+
+##### Consumers
+
+Consumer tracking endpoints are available when `EnableConsumerTracking` is enabled (default: true). See [Dashboard Client](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardClient) for a typed client that manages registration and heartbeats automatically.
+
+###### POST `/api/v1/dashboard/consumers/register`
+
+Registers a consumer with the dashboard. Returns a `ConsumerId` and the recommended `HeartbeatIntervalSeconds`.
+
+Request body:
+
+```json
+{
+  "queueName": "OrderQueue",
+  "machineName": "WORKER-01",
+  "processId": 12345,
+  "friendlyName": "Worker-1"
+}
+```
+
+###### POST `/api/v1/dashboard/consumers/heartbeat`
+
+Sends a heartbeat for a registered consumer. Should be called at the interval returned during registration.
+
+Request body:
+
+```json
+{
+  "consumerId": "guid"
+}
+```
+
+###### DELETE `/api/v1/dashboard/consumers/{consumerId}`
+
+Unregisters a consumer.
+
+###### GET `/api/v1/dashboard/consumers`
+
+Returns all active consumers. Optionally filter by queue with `?queueId={guid}`.
+
+###### GET `/api/v1/dashboard/consumers/count`
+
+Returns a dictionary of consumer counts keyed by queue ID.

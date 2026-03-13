@@ -12,8 +12,11 @@ The Dashboard UI is a Blazor Server application that provides a web interface fo
 - Requeue individual or all error messages
 - Reset individual or all stale messages
 - Delete messages and bulk-delete errors
+- Active consumer tracking with machine name, PID, and uptime
+- Consumer count badges on queue cards
 - Scheduled job listing
 - Queue configuration display
+- Maintenance status display (when host maintenance is enabled)
 - Configurable auto-refresh (default 10 seconds)
 - Optional login with cookie-based authentication
 - Dark theme via MudBlazor

@@ -7,6 +7,9 @@
 | `EnableSwagger` | bool | `true` | Enables Swagger/OpenAPI UI at `/swagger` |
 | `AuthorizationPolicy` | string | `null` | ASP.NET Core authorization policy name applied to all dashboard endpoints |
 | `ApiKey` | string | `null` | When set, all endpoints require an `X-Api-Key` header matching this value |
+| `EnableConsumerTracking` | bool | `true` | Enable consumer registration and heartbeat tracking |
+| `ConsumerHeartbeatIntervalSeconds` | int | `30` | Heartbeat interval returned to consumers; also controls pruning frequency |
+| `ConsumerStaleThresholdSeconds` | int | `90` | Seconds without heartbeat before a consumer is pruned |
 
 ##### Adding connections
 
@@ -35,6 +38,7 @@ The transport init types are:
 | SQLite | `SqLiteMessageQueueInit` |
 | LiteDb | `LiteDbMessageQueueInit` |
 | Redis | `RedisQueueInit` |
+| Memory | `MemoryMessageQueueInit` |
 
 ##### Message interceptors
 
@@ -52,6 +56,62 @@ conn.AddQueue("EncryptedQueue", container =>
 ```
 
 Without matching interceptors, message body inspection will return encoded/encrypted data.
+
+###### Interceptor profiles
+
+You can register reusable interceptor configurations by name and reference them per-queue:
+
+```csharp
+builder.Services.AddDotNetWorkQueueDashboard(options =>
+{
+    options.AddInterceptorProfile("compressed", container =>
+    {
+        container.RegisterCollection<IMessageInterceptor>(new[] { typeof(GZipMessageInterceptor) });
+    });
+
+    options.AddConnection<SqlServerMessageQueueInit>(connectionString, conn =>
+    {
+        conn.DisplayName = "Production";
+        conn.AddQueue("CompressedQueue", interceptorProfile: "compressed");
+    });
+});
+```
+
+###### JSON-based interceptor configuration
+
+The built-in GZip and TripleDES interceptors can be configured entirely from `appsettings.json` without writing code:
+
+```json
+{
+  "Dashboard": {
+    "Connections": [
+      {
+        "Transport": "SqlServer",
+        "ConnectionString": "Server=myserver;Database=mydb;Trusted_Connection=true;",
+        "DisplayName": "Production",
+        "Queues": [
+          {
+            "QueueName": "EncryptedQueue",
+            "Interceptors": {
+              "GZip": {
+                "Enabled": true,
+                "MinimumSize": 150
+              },
+              "TripleDes": {
+                "Enabled": true,
+                "Key": "BASE64_ENCODED_KEY",
+                "IV": "BASE64_ENCODED_IV"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The priority order for interceptor configuration is: inline delegate > named profile > JSON options.
 
 ##### Authorization
 
@@ -84,6 +144,22 @@ builder.Services.AddDotNetWorkQueueDashboard(options =>
 ```
 
 All requests must then include the `X-Api-Key` header with the matching value. When Swagger is enabled and an API key is configured, the Swagger UI will include an API key input field.
+
+##### Consumer tracking
+
+When `EnableConsumerTracking` is true (the default), consumers can register with the dashboard and send periodic heartbeats. The dashboard tracks active consumers per queue and automatically prunes consumers that miss heartbeats.
+
+Use the [Dashboard Client](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardClient) package (`DashboardConsumerClient`) for automatic registration and heartbeat management.
+
+##### Host maintenance
+
+The dashboard can run queue maintenance monitors (heartbeat reset, expiration cleanup, error cleanup) on behalf of your consumers. Enable per-queue:
+
+```csharp
+conn.AddQueue("OrderQueue", hostMaintenance: true);
+```
+
+See [Maintenance Mode](https://github.com/blehnen/DotNetWorkQueue/wiki/MaintenanceMode) for details on configuring consumers to use external maintenance.
 
 ##### Error handling
 

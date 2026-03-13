@@ -10,7 +10,9 @@ The Dashboard API provides a REST interface for monitoring and managing DotNetWo
 - Manage error messages (view, requeue, delete)
 - Edit message bodies, reset stale messages, delete messages
 - Query scheduled jobs
-- Supports all transports: SQL Server, PostgreSQL, SQLite, LiteDb, Redis
+- Track active consumers per queue
+- Host queue maintenance monitors centrally
+- Supports all transports: SQL Server, PostgreSQL, SQLite, LiteDb, Redis, Memory
 
 ##### Installation
 
@@ -100,3 +102,4 @@ Swagger UI is enabled by default. Once the application is running, navigate to `
 - [Dashboard Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration) — Options, authorization, and interceptor setup
 - [Dashboard API Reference](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi) — Full endpoint documentation
 - [Dashboard UI](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi) — Blazor Server web interface for the dashboard
+- [Dashboard Client](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardClient) — Standalone typed C# client and consumer registration
