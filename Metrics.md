@@ -86,11 +86,15 @@ scrape_configs:
       - targets: ['localhost:5000']    # your app's host:port
 ```
 
-**4. Grafana** — add Prometheus as a data source, then query metrics like `DotNetWorkQueue_myqueue_SendMessagesMeter_total`.
+**4. Query in Prometheus** — go to `http://localhost:9090`, type your queue name with underscores (e.g. `myqueue_`) and autocomplete will show available metrics.
+
+> **Note:** OTLP converts dots to underscores in Prometheus. Metric names appear as `myqueue_Serializer_ConvertMessageToBytesHistogram_Bytes_bucket` rather than `myqueue.Serializer.ConvertMessageToBytesHistogram`. Search by your **queue name** prefix to find all metrics.
+
+**5. Grafana** (optional) — add Prometheus as a data source, then build dashboards from the same metric names.
 
 ###### OTLP (OpenTelemetry Protocol)
 
-For backends that accept OTLP (Jaeger, Grafana Cloud, Azure Monitor, Datadog, etc.):
+For backends that accept OTLP (Prometheus, Grafana Cloud, Azure Monitor, Datadog, etc.):
 
 ```
 dotnet add package OpenTelemetry.Extensions.Hosting
@@ -104,10 +108,14 @@ builder.Services.AddOpenTelemetry()
         metrics.AddMeter("DotNetWorkQueue");
         metrics.AddOtlpExporter(options =>
         {
-            options.Endpoint = new Uri("http://localhost:4317");  // your OTLP endpoint
+            // Prometheus OTLP endpoint (requires --web.enable-otlp-receiver flag)
+            options.Endpoint = new Uri("http://localhost:9090/api/v1/otlp/v1/metrics");
+            options.Protocol = OpenTelemetry.Exporter.OtlpExportProtocol.HttpProtobuf;
         });
     });
 ```
+
+For gRPC-based OTLP collectors (Jaeger, OpenTelemetry Collector), use `http://localhost:4317` with the default gRPC protocol instead.
 
 ###### Console (debugging)
 
