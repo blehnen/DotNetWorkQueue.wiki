@@ -10,7 +10,7 @@ Metrics are enabled by default. The following metric types are recorded:
 - **Timer** — Duration tracking
 - **Gauge** — Observable values via lambda functions
 
-All metrics are published under the `DotNetWorkQueue` meter name. Each metric is prefixed with the queue name (e.g. `myqueue.SendMessagesMeter`).
+All metrics are published under the `DotNetWorkQueue` meter name. Each metric is prefixed with `dotnetworkqueue.{queueName}` (e.g. `dotnetworkqueue.myqueue.Serializer.SendMessagesMeter`). In Prometheus, dots become underscores: `dotnetworkqueue_myqueue_Serializer_SendMessagesMeter`.
 
 ##### Available metrics
 
@@ -86,11 +86,22 @@ scrape_configs:
       - targets: ['localhost:5000']    # your app's host:port
 ```
 
-**4. Query in Prometheus** — go to `http://localhost:9090`, type your queue name with underscores (e.g. `myqueue_`) and autocomplete will show available metrics.
+**4. Query in Prometheus** — go to `http://localhost:9090`, type `dotnetworkqueue_` and autocomplete will show all queue metrics.
 
-> **Note:** OTLP converts dots to underscores in Prometheus. Metric names appear as `myqueue_Serializer_ConvertMessageToBytesHistogram_Bytes_bucket` rather than `myqueue.Serializer.ConvertMessageToBytesHistogram`. Search by your **queue name** prefix to find all metrics.
+> **Note:** OTLP converts dots to underscores in Prometheus. Metric names appear as `dotnetworkqueue_myqueue_Serializer_ConvertMessageToBytesHistogram_Bytes_bucket`. All DotNetWorkQueue metrics share the `dotnetworkqueue_` prefix.
 
-**5. Grafana** (optional) — add Prometheus as a data source, then build dashboards from the same metric names.
+**5. Grafana** (optional) — a pre-built dashboard is included in the [samples repo](https://github.com/blehnen/DotNetWorkQueue.Samples).
+
+To import it:
+1. Add Prometheus as a data source in Grafana (Connections → Data sources → Prometheus → enter your Prometheus URL)
+2. Go to Dashboards → New → Import → Upload JSON file
+3. Select `grafana-dashboard.json` from the samples repo root
+4. Pick your Prometheus data source when prompted
+5. The queue name dropdown auto-populates from available metrics
+
+The dashboard includes panels for message throughput (sent, received, committed, rollbacks, errors, retries), send/receive rates, error and retry rates, message handler duration, commits and rollbacks over time, heartbeat and maintenance counters, serialization time and message sizes, and interceptor encode/decode time.
+
+![DotNetWorkQueue Grafana Dashboard](https://raw.githubusercontent.com/blehnen/DotNetWorkQueue.Samples/master/Screenshot%202026-03-16%20125801.png)
 
 ###### OTLP (OpenTelemetry Protocol)
 
