@@ -6,28 +6,20 @@ Once a message is committed or deleted, it's gone from the queue tables. History
 
 ##### Enabling history
 
-History has two parts: the history table (created once) and runtime tracking (enabled per consumer/producer).
+History has two parts: the history table (created once) and runtime tracking (enabled per consumer).
 
 **Step 1: Create the queue with history enabled**
 
-The history table is created during queue creation. You need to enable it in the container before calling `CreateQueue()`:
+Set `EnableHistory = true` on the transport options when creating the queue:
 
 ```csharp
-using (var creator = new QueueCreationContainer<SqLiteMessageQueueInit>(
-    serviceRegister =>
-    {
-        // Enable history so the table is created
-        serviceRegister.Register<IHistoryConfiguration>(() =>
-        {
-            var config = new HistoryConfiguration { Enabled = true };
-            return config;
-        }, LifeStyles.Singleton);
-    }))
+using (var creator = new QueueCreationContainer<SqLiteMessageQueueInit>())
 {
     using (var creation = creator.GetQueueCreation<SqLiteMessageQueueCreation>(queueConnection))
     {
         creation.Options.EnableStatus = true;
         creation.Options.EnableStatusTable = true;
+        creation.Options.EnableHistory = true;  // creates the history table
         var result = creation.CreateQueue();
     }
 }
