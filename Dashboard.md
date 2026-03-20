@@ -12,6 +12,9 @@ The Dashboard API provides a REST interface for monitoring and managing DotNetWo
 - Query scheduled jobs
 - Track active consumers per queue
 - Host queue maintenance monitors centrally
+- View message history and lifecycle events
+- Purge old history records by retention age
+- Cancel running messages (cooperative, in-process only)
 - Supports all transports: SQL Server, PostgreSQL, SQLite, LiteDb, Redis, Memory
 
 ##### Installation

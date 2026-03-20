@@ -15,6 +15,11 @@ The following features are available. Transports may also support additional fea
 3) Expiration - Work can be expired; it will not be sent to a worker.
 
 4) Delay - work can be delayed. Depending on the transport, the delay may be approximate.
+n5) Message history — opt-in lifecycle tracking (enqueue, processing, complete, error, expire) with configurable retention and dashboard integration.
+
+6) Per-message cancellation — cooperative cancellation of running messages via the dashboard or programmatically.
+
+7) Message ID logging scope — MessageId and CorrelationId are automatically pushed into ILogger scope during handler execution for structured log correlation.
 
 #### License
 

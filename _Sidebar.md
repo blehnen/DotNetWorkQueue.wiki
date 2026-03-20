@@ -21,6 +21,7 @@
 	* [Dashboard UI](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi)
 	* [Dashboard Client](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardClient)
 1. [Maintenance Mode](https://github.com/blehnen/DotNetWorkQueue/wiki/MaintenanceMode)
+1. [Message History](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory)
 1. [Transports](https://github.com/blehnen/DotNetWorkQueue/wiki/Transports)
 	* [SQL Server](https://github.com/blehnen/DotNetWorkQueue/wiki/SqlServerTransport)
 		* [Additonal dequeue columns](https://github.com/blehnen/DotNetWorkQueue/wiki/UserDequeueColumns)

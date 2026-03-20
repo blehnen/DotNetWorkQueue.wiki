@@ -20,6 +20,8 @@ The Dashboard UI is a Blazor Server application that provides a web interface fo
 - Configurable auto-refresh (default 10 seconds)
 - Optional login with cookie-based authentication
 - Dark theme via MudBlazor
+- Message history tab with status filtering, duration display, expandable exceptions, pagination, and purge
+- Per-message cancellation button for messages in Processing status (requires in-process consumer)
 
 ##### Installation
 

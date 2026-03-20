@@ -193,3 +193,24 @@ Returns all active consumers. Optionally filter by queue with `?queueId={guid}`.
 ###### GET `/api/v1/dashboard/consumers/count`
 
 Returns a dictionary of consumer counts keyed by queue ID.
+
+##### Message history
+
+| Method | URL | Description |
+|--------|-----|-------------|
+| GET | `/api/v1/dashboard/queues/{queueId}/history?pageIndex=0&pageSize=25&status=` | Paged list of history records, optionally filtered by status (0=Enqueued, 1=Processing, 2=Complete, 3=Error, 4=Deleted, 5=Expired) |
+| GET | `/api/v1/dashboard/queues/{queueId}/history/{messageId}` | History record for a specific message. Returns 404 if not found. |
+| GET | `/api/v1/dashboard/queues/{queueId}/history/count?status=` | Total count of history records, optionally filtered by status |
+| DELETE | `/api/v1/dashboard/queues/{queueId}/history?olderThanDays=30` | Purge history records older than the specified number of days (default 30). Returns `{ "deleted": N }`. |
+
+History endpoints return data only when `IHistoryConfiguration.Enabled = true` on the queue. When disabled, list returns empty, count returns 0, and purge returns 0.
+
+See [Message History](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory) for configuration details.
+
+##### Message cancellation
+
+| Method | URL | Description |
+|--------|-----|-------------|
+| POST | `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/cancel` | Request cancellation of a running message. Returns 200 if cancellation was requested, 404 if the message is not currently being processed, 409 if no consumer is running in-process. |
+
+Cancellation is cooperative — the user's message handler must check `workerNotification.MessageCancellation.Token` for the cancellation to take effect. This endpoint only works when the dashboard and consumer are running in the same process.
