@@ -27,7 +27,14 @@ using (var schedulerContainer = new SchedulerContainer())
                 var queue = queueContainer.CreateConsumerMethodQueueScheduler(queueConnection, factory)
                  )
                 {
-                	queue.Start();
+                	var notifications = new ConsumerQueueNotifications(
+                        (n) => Console.WriteLine($"Error: {n.Error}"),
+                        (n) => Console.WriteLine($"Receive error: {n.Error}"),
+                        (n) => Console.WriteLine($"Moved to error queue: {n.MessageId}"),
+                        (n) => Console.WriteLine($"Poison message: {n.MessageId}"),
+                        (n) => Console.WriteLine($"Rollback: {n.MessageId}"),
+                        (n) => Console.WriteLine($"Completed: {n.MessageId}"));
+                	queue.Start(notifications);
                     Console.WriteLine("Processing messages - press any key to stop");
                     Console.ReadKey((true));
                }
@@ -43,7 +50,7 @@ When your linq statement finishes with no errors, the statement will be acked an
 - The queue shutting down. A cancel token is provided for this.
 	- If the transport supports rollback, you may throw an operation canceled exception to requeue the message
 
-For example, here is how you can check to see if canelazation is requested, and also force a requeue. Note that we are verifying that the transport supports rollbacks first.
+For example, here is how you can check to see if cancellation is requested, and also force a requeue. Note that we are verifying that the transport supports rollbacks first.
 
 You will have to pass the IWorkerNotifications instance to your statement in order to check these flags.
 
@@ -55,10 +62,10 @@ var result = queue.Send((m, w) => Console.WriteLine(w.TransportSupportsRollback)
 
 
 ```csharp
-if (w.TransportSupportsRollback && w.WorkerStopping.CancelWorkToken.IsCancellationRequested)
+if (w.TransportSupportsRollback && w.MessageCancellation.Token.IsCancellationRequested)
 {
-	w.Log.Log(DotNetWorkQueue.Logging.LogLevel.Debug, () => "Cancel has been requested - aborting");
-	w.WorkerStopping.CancelWorkToken.ThrowIfCancellationRequested();
+	logger.LogDebug("Cancel has been requested - aborting");
+	w.MessageCancellation.Token.ThrowIfCancellationRequested();
 }
 ```
 

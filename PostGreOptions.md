@@ -1,7 +1,7 @@
 #### Postgre options
 
-The transport provides only one way to obtain the current time
+The PostgreSQL transport obtains the current time from the PostgreSQL server rather than the application host. This ensures consistent time handling across multiple consumers running on different machines.
 
-- From Postgre server
+- **Time source**: PostgreSQL server
 
-The queue will obtain the current time from the server as needed.
+Queue feature flags (delayed processing, heartbeat, message expiration, priority, status, etc.) are configured at queue creation time and cannot be changed afterward. See [PostGreQueueCreationOptions](https://github.com/blehnen/DotNetWorkQueue/wiki/PostGreQueueCreationOptions) for the full list of creation-time options.

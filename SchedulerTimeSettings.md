@@ -5,7 +5,7 @@ You may inject time providers from any transport into a scheduler or into a tran
 [**Scheduler**]
 
 ```csharp
-private static List<IDisposable> _extraQueueContainers;
+private static List<IDisposable> _extraQueueContainers = new List<IDisposable>();
 
 //all schedulers created from this container will get the indicated time provider
 using (var jobContainer = new JobSchedulerContainer(QueueCreation))
@@ -46,4 +46,4 @@ If injecting a time provider into a scheduler, you might want the same time prov
 
 Note that you can inject a time provider from one transport into another. For instance, you could make a redis queue obtain it's time from a SQL server instance.
 
-The only thing to keep in mind is that the container that created the time provider must stay alive / in scope. If it's disposed or goes out of scope before the consumer has finished running, errors will be thrown when the time factory is accssed.
+The only thing to keep in mind is that the container that created the time provider must stay alive / in scope. If it's disposed or goes out of scope before the consumer has finished running, errors will be thrown when the time factory is accessed.

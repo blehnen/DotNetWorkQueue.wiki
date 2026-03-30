@@ -30,7 +30,6 @@ public class SimpleMessage
 using System;
 using System.Threading.Tasks;
 using DotNetWorkQueue;
-using DotNetWorkQueue.Logging;
 using DotNetWorkQueue.Transport.SQLite.Basic;
 using Serilog;
 namespace SQLiteMemoryQueue
@@ -56,13 +55,21 @@ namespace SQLiteMemoryQueue
             {
                 using (var queueContainerSend = new QueueContainer<SqLiteMessageQueueInit>())
                 {
-                    using (var sendQueue = queueContainerSend.CreateProducer<SimpleMessage>(QueueName, ConnectionString))
+                    var queueConnection = new QueueConnection(QueueName, ConnectionString);
+                    using (var sendQueue = queueContainerSend.CreateProducer<SimpleMessage>(queueConnection))
                     {
                         using (var queueContainerConsumer = new QueueContainer<SqLiteMessageQueueInit>())
                         {
-                            using (var queue = queueContainerConsumer.CreateConsumer(QueueName, ConnectionString))
+                            using (var queue = queueContainerConsumer.CreateConsumer(queueConnection))
                             {
-                                queue.Start<SimpleMessage>(HandleMessages);
+                                var notifications = new ConsumerQueueNotifications(
+                                    (n) => Console.WriteLine($"Error: {n.Error}"),
+                                    (n) => Console.WriteLine($"Receive error: {n.Error}"),
+                                    (n) => Console.WriteLine($"Moved to error queue: {n.MessageId}"),
+                                    (n) => Console.WriteLine($"Poison message: {n.MessageId}"),
+                                    (n) => Console.WriteLine($"Rollback: {n.MessageId}"),
+                                    (n) => Console.WriteLine($"Completed: {n.MessageId}"));
+                                queue.Start<SimpleMessage>(HandleMessages, notifications);
 
                                 //process user input
                                 var keepRunning = true;
@@ -112,14 +119,15 @@ namespace SQLiteMemoryQueue
         }
         private static void HandleMessages(IReceivedMessage<SimpleMessage> message, IWorkerNotification notifications)
         {
-            notifications.Log.Log(LogLevel.Info, () => $"Processing message {message.MessageId.Id.Value}");
+            notifications.Log.LogInformation($"Processing message {message.MessageId.Id.Value}");
         }
 
         private static ICreationScope CreateQueue()
         {
             using (var createQueueContainer = new QueueCreationContainer<SqLiteMessageQueueInit>())
             {
-                using (var createQueue = createQueueContainer.GetQueueCreation<SqLiteMessageQueueCreation>(QueueName, ConnectionString))
+                var queueConnection = new QueueConnection(QueueName, ConnectionString);
+                using (var createQueue = createQueueContainer.GetQueueCreation<SqLiteMessageQueueCreation>(queueConnection))
                 {
                     createQueue.CreateQueue();
                     return createQueue.Scope; //hold onto the scope to prevent the queue from being deleted

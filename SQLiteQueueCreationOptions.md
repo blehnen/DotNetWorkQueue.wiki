@@ -97,3 +97,19 @@ RPCReceive
 
 When using RPC, you'll need to create two queues. An RpcSend and an RpcReceive. When running the RPC queue, you'll pass it both queues so that it knows where to write requests and listen for responses
 
+- Enable History
+
+When enabled, a message history table is created that tracks message lifecycle events (enqueue, processing, complete, error, etc.). Defaults to false.
+
+```csharp
+createQueue.Options.EnableHistory = true;
+```
+
+- Enable Hold Transaction Until Message Committed
+
+If true, a transaction will be held open until the message has finished processing. This prevents other workers from seeing the message until processing is confirmed complete. Note that this option cannot be combined with heartbeat.
+
+```csharp
+createQueue.Options.EnableHoldTransactionUntilMessageCommitted = true;
+```
+

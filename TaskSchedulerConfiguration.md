@@ -40,5 +40,5 @@ How long to wait for the thread pool to finish before panicing. Generally speaki
 
 
 ```csharp
-taskScheduler.Configuration.WaitForTheadPoolToFinish = TimeSpan.FromSeconds(5);
+taskScheduler.Configuration.WaitForThreadPoolToFinish = TimeSpan.FromSeconds(5);
 ```

@@ -1,4 +1,4 @@
-#### Consuming Linq Statemeents
+#### Consuming Linq Statements
 
 You may consume Linq statements in a couple of different ways. Either via dedicated worker threads, or via a pool of shared threads between multiple queues [ConsumerLinqAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerLinqAsync)
 
@@ -6,7 +6,7 @@ You may consume Linq statements in a couple of different ways. Either via dedica
 
 You'll need the following
 
-- The transport your connecting to, determined by the transport init module you specify when creating the container.
+- The transport you're connecting to, determined by the transport init module you specify when creating the container.
 - The connection string to the transport
 - The name of the queue
 
@@ -14,24 +14,33 @@ You'll need the following
 var queueConnection = new QueueConnection(queueName, connectionString);
 using (var queueContainer = new QueueContainer<QueueInit>())
 {
-	using (var queue = queueContainer.CreateMethodConsumer(queueConnection))
+	using (var queue = queueContainer.CreateConsumerMethodQueueScheduler(queueConnection, factory))
     {
     	queue.Configuration.Worker.WorkerCount = 4;
-        queue.Start();
+
+        var notifications = new ConsumerQueueNotifications(
+            (n) => logger.LogError($"Processing has failed {Environment.NewLine}{n.Error}"),
+            (n) => logger.LogError($"Processing has failed to dequeue a message {Environment.NewLine}{n.Error}"),
+            (n) => logger.LogError($"Processing has failed {Environment.NewLine}{n.MessageId}{Environment.NewLine}{n.Error}"),
+            (n) => logger.LogError($"Processing has triggered a poison message {Environment.NewLine}{n.MessageId}{Environment.NewLine}{n.Error}"),
+            (n) => logger.LogWarning($"Processing has triggered a rollback {Environment.NewLine}{n.MessageId}{Environment.NewLine}{n.Error}"),
+            (n) => logger.LogInformation($"Processing completed {n.MessageId}"));
+
+        queue.Start(notifications);
         Console.WriteLine("Processing messages - press any key to stop");
         Console.ReadKey((true));
 	}
 }
 ```
 
-Unlike the POCO queue, no delagate for message processing is used. Instead, the Linq statement is exceuted. All types must be resolvable, or errors will be thrown.
+Unlike the POCO queue, no delegate for message processing is used. Instead, the Linq statement is executed. All types must be resolvable, or errors will be thrown.
 
 You may want to check for the following conditions in your code
 
 - The queue shutting down. A cancel token is provided for this.
 	- If the transport supports rollback, you may throw an operation canceled exception to requeue the message
 
-For example, here is how you can check to see if canelazation is requested, and also force a requeue. Note that we are verifying that the transport supports rollbacks first.
+For example, here is how you can check to see if cancellation is requested, and also force a requeue. Note that we are verifying that the transport supports rollbacks first.
 
 You will have to pass the IWorkerNotifications instance to your statement in order to check these flags.
 
@@ -42,10 +51,10 @@ var result = queue.Send((m, w) => Console.WriteLine(w.TransportSupportsRollback)
 ```
 
 ```csharp
-if (w.TransportSupportsRollback && w.WorkerStopping.CancelWorkToken.IsCancellationRequested)
+if (w.TransportSupportsRollback && w.MessageCancellation.Token.IsCancellationRequested)
 {
-	w.Log.Log(DotNetWorkQueue.Logging.LogLevel.Debug, () => "Cancel has been requested - aborting");
-	w.WorkerStopping.CancelWorkToken.ThrowIfCancellationRequested();
+	logger.LogDebug("Cancel has been requested - aborting");
+	w.MessageCancellation.Token.ThrowIfCancellationRequested();
 }
 ```
 
@@ -59,4 +68,4 @@ queue.Dispose();
 
 Calling dispose on the queue container will dispose all queues created by that container as well.
 
-Dispose is blocking operation. Depending on your configuration settings and how quickly your message consuming code responds to cancels, it may take a while to return.
+Dispose is a blocking operation. Depending on your configuration settings and how quickly your message consuming code responds to cancels, it may take a while to return.

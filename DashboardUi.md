@@ -49,6 +49,8 @@ app.MapRazorComponents<App>()
 app.Run();
 ```
 
+> **Note:** Use `https://` in staging and production so that the API key and session cookies are encrypted in transit.
+
 ##### Configuration
 
 Configure the API connection and optional authentication in `appsettings.json`:
@@ -87,6 +89,8 @@ Bash:
 ```bash
 echo -n 'yourpassword' | sha256sum | cut -d' ' -f1
 ```
+
+> **Security warning:** SHA256 is a general-purpose digest, not a password hash. It offers no resistance to brute-force attacks. This authentication is intended for internal/intranet tooling. For internet-facing deployments, prefer a proper identity solution configured via `DashboardOptions.AuthorizationPolicy`. If using the built-in login, choose a long, random password (16+ characters).
 
 ##### Authentication
 

@@ -38,12 +38,20 @@ If you pass a delay with a message, and this setting is false, the delay will be
 createQueue.Options.EnableDelayedProcessing = true;
 ```
 
-- Holding a SQL transaction until the message is commited
+- Enable History
+
+Enables message processing history tracking. When enabled, a record of processed messages is retained. Defaults to `false`.
+
+```csharp
+createQueue.Options.EnableHistory = true;
+```
+
+- Holding a SQL transaction until the message is committed
 
 You can tell the queue to keep the de-queue transaction open until the message is done processing. This will strain your SQL server; only enable this if you really need it.
 
 ```csharp
-createQueue.Options.EnableHoldTransactionUntilMessageCommited = true;
+createQueue.Options.EnableHoldTransactionUntilMessageCommitted = true;
 ```
 
 - Enable Heartbeat

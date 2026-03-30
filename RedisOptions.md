@@ -8,7 +8,13 @@ The clear expired messages batch limit controls how many messages will be proces
 queue.Configuration.Options().ClearExpiredMessagesBatchLimit = 10;
 ```
 
-The Move delayed message batch limit controls how many delayed records will be processed in a single exceution of the LUA script.
+The clear error messages batch limit controls how many error messages will be processed in a single execution of the LUA script.
+
+```csharp
+queue.Configuration.Options().ClearErrorMessagesBatchLimit = 10;
+```
+
+The Move delayed message batch limit controls how many delayed records will be processed in a single execution of the LUA script.
 
 ```csharp
 queue.Configuration.Options().MoveDelayedMessagesBatchLimit = 10;
@@ -20,10 +26,10 @@ The Reset heart beat batch limit controls how many dead records will be processe
 queue.Configuration.Options().ResetHeartBeatBatchLimit = 10;
 ```
 
-The Delayed processing monintor time setting controls how often the script that moves delayed records will be run.  Note that higher values add addtional latancy to delayed messages.
+The Delayed processing monitor time setting controls how often the script that moves delayed records will be run. Note that higher values add additional latency to delayed messages.
 
 ```csharp
-queue.Configuration.Options().DelayedProcessingMonitorTime = TimeSpan.FromSeconds(1);
+queue.Configuration.Options().DelayedProcessingConfiguration.MonitorTime = TimeSpan.FromSeconds(1);
 ```
 
 The redis transport supports a few different ways to obtain the current time

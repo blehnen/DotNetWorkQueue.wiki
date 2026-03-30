@@ -10,7 +10,7 @@ Transports store the messages sent by producers. Consumers de-queue messages fro
 
 
 
-SQL server 2008 or higher should be all that's required.
+SQL Server 2014 or higher is required (via Microsoft.Data.SqlClient).
 
 
 
@@ -18,17 +18,14 @@ SQL server 2008 or higher should be all that's required.
 
 
 
-This has been tested on
-
-
-Ubuntu / Redis 3.0.2
+This transport uses StackExchange.Redis.
 
 
 
 * [SQLite](https://github.com/blehnen/DotNetWorkQueue/wiki/SQLiteTransport)
 
 
-The core SQLite C# driver is used; tested on version 1.0.101
+The core SQLite C# driver is used; tested on version 1.0.119
 
 
 * [Postgre](https://github.com/blehnen/DotNetWorkQueue/wiki/PostGreTransport)

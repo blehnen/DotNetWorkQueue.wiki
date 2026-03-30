@@ -8,7 +8,7 @@ The PostGre transport uses SQL tables to store messages. It supports the followi
 - User Defined metadata
 - Transactional or status based or FIFO with no rollback
 
-The PostGre transport requries that the queue be created before usage. This can be done manually, or via the queue creation classes.
+The PostGre transport requires that the queue be created before usage. This can be done manually, or via the queue creation classes.
 
 ###### Creating queues
 
@@ -56,7 +56,14 @@ using (var queueContainer = new QueueContainer<PostgreSqlMessageQueueInit>())
 {
 	using (var queue = queueContainer.CreateConsumer(queueConnection))
     {
-		queue.Start<SimpleMessage>(HandleMessages);
+		var notifications = new ConsumerQueueNotifications(
+		    (n) => Console.WriteLine($"Error: {n.Error}"),
+		    (n) => Console.WriteLine($"Receive error: {n.Error}"),
+		    (n) => Console.WriteLine($"Moved to error queue: {n.MessageId}"),
+		    (n) => Console.WriteLine($"Poison message: {n.MessageId}"),
+		    (n) => Console.WriteLine($"Rollback: {n.MessageId}"),
+		    (n) => Console.WriteLine($"Completed: {n.MessageId}"));
+		queue.Start<SimpleMessage>(HandleMessages, notifications);
 		Console.WriteLine("Processing messages - press any key to stop");
         Console.ReadKey((true));
     }
@@ -64,7 +71,7 @@ using (var queueContainer = new QueueContainer<PostgreSqlMessageQueueInit>())
 
 private void HandleMessages(IReceivedMessage<SimpleMessage> message, IWorkerNotification notifications)
 {
-	notifications.Log.Log(DotNetWorkQueue.Logging.LogLevel.Debug, () => $"Processing Message {message.Body.Message}");
+	notifications.Log.LogDebug($"Processing Message {message.Body.Message}");
 }
 
 ```

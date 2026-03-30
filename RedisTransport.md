@@ -2,15 +2,18 @@
 
 The redis transport uses LUA scripting to enqueue and dequeue records.
 
-It has been tested on the following platforms
-
-Ubuntu / Redis 3.0.2
-Windows Server 2008R2 / Redis 3.0.501
+It uses [StackExchange.Redis](https://github.com/StackExchange/StackExchange.Redis) and is tested against modern Redis versions.
 
 It supports the following
 
-- Message Delay
+- Priority
+- Status
+- HeartBeat
+- Delayed Processing
+- Status Table
+- Route
 - Message Expiration
+- Message Delay
 
 ###### Configuration
 
@@ -28,9 +31,9 @@ var connectionString = "192.168.0.212";
 var queueConnection = new QueueConnection(queueName, connectionString);
 using (var queueContainer = new QueueContainer<RedisQueueInit>())
 {
-	using (var queue = queueContainer.CreateProducer<SimpleMessage.SimpleMessage>(queueConnection))
+	using (var queue = queueContainer.CreateProducer<SimpleMessage>(queueConnection))
 	{
-		queue.Send(new SimpleMessage.SimpleMessage{Message = "hello world"});
+		queue.Send(new SimpleMessage{Message = "hello world"});
 	}
 }
 ```
@@ -43,7 +46,14 @@ using (var queueContainer = new QueueContainer<RedisQueueInit>())
 {
 	using (var queue = queueContainer.CreateConsumer(queueConnection))
     {
-		queue.Start<SimpleMessage.SimpleMessage>(HandleMessages);
+		var notifications = new ConsumerQueueNotifications(
+			(n) => Console.WriteLine($"Error: {n.Error}"),
+			(n) => Console.WriteLine($"Receive error: {n.Error}"),
+			(n) => Console.WriteLine($"Moved to error queue: {n.MessageId}"),
+			(n) => Console.WriteLine($"Poison message: {n.MessageId}"),
+			(n) => Console.WriteLine($"Rollback: {n.MessageId}"),
+			(n) => Console.WriteLine($"Completed: {n.MessageId}"));
+		queue.Start<SimpleMessage>(HandleMessages, notifications);
         Console.WriteLine("Processing messages - press any key to stop");
         Console.ReadKey((true));
     }

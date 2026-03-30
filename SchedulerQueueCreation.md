@@ -13,12 +13,11 @@ using (var jobQueueCreation =
 	{
     	createQueue.Options.EnableDelayedProcessing = false;
         createQueue.Options.EnableHeartBeat = false;
-        createQueue.Options.EnableHoldTransactionUntilMessageCommited = true;
+        createQueue.Options.EnableHoldTransactionUntilMessageCommitted = true;
         createQueue.Options.EnableStatus = true;
         scheduler.AddUpdateJob<SqlServerMessageQueueInit>(createQueue,
         "test job5",
-        "sampleSQL",
-        connectionString,
+        queueConnection,
         "min(*)",
         (message, workerNotification) => Console.WriteLine(message.MessageId.Id.Value));
     }

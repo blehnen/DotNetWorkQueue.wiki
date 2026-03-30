@@ -20,12 +20,6 @@ NOTE: This setting has not or little affect on transports that don't require pol
 queue.Configuration.Worker.SingleWorkerWhenNoWorkFound = true;
 ```
 
-You can tell the workers to abort when cancel requests are not respected inside of the cancel window. Enabling this is generally not something you want to do. Aborting a thread can be unpredictable. Async queues will always ignore this setting, as they are unable to abort threads started by the Task Factory.
-
-```csharp
-queue.Configuration.Worker.AbortWorkerThreadsWhenStopping = false;
-```
-
 This setting controls how long the queue waits after issuing a cancel. After this time has expired, the queue will:
 
 - Abort the worker threads

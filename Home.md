@@ -4,22 +4,33 @@ This library was created to handle distributed work. It was also created due to 
 
 A redis transport was added afterwards. Lua scripting is used to handle the operations. A SQLite transport was added in 2016.
 
-The following features are available. Transports may also support additional features. Note that some features depend on how you have configured the transport. For instance, if Redis crashes, you may loose messages not yet committed to disk.
+The following features are available. Transports may also support additional features. Note that some features depend on how you have configured the transport. For instance, if Redis crashes, you may lose messages not yet committed to disk.
 
 1) Durable. When sending a message, once you receive the ack, the transport has acknowledged receipt of the message.
 
 2) 'At least once' delivery. Work will be delivered at least once. You may receive duplicate messages depending on various factors. For instance, if a network partition occurs right before a message is completed, that message may be delivered again. You should consider this when implementing message processing logic.
 
-2) Heartbeat - Work held by failed workers can be picked up by other workers.
+3) Heartbeat - Work held by failed workers can be picked up by other workers.
 
-3) Expiration - Work can be expired; it will not be sent to a worker.
+4) Expiration - Work can be expired; it will not be sent to a worker.
 
-4) Delay - work can be delayed. Depending on the transport, the delay may be approximate.
-n5) Message history — opt-in lifecycle tracking (enqueue, processing, complete, error, expire) with configurable retention and dashboard integration.
+5) Delay - work can be delayed. Depending on the transport, the delay may be approximate.
 
-6) Per-message cancellation — cooperative cancellation of running messages via the dashboard or programmatically.
+6) Message history — opt-in lifecycle tracking (enqueue, processing, complete, error, expire) with configurable retention and dashboard integration.
 
-7) Message ID logging scope — MessageId and CorrelationId are automatically pushed into ILogger scope during handler execution for structured log correlation.
+7) Per-message cancellation — cooperative cancellation of running messages via the dashboard or programmatically.
+
+8) Message ID logging scope — MessageId and CorrelationId are automatically pushed into ILogger scope during handler execution for structured log correlation.
+
+9) Message interception — compress or encrypt messages in transit via pluggable interceptors. See [MessageInterception](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageInterception).
+
+10) Job scheduler — schedule recurring work using Schyntax expressions with redundancy support. See [Scheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/Scheduler).
+
+11) Dashboard — monitor and manage queues via a REST API and Blazor Server UI. See [DashboardApi](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi).
+
+12) Maintenance mode — run maintenance monitors independently of consumers. See [MaintenanceMode](https://github.com/blehnen/DotNetWorkQueue/wiki/MaintenanceMode).
+
+13) Transports — SQL Server, Redis, PostgreSQL, SQLite, LiteDB, and in-memory backends.
 
 #### License
 

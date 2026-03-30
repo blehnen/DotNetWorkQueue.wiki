@@ -5,8 +5,12 @@ The LiteDb transport uses LiteDb databases to store messages. It supports the fo
 - Delayed messages
 - Message expiration
 - Status based queues
+- Routing
+- History tracking
 
-The LiteDb transport requries that the queue be created before usage. This can be done manually, or via the queue creation classes.
+Priority is not supported by the LiteDb transport.
+
+The LiteDb transport requires that the queue be created before usage. This can be done manually, or via the queue creation classes.
 
 ###### Creating queues
 
@@ -17,7 +21,7 @@ The LiteDb transport requries that the queue be created before usage. This can b
 var queueName = "testing";
 
 //only shared connections are supported
-var connectionString = $"Filename=c:\temp\queue.db;Connection=shared;";
+var connectionString = @"Filename=c:\temp\queue.db;Connection=shared;";
 
 var queueConnection = new QueueConnection(queueName, connectionString);
 using (var createQueueContainer = new QueueCreationContainer<LiteDbMessageQueueInit>())
@@ -55,7 +59,14 @@ using (var queueContainer = new QueueContainer<LiteDbMessageQueueInit>())
 {
 	using (var queue = queueContainer.CreateConsumer(queueConnection))
     {
-    	queue.Start<SimpleMessage>(HandleMessages);
+    	var notifications = new ConsumerQueueNotifications(
+            (n) => Console.WriteLine($"Error: {n.Error}"),
+            (n) => Console.WriteLine($"Receive error: {n.Error}"),
+            (n) => Console.WriteLine($"Moved to error queue: {n.MessageId}"),
+            (n) => Console.WriteLine($"Poison message: {n.MessageId}"),
+            (n) => Console.WriteLine($"Rollback: {n.MessageId}"),
+            (n) => Console.WriteLine($"Completed: {n.MessageId}"));
+        queue.Start<SimpleMessage>(HandleMessages, notifications);
         Console.WriteLine("Processing messages - press any key to stop");
         Console.ReadKey((true));
     }
@@ -63,7 +74,7 @@ using (var queueContainer = new QueueContainer<LiteDbMessageQueueInit>())
 
 private void HandleMessages(IReceivedMessage<SimpleMessage> message, IWorkerNotification notifications)
 {
-	notifications.Log.Log(DotNetWorkQueue.Logging.LogLevel.Debug, () => $"Processing Message {message.Body.Message}");
+	notifications.Log.LogDebug($"Processing Message {message.Body.Message}");
 }
 
 ```

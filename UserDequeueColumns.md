@@ -29,6 +29,13 @@ private static IAdditionalMessageData CreateData()
 
 When creating the consumer, you can specify static where/params or use a factory to set dynamic where/params as part of the de-queue
 
+> **Note:** The parameter type passed to `SetUserParametersAndClause` depends on the transport:
+> - **SQL Server:** `Microsoft.Data.SqlClient.SqlParameter`
+> - **PostgreSQL:** `Npgsql.NpgsqlParameter`
+> - **SQLite:** `System.Data.SQLite.SQLiteParameter`
+
+The following example is SQL Server-specific:
+
 ```csharp
 var dayofWeek = int.Parse(ConfigurationManager.AppSettings.ReadSetting("UserDayOfWeek"));
 log.Information($"Only processing items created on {((DayOfWeek)dayofWeek).ToString()}");
@@ -39,6 +46,7 @@ private static string WhereClause()
 	return "(DayOfWeek = @DayOfWeek)";
 }
 
+// SQL Server example — use NpgsqlParameter for PostgreSQL or SQLiteParameter for SQLite
 private static List<SqlParameter> Parameters(int dayOfWeek)
 {
 	var list = new List<SqlParameter>();

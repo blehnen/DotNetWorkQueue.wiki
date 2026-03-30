@@ -43,7 +43,7 @@ createQueue.Options.EnableDelayedProcessing = true;
 You can tell the queue to keep the de-queue transaction open until the message is done processing. This will strain your server; only enable this if you really need it.
 
 ```csharp
-createQueue.Options.EnableHoldTransactionUntilMessageCommited = true;
+createQueue.Options.EnableHoldTransactionUntilMessageCommitted = true;
 ```
 
 - Enable Heartbeat
@@ -92,6 +92,14 @@ This table is automaticly enabled if user columns are added to the queue. They a
 
 ```csharp
 createQueue.Options.EnableStatusTable = true;
+```
+
+- Enable History
+
+The queue can be configured to record a history of processed messages. Defaults to false.
+
+```csharp
+createQueue.Options.EnableHistory = false;
 ```
 
 - Queue Type

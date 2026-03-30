@@ -15,47 +15,52 @@ You'll need the following
 ```csharp
 using (var schedulerContainer = new SchedulerContainer())
 {
-	using (var scheduler = schedulerContainer.CreateTaskScheduler())
+    using (var scheduler = schedulerContainer.CreateTaskScheduler())
+    {
+        var factory = schedulerContainer.CreateTaskFactory(scheduler);
+        factory.Scheduler.Configuration.MaximumThreads = 8;
+        factory.Scheduler.Configuration.MinimumThreads = 0;
+        factory.Scheduler.Start();
+        using (var queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
         {
-        	var factory = schedulerContainer.CreateTaskFactory(scheduler);
-            factory.scheduler.Configuration.MaximumThreads = 8;
-            factory.scheduler.Configuration.MinimumThreads = 0;
-            factory.scheduler.Start();
-            using (var queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
+            var queueConnection = new QueueConnection(queueName, connectionString);
+            using (var queue = queueContainer.CreateConsumerQueueScheduler(queueConnection, factory))
             {
-            	var queueConnection = new QueueConnection(queueName, connectionString);
-            	using (
-                var queue = queueContainer.CreateConsumerQueueScheduler(queueConnection, factory)
-                 )
-                {
-                	queue.Start<SimpleMessage>(Handle);
-                    Console.WriteLine("Processing messages - press any key to stop");
-                    Console.ReadKey((true));
-               }
- 		}
-	}
+                var notifications = new ConsumerQueueNotifications(
+                    (notification) => { /* handle errors */ },
+                    (notification) => { /* handle receive errors */ },
+                    (notification) => { /* handle message moved to error queue */ },
+                    (notification) => { /* handle poison message */ },
+                    (notification) => { /* handle rollback */ },
+                    (notification) => { /* handle completion */ });
+                queue.Start<SimpleMessage>(Handle, notifications);
+                Console.WriteLine("Processing messages - press any key to stop");
+                Console.ReadKey((true));
+            }
+        }
+    }
 }
 
 private void Handle(IReceivedMessage<SimpleMessage> m, IWorkerNotification n)
 {
-	//processing logic goes here
+    //processing logic goes here
 }
 ```
 
 You may use a default scheduler and factory by not passing one to the creation logic. However, this means you will be unable to change their configuration. It also means you won't be able to re-use the scheduler with multiple queues.
 
-When your delgate method finishes with no errors, the message will be acked and considered finished. However, you may wish to check for a condition in your logic
+When your delegate method finishes with no errors, the message will be acked and considered finished. However, you may wish to check for a condition in your logic
 
 - The queue shutting down. A cancel token is provided for this.
 	- If the transport supports rollback, you may throw an operation canceled exception to requeue the message
 
-For example, here is how you can check to see if canelazation is requested, and also force a requeue. Note that we are verifying that the transport supports rollbacks first.
+For example, here is how you can check to see if cancellation is requested, and also force a requeue. Note that we are verifying that the transport supports rollbacks first.
 
 ```csharp
-if (notifications.TransportSupportsRollback && notifications.WorkerStopping.CancelWorkToken.IsCancellationRequested)
+if (notifications.TransportSupportsRollback && notifications.MessageCancellation.Token.IsCancellationRequested)
 {
-	notifications.Log.Log(DotNetWorkQueue.Logging.LogLevel.Debug, () => "Cancel has been requested - aborting");
-	notifications.WorkerStopping.CancelWorkToken.ThrowIfCancellationRequested();
+    notifications.Log.LogDebug("Cancel has been requested - aborting");
+    notifications.MessageCancellation.Token.ThrowIfCancellationRequested();
 }
 ```
 

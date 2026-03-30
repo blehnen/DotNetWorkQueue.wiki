@@ -111,6 +111,8 @@ The built-in GZip and TripleDES interceptors can be configured entirely from `ap
 }
 ```
 
+> **Security warning:** Do not store Key or IV values in appsettings.json files committed to source control. Use .NET User Secrets for development and a secrets manager for production.
+
 The priority order for interceptor configuration is: inline delegate > named profile > JSON options.
 
 ##### Authorization
@@ -142,6 +144,8 @@ builder.Services.AddDotNetWorkQueueDashboard(options =>
     options.ApiKey = "my-secret-key";
 });
 ```
+
+> **Security note:** Never hardcode the API key in source code. Read it from an environment variable, .NET User Secrets, or a vault. Rotate the key periodically.
 
 All requests must then include the `X-Api-Key` header with the matching value. When Swagger is enabled and an API key is configured, the Swagger UI will include an API key input field.
 

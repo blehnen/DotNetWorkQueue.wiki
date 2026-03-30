@@ -26,3 +26,11 @@ The queue can create and update a seperate table that you can query to see the s
 ```csharp
 createQueue.Options.EnableStatusTable = true;
 ```
+
+- Enable History
+
+The queue can retain processed messages in a history table for auditing purposes. Defaults to false.
+
+```csharp
+createQueue.Options.EnableHistory = true;
+```

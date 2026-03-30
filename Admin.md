@@ -5,8 +5,18 @@
 The basic admin module can be created via the queue container, and provides access to methods to interact with data in the queue itself.
 
 ```csharp
- var admin = creator.CreateAdminFunctions(queueConnection);
- var count = admin.Count(null); //obtain current queue count
+using (var admin = queueContainer.CreateAdminApi())
+{
+    // Register one or more queue connections; each returns a Guid identifier
+    var id = admin.AddQueueConnection(queueContainer, queueConnection);
+
+    // Count messages — pass null for all statuses, or filter by QueueStatusAdmin
+    var total      = admin.Count(id, null);                               // all messages
+    var waiting    = admin.Count(id, QueueStatusAdmin.Waiting);           // waiting only
+    var processing = admin.Count(id, QueueStatusAdmin.Processing);        // processing only
+}
 ```
+
+`QueueStatusAdmin` values allow you to narrow the count to a specific message state. Passing `null` returns the total across all states.
 
 

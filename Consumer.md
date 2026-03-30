@@ -11,42 +11,79 @@ You'll need the following
 - The name of the queue
 - A delegate that will be called for each message to process
 
+`ConsumerQueueNotifications` provides 6 callback delegates for error handling and completion tracking.
+
 ```csharp
 using (var queueContainer = new QueueContainer<QueueInit>())
 {
     var queueConnection = new QueueConnection(queueName, connectionString);
-	using (var queue = queueContainer.CreateConsumer(queueConnection))
+    using (var queue = queueContainer.CreateConsumer(queueConnection))
     {
-    	queue.Configuration.Worker.WorkerCount = 4;
-		queue.Start<SimpleMessage>(Handle);
-		Console.WriteLine("Processing messages - press any key to stop");
+        queue.Configuration.Worker.WorkerCount = 4;
+
+        var notifications = new ConsumerQueueNotifications(
+            (notification) => Console.WriteLine($"Error: {notification.Error}"),
+            (notification) => Console.WriteLine($"Receive error: {notification.Error}"),
+            (notification) => Console.WriteLine($"Moved to error queue: {notification.MessageId}"),
+            (notification) => Console.WriteLine($"Poison message: {notification.MessageId}"),
+            (notification) => Console.WriteLine($"Rollback: {notification.MessageId}"),
+            (notification) => Console.WriteLine($"Completed: {notification.MessageId}"));
+
+        queue.Start<SimpleMessage>(HandleMessages, notifications);
+        Console.WriteLine("Processing messages - press any key to stop");
         Console.ReadKey((true));
     }
 }
 
-private void Handle(IReceivedMessage<SimpleMessage> m, IWorkerNotification n)
+private void HandleMessages(IReceivedMessage<SimpleMessage> message, IWorkerNotification notifications)
 {
-	//processing logic goes here
+    //processing logic goes here
 }
-
 ```
 
-When your delgate method finishes with no errors, the message will be acked and considered finished. However, you may wish to check for a condition in your logic
+When your delegate method finishes with no errors, the message will be acked and considered finished. However, you may wish to check for a condition in your logic
 
 - The queue shutting down. A cancel token is provided for this.
 	- If the transport supports rollback, you may throw an operation canceled exception to requeue the message
 
-For example, here is how you can check to see if canelazation is requested, and also force a requeue. Note that we are verifying that the transport supports rollbacks first.
+For example, here is how you can check to see if cancellation is requested, and also force a requeue. Note that we are verifying that the transport supports rollbacks first.
 
 ```csharp
-if (notifications.TransportSupportsRollback && notifications.WorkerStopping.CancelWorkToken.IsCancellationRequested)
+if (notifications.TransportSupportsRollback)
 {
-	notifications.Log.Log(DotNetWorkQueue.Logging.LogLevel.Debug, () => "Cancel has been requested - aborting");
-	notifications.WorkerStopping.CancelWorkToken.ThrowIfCancellationRequested();
+    var canceled = notifications.MessageCancellation.Token.WaitHandle.WaitOne(
+        TimeSpan.FromMilliseconds(processingTime));
+    if (canceled) throw new OperationCanceledException("Processing was canceled");
 }
 ```
 
-You could register a delegate with the Cancel token instead, so that you don't have to constantly check the token throughout your code.
+You could register a delegate with the cancel token instead, so that you don't have to constantly check the token throughout your code.
+
+##### IWorkerNotification properties
+
+The `IWorkerNotification` parameter passed to your handler exposes the following properties:
+
+| Property | Type | Description |
+|---|---|---|
+| `WorkerStopping` | `ICancelWork` | Indicates queue shutdown status; use to cooperatively stop long-running work |
+| `HeaderNames` | `IHeaders` | Provides access to well-known header names |
+| `HeartBeat` | `IWorkerHeartBeatNotification` | Heartbeat status for the current message |
+| `TransportSupportsRollback` | `bool` | Whether the transport supports rolling back a de-queue; always check before throwing `OperationCanceledException` |
+| `Log` | `ILogger` | Microsoft.Extensions.Logging logger scoped to the worker |
+| `Metrics` | `IMetrics` | Metrics logging |
+| `Tracer` | `ActivitySource` | OpenTelemetry `ActivitySource` for distributed tracing |
+| `MessageCancellation` | `IMessageCancellation` | Per-message cancellation token; fires on graceful shutdown or a dashboard-initiated cancel |
+
+##### Logging inside a handler
+
+Use the standard MEL extension methods on `notifications.Log`:
+
+```csharp
+notifications.Log.LogDebug($"Starting message {message.MessageId.Id.Value}");
+notifications.Log.LogInformation($"Processing complete");
+notifications.Log.LogWarning($"Retrying due to transient error");
+notifications.Log.LogError($"Unhandled exception during processing");
+```
 
 ##### Stopping the queue
 
@@ -58,4 +95,4 @@ queue.Dispose();
 
 Calling dispose on the queue container will dispose all queues created by that container as well.
 
-Dispose is blocking operation. Depending on your configuration settings and how quickly your message consuming code responds to cancels, it may take a while to return.
+Dispose is a blocking operation. Depending on your configuration settings and how quickly your message consuming code responds to cancels, it may take a while to return.

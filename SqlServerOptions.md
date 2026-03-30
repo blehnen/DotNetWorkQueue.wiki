@@ -1,7 +1,9 @@
-#### SQL server options
+#### SQL Server Options
 
-The SQL server transport provides only one way to obtain the current time
+**Time source**
 
-- From SQL server
+The SQL Server transport obtains the current time directly from SQL Server (`GetUTCDate()`). There is no configuration required for this; the transport always uses the server clock for delayed processing, message expiration, and heartbeat timestamps. This ensures time consistency across multiple application instances connecting to the same SQL Server.
 
-The queue will obtain the current time from SQL server as needed.
+**Feature flags**
+
+Queue feature flags — such as `EnableHistory`, `EnableStatus`, `EnableHeartBeat`, `EnableDelayedProcessing`, and others — are configured at queue creation time and cannot be changed afterwards. See [SqlServerQueueCreationOptions](https://github.com/blehnen/DotNetWorkQueue/wiki/SqlServerQueueCreationOptions) for the full list.
