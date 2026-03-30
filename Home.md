@@ -16,21 +16,21 @@ The following features are available. Transports may also support additional fea
 
 5) Delay - work can be delayed. Depending on the transport, the delay may be approximate.
 
-6) Message history — opt-in lifecycle tracking (enqueue, processing, complete, error, expire) with configurable retention and dashboard integration.
+6) Message history - you can opt into lifecycle tracking per message (enqueue, processing, complete, error, expire). Records are kept for a configurable retention period and show up in the dashboard. See [MessageHistory](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory).
 
-7) Per-message cancellation — cooperative cancellation of running messages via the dashboard or programmatically.
+7) Per-message cancellation - running messages can be canceled cooperatively from the dashboard or in code.
 
-8) Message ID logging scope — MessageId and CorrelationId are automatically pushed into ILogger scope during handler execution for structured log correlation.
+8) Message ID logging scope - MessageId and CorrelationId get pushed into ILogger scope automatically when your handler runs, so structured logs correlate back to specific messages.
 
-9) Message interception — compress or encrypt messages in transit via pluggable interceptors. See [MessageInterception](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageInterception).
+9) Message interception - you can compress or encrypt messages in transit with pluggable interceptors. See [MessageInterception](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageInterception).
 
-10) Job scheduler — schedule recurring work using Schyntax expressions with redundancy support. See [Scheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/Scheduler).
+10) Job scheduler - schedule recurring work with [Schyntax](https://github.com/schyntax/schyntax) expressions. Multiple schedulers can run for redundancy. See [Scheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/Scheduler).
 
-11) Dashboard — monitor and manage queues via a REST API and Blazor Server UI. See [DashboardApi](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi).
+11) Dashboard - a REST API and Blazor Server UI for monitoring and managing queues. See [Dashboard](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard).
 
-12) Maintenance mode — run maintenance monitors independently of consumers. See [MaintenanceMode](https://github.com/blehnen/DotNetWorkQueue/wiki/MaintenanceMode).
+12) Maintenance mode - you can run maintenance monitors (heartbeat reset, expiration cleanup) separately from your consumers if you want centralized control. See [MaintenanceMode](https://github.com/blehnen/DotNetWorkQueue/wiki/MaintenanceMode).
 
-13) Transports — SQL Server, Redis, PostgreSQL, SQLite, LiteDB, and in-memory backends.
+13) Transports - SQL Server, Redis, PostgreSQL, SQLite, LiteDB, and an in-memory backend.
 
 #### License
 
