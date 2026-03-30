@@ -46,7 +46,7 @@ private static string WhereClause()
 	return "(DayOfWeek = @DayOfWeek)";
 }
 
-// SQL Server example — use NpgsqlParameter for PostgreSQL or SQLiteParameter for SQLite
+// SQL Server example - use NpgsqlParameter for PostgreSQL or SQLiteParameter for SQLite
 private static List<SqlParameter> Parameters(int dayOfWeek)
 {
 	var list = new List<SqlParameter>();

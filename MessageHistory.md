@@ -85,13 +85,13 @@ Rollbacks increment a retry counter and reset the status back to Enqueued.
 
 ##### Body storage
 
-By default, history does not store the message body — it's an audit trail, not a backup. Set `StoreBody = true` to store the serialized body and headers with each history record. This lets the dashboard display the body for completed messages, but increases storage on high-throughput queues.
+By default, history does not store the message body. It's an audit trail, not a backup. Set `StoreBody = true` to store the serialized body and headers with each history record. This lets the dashboard display the body for completed messages, but increases storage on high-throughput queues.
 
 Error messages already persist bodies in the error table, so the most common debugging scenario is covered without body storage.
 
 ##### Retention and purge
 
-A `ClearHistoryMonitor` runs periodically (default: once per day) and deletes records older than `RetentionDays` (default: 30). This follows the same pattern as the error message cleanup monitor — it runs as part of the maintenance monitors and works with both `MaintenanceMode.Consumer` and `MaintenanceMode.External`.
+A `ClearHistoryMonitor` runs periodically (default: once per day) and deletes records older than `RetentionDays` (default: 30). It works the same way as the error message cleanup monitor, running as part of the maintenance monitors with both `MaintenanceMode.Consumer` and `MaintenanceMode.External`.
 
 ##### Configuration reference
 

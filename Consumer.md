@@ -61,12 +61,12 @@ You could register a delegate with the cancel token instead, so that you don't h
 
 ##### IWorkerNotification properties
 
-The `IWorkerNotification` parameter passed to your handler exposes the following properties:
+Your handler receives an `IWorkerNotification` with these properties:
 
 | Property | Type | Description |
 |---|---|---|
-| `WorkerStopping` | `ICancelWork` | Indicates queue shutdown status; use to cooperatively stop long-running work |
-| `HeaderNames` | `IHeaders` | Provides access to well-known header names |
+| `WorkerStopping` | `ICancelWork` | Fires when the queue is shutting down; check this to stop long-running work cooperatively |
+| `HeaderNames` | `IHeaders` | Well-known header names |
 | `HeartBeat` | `IWorkerHeartBeatNotification` | Heartbeat status for the current message |
 | `TransportSupportsRollback` | `bool` | Whether the transport supports rolling back a de-queue; always check before throwing `OperationCanceledException` |
 | `Log` | `ILogger` | Microsoft.Extensions.Logging logger scoped to the worker |

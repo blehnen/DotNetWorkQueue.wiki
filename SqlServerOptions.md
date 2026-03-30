@@ -2,8 +2,8 @@
 
 **Time source**
 
-The SQL Server transport obtains the current time directly from SQL Server (`GetUTCDate()`). There is no configuration required for this; the transport always uses the server clock for delayed processing, message expiration, and heartbeat timestamps. This ensures time consistency across multiple application instances connecting to the same SQL Server.
+The SQL Server transport gets its time from `GetUTCDate()` on the server. No configuration needed. The server clock is always used for delayed processing, expiration, and heartbeat timestamps, so multiple app instances stay in sync.
 
 **Feature flags**
 
-Queue feature flags — such as `EnableHistory`, `EnableStatus`, `EnableHeartBeat`, `EnableDelayedProcessing`, and others — are configured at queue creation time and cannot be changed afterwards. See [SqlServerQueueCreationOptions](https://github.com/blehnen/DotNetWorkQueue/wiki/SqlServerQueueCreationOptions) for the full list.
+Queue feature flags (`EnableHistory`, `EnableStatus`, `EnableHeartBeat`, `EnableDelayedProcessing`, etc.) are set at queue creation time and can't be changed after. See [SqlServerQueueCreationOptions](https://github.com/blehnen/DotNetWorkQueue/wiki/SqlServerQueueCreationOptions) for the full list.

@@ -1,14 +1,14 @@
 #### Metrics
 
-Metrics are provided via `System.Diagnostics.Metrics` in the core library. No additional package is needed.
+Metrics use `System.Diagnostics.Metrics` from the core library. No extra package needed.
 
-Metrics are enabled by default. The following metric types are recorded:
+Metrics are on by default. The following types are recorded:
 
-- **Counter** — State tracking (up/down counts)
-- **Meter** — Rate measurement (events per second)
-- **Histogram** — Distribution of values
-- **Timer** — Duration tracking
-- **Gauge** — Observable values via lambda functions
+- **Counter** - state tracking (up/down counts)
+- **Meter** - rate measurement (events per second)
+- **Histogram** - distribution of values
+- **Timer** - duration tracking
+- **Gauge** - observable values via lambda functions
 
 All metrics are published under the `DotNetWorkQueue` meter name. Each metric is prefixed with `dotnetworkqueue.{queueName}` (e.g. `dotnetworkqueue.myqueue.Serializer.SendMessagesMeter`). Some backends convert dots to underscores (e.g. `dotnetworkqueue_myqueue_Serializer_SendMessagesMeter`).
 
@@ -46,7 +46,7 @@ All metrics are published under the `DotNetWorkQueue` meter name. Each metric is
 
 ##### Collecting and exporting metrics
 
-DotNetWorkQueue does not ship an exporter. Use [OpenTelemetry.Metrics](https://github.com/open-telemetry/opentelemetry-dotnet) with whichever backend you prefer.
+DotNetWorkQueue doesn't ship an exporter. Use [OpenTelemetry.Metrics](https://github.com/open-telemetry/opentelemetry-dotnet) with whatever backend you prefer.
 
 ###### Prometheus (example)
 
@@ -193,4 +193,4 @@ The [samples repo](https://github.com/blehnen/DotNetWorkQueue.Samples) includes 
 
 ##### Disabling metrics
 
-If you do not configure an OpenTelemetry exporter, metrics are still recorded internally but have no meaningful performance overhead beyond the `System.Diagnostics.Metrics` instrumentation.
+If you don't configure an OpenTelemetry exporter, metrics are still recorded internally but the overhead from `System.Diagnostics.Metrics` instrumentation alone is negligible.

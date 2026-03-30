@@ -1,6 +1,6 @@
 #### Postgre options
 
-The PostgreSQL transport obtains the current time from the PostgreSQL server rather than the application host. This ensures consistent time handling across multiple consumers running on different machines.
+The PostgreSQL transport gets its time from the PostgreSQL server, not the application host. If you have consumers on multiple machines, they'll all agree on what time it is.
 
 - **Time source**: PostgreSQL server
 

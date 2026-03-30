@@ -1,6 +1,6 @@
 #### Dashboard UI
 
-The Dashboard UI is a Blazor Server application that provides a web interface for monitoring and managing DotNetWorkQueue queues. It connects to the [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard) over HTTP.
+The Dashboard UI is a Blazor Server app for monitoring and managing queues. It talks to the [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard) over HTTP.
 
 ##### Features
 
@@ -98,4 +98,4 @@ When `DashboardAuth:Username` and `DashboardAuth:PasswordHash` are configured, t
 
 ##### Architecture
 
-The Dashboard UI is a standalone web application that communicates with the [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard) service. They can be hosted together or separately. The UI does not connect directly to any queue databases — all data flows through the API.
+The UI is a standalone web app that talks to the [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard) service. You can host them together or separately. The UI never connects to queue databases directly; everything goes through the API.

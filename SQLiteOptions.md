@@ -10,7 +10,7 @@ Queue feature flags (delayed processing, heartbeat, message expiration, priority
 
 ##### EnableWalMode
 
-SQLite has a unique `EnableWalMode` option (default: `true`) that enables WAL (Write-Ahead Logging) journal mode. WAL mode generally provides better concurrent read/write performance by allowing readers and a single writer to operate simultaneously without blocking each other.
+SQLite has an `EnableWalMode` option (default: `true`) that turns on WAL (Write-Ahead Logging) journal mode. In WAL mode, readers don't block the writer and the writer doesn't block readers, so you typically get better throughput.
 
 This setting only applies to file-based databases. In-memory databases ignore it.
 

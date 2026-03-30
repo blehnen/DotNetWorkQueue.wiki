@@ -151,13 +151,13 @@ All requests must then include the `X-Api-Key` header with the matching value. W
 
 ##### Consumer tracking
 
-When `EnableConsumerTracking` is true (the default), consumers can register with the dashboard and send periodic heartbeats. The dashboard tracks active consumers per queue and automatically prunes consumers that miss heartbeats.
+When `EnableConsumerTracking` is true (the default), consumers can register with the dashboard and send periodic heartbeats. The dashboard tracks active consumers per queue and prunes any that miss heartbeats.
 
 Use the [Dashboard Client](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardClient) package (`DashboardConsumerClient`) for automatic registration and heartbeat management.
 
 ##### Host maintenance
 
-The dashboard can run queue maintenance monitors (heartbeat reset, expiration cleanup, error cleanup) on behalf of your consumers. Enable per-queue:
+The dashboard can run queue maintenance monitors (heartbeat reset, expiration cleanup, error cleanup) instead of your consumers. Enable per queue:
 
 ```csharp
 conn.AddQueue("OrderQueue", hostMaintenance: true);

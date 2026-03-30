@@ -31,7 +31,7 @@ The integration tests uses a custom log provider to log errors - it can be found
 
 ##### Message ID logging scope
 
-When a message handler runs, the library automatically pushes `MessageId` and `CorrelationId` into the `ILogger` scope. Any logging you do inside your handler carries these values without any configuration.
+When a message handler runs, `MessageId` and `CorrelationId` are automatically pushed into the `ILogger` scope. Any logging you do inside your handler carries these values with no extra configuration.
 
 ```csharp
 consumer.Start<MyMessage>((message, notification) =>
@@ -42,6 +42,6 @@ consumer.Start<MyMessage>((message, notification) =>
 }, notifications);
 ```
 
-This works with any structured logging provider (Serilog, NLog, etc.). You can query your log backend by message ID to see all logs for a specific message — no extra code needed.
+This works with any structured logging provider (Serilog, NLog, etc.). You can query your log backend by message ID to see all logs for a specific message, no extra code needed.
 
-This is always-on with no configuration required.
+Always on, no configuration required.

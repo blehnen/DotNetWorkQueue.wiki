@@ -12,7 +12,7 @@ These options are set on `LiteDbMessageQueueTransportOptions` before the queue i
 
 - **EnableStatusTable** (default: `false`)
 
-Creates and maintains a separate status table that can be queried to observe the current state of enqueued items without touching the main queue table. Safer than querying the queue directly since it avoids potential blocking.
+Adds a separate status table you can query to check what's in the queue without touching the main queue table directly.
 
 ```csharp
 createQueue.Options.EnableStatusTable = true;
@@ -20,7 +20,7 @@ createQueue.Options.EnableStatusTable = true;
 
 - **EnableRoute** (default: `false`)
 
-Enables message routing. When enabled, messages can be tagged with a route and consumers can be configured to process only messages matching a specific route.
+Lets you tag messages with a route. Consumers can then filter to only process messages on a specific route.
 
 ```csharp
 createQueue.Options.EnableRoute = true;
@@ -28,7 +28,7 @@ createQueue.Options.EnableRoute = true;
 
 - **EnableDelayedProcessing** (default: `false`)
 
-Enables delayed message processing. When enabled, messages can be scheduled for processing at a future time.
+Messages can be scheduled for future processing instead of being available immediately.
 
 ```csharp
 createQueue.Options.EnableDelayedProcessing = true;
@@ -36,7 +36,7 @@ createQueue.Options.EnableDelayedProcessing = true;
 
 - **EnableMessageExpiration** (default: `false`)
 
-Enables message expiration. When enabled, messages that have not been processed within a configured time span are automatically removed from the queue.
+Messages that sit unprocessed past a configured time span get removed automatically.
 
 ```csharp
 createQueue.Options.EnableMessageExpiration = true;
@@ -44,7 +44,7 @@ createQueue.Options.EnableMessageExpiration = true;
 
 - **EnableHistory** (default: `false`)
 
-Enables history tracking. When enabled, processed messages are retained in a history table so that completed work can be audited or inspected after the fact.
+Keeps processed messages in a history table so you can look up what happened after the fact.
 
 ```csharp
 createQueue.Options.EnableHistory = true;

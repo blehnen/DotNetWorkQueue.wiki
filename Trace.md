@@ -1,6 +1,6 @@
 #### Tracing
 
-Tracing is provided via `System.Diagnostics.ActivitySource` and is compatible with [OpenTelemetry](https://opentelemetry.io/). DotNetWorkQueue emits activities under a single named source that you subscribe to from your telemetry pipeline.
+DotNetWorkQueue uses `System.Diagnostics.ActivitySource` for tracing, which plugs into [OpenTelemetry](https://opentelemetry.io/). All activities come from a single named source you subscribe to in your telemetry pipeline.
 
 **ActivitySource name:** `dotnetworkqueue.instrumentationlibrary`
 
@@ -35,7 +35,7 @@ Keep the `tracerProvider` instance alive for the lifetime of your application. D
 
 ###### Trace Context Propagation
 
-Trace context flows automatically from producer to consumer via message headers. When a producer enqueues a message the current `Activity` context is captured and stored in the message. The consumer restores that context before executing the handler, so the full producer-to-consumer span chain appears in your tracing backend without any additional configuration.
+Trace context flows from producer to consumer automatically via message headers. When a producer enqueues a message, the current `Activity` context gets captured and stored in the message. The consumer restores that context before running your handler, so the full producer-to-consumer span chain shows up in your tracing backend without any extra configuration.
 
 ###### Activities Reference
 

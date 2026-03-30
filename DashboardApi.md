@@ -65,7 +65,7 @@ Returns the deserialized message headers.
 
 ###### GET `/api/v1/dashboard/queues/{queueId}/messages/stale`
 
-Returns messages with stale heartbeats — messages in Processing status that have not sent a heartbeat within the threshold.
+Returns messages with stale heartbeats (Processing status, no heartbeat within the threshold).
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
@@ -213,4 +213,4 @@ See [Message History](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHis
 |--------|-----|-------------|
 | POST | `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/cancel` | Request cancellation of a running message. Returns 200 if cancellation was requested, 404 if the message is not currently being processed, 409 if no consumer is running in-process. |
 
-Cancellation is cooperative — the user's message handler must check `workerNotification.MessageCancellation.Token` for the cancellation to take effect. This endpoint only works when the dashboard and consumer are running in the same process.
+Cancellation is cooperative: the message handler must check `workerNotification.MessageCancellation.Token` for it to take effect. Only works when the dashboard and consumer run in the same process.

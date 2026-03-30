@@ -1,6 +1,6 @@
 #### Dashboard Client
 
-`DotNetWorkQueue.Dashboard.Client` is a standalone NuGet package that provides a strongly-typed C# client for the [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi). It has no dependency on the core DotNetWorkQueue library — it communicates entirely over HTTP using `System.Text.Json`.
+`DotNetWorkQueue.Dashboard.Client` is a standalone NuGet package with a typed C# client for the [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi). It has no dependency on the core DotNetWorkQueue library; it talks to the API over HTTP using `System.Text.Json`.
 
 ##### Installation
 
@@ -10,7 +10,7 @@ Install-Package DotNetWorkQueue.Dashboard.Client
 
 ##### DashboardApiClient
 
-Wraps all Dashboard API endpoints with typed methods. All methods return `ApiReturnValue<T>`, which includes `Success`, `StatusCode`, `ErrorMessage`, and `Value` properties instead of throwing on non-2xx responses.
+Typed wrapper around all Dashboard API endpoints. Methods return `ApiReturnValue<T>` with `Success`, `StatusCode`, `ErrorMessage`, and `Value` properties instead of throwing on non-2xx responses.
 
 ```csharp
 var options = new DashboardClientOptions
@@ -55,7 +55,7 @@ var client = new DashboardApiClient(httpClientFactory, options);
 
 ##### DashboardConsumerClient
 
-Manages consumer registration, heartbeat lifecycle, and unregistration with the Dashboard API. Use this in your consumer applications to enable [consumer tracking](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration#consumer-tracking) in the dashboard.
+Handles consumer registration, heartbeats, and unregistration with the Dashboard API. Use this in your consumer apps to enable [consumer tracking](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration#consumer-tracking) in the dashboard.
 
 ```csharp
 var options = new DashboardClientOptions

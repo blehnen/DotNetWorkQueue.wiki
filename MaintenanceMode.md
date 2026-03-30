@@ -1,6 +1,6 @@
 #### Maintenance Mode
 
-By default, each consumer runs its own maintenance monitors — heartbeat reset, message expiration cleanup, and error cleanup. The `MaintenanceMode` setting allows you to decouple these monitors from the consumer and run them externally instead.
+By default, each consumer runs its own maintenance monitors (heartbeat reset, message expiration cleanup, error cleanup). The `MaintenanceMode` setting lets you run these monitors separately from the consumer.
 
 ##### Configuration
 
@@ -15,7 +15,7 @@ queue.Configuration.MaintenanceMode = MaintenanceMode.External;
 | `Consumer` (default) | Each consumer runs its own maintenance monitors |
 | `External` | Consumer skips maintenance monitors; they must run elsewhere |
 
-Per-message heartbeat updates are unaffected by this setting — consumers always update heartbeats for messages they are actively processing regardless of mode.
+Per-message heartbeat updates are unaffected by this setting. Consumers always update heartbeats for messages they are actively processing, regardless of mode.
 
 ##### Running maintenance externally
 

@@ -1,13 +1,13 @@
 #### Memory Transport
 
-The Memory transport stores messages in-process using concurrent collections. It requires no external dependencies and is ideal for testing, prototyping, and lightweight single-process scenarios.
+The Memory transport stores messages in-process using concurrent collections. No external dependencies needed. Good for testing, prototyping, and single-process scenarios.
 
 It supports the following features:
 
 - Delayed messages
 - Job scheduler
 
-Queues do not need to be created before usage — in-memory storage is allocated on demand.
+Queues don't need to be created before usage; storage is allocated on demand.
 
 ###### Limitations
 
@@ -18,7 +18,7 @@ Queues do not need to be created before usage — in-memory storage is allocated
 
 ###### Usage
 
-The init type is `MemoryMessageQueueInit`, which is included in the core `DotNetWorkQueue` NuGet package — no separate transport package is required.
+The init type is `MemoryMessageQueueInit`, included in the core `DotNetWorkQueue` NuGet package. No separate transport package needed.
 
 [**Producer**]
 

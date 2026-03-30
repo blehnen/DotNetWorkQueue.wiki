@@ -1,6 +1,6 @@
 #### Dashboard API
 
-The Dashboard API provides a REST interface for monitoring and managing DotNetWorkQueue queues across all transports. It is built on ASP.NET Core and includes Swagger/OpenAPI documentation.
+The Dashboard API is a REST service for monitoring and managing queues across all transports. Built on ASP.NET Core with Swagger/OpenAPI docs included.
 
 ##### Features
 
@@ -100,9 +100,9 @@ Connections can also be driven from `appsettings.json`. See the [sample project]
 
 Swagger UI is enabled by default. Once the application is running, navigate to `/swagger` to explore and test the API endpoints.
 
-##### Next steps
+##### See also
 
-- [Dashboard Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration) — Options, authorization, and interceptor setup
-- [Dashboard API Reference](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi) — Full endpoint documentation
-- [Dashboard UI](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi) — Blazor Server web interface for the dashboard
-- [Dashboard Client](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardClient) — Standalone typed C# client and consumer registration
+- [Dashboard Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration) - options, authorization, and interceptor setup
+- [Dashboard API Reference](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi) - full endpoint documentation
+- [Dashboard UI](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi) - Blazor Server web interface
+- [Dashboard Client](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardClient) - standalone typed C# client and consumer registration
