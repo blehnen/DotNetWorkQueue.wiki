@@ -2,6 +2,8 @@
 
 You may consume messages in a couple of different ways. Either via dedicated worker threads [Consumer](https://github.com/blehnen/DotNetWorkQueue/wiki/Consumer), or via a pool of shared threads between multiple queues.
 
+> This page demonstrates the scheduler-based async consumer (`CreateConsumerQueueScheduler`), which manages a thread pool via `TaskScheduler`. For the lower-level `CreateConsumerAsync` API, the same `Start()` pattern applies but the worker action must return `Task`.
+
 ##### Creating the queue
 
 You'll need the following
@@ -11,6 +13,8 @@ You'll need the following
 - The connection string to the transport
 - The name of the queue
 - A delegate that will be called for each message to process
+
+`ConsumerQueueNotifications` provides 6 callback delegates for error handling and completion tracking.
 
 ```csharp
 using (var schedulerContainer = new SchedulerContainer())
@@ -81,3 +85,5 @@ scheduler.Dispose();
 ```
 
 Dispose is blocking operation. Depending on your configuration settings and how quickly your message consuming code responds to cancels, it may take a while to return.
+
+> For a complete working example, see [SQLServerConsumerAsync](https://github.com/blehnen/DotNetWorkQueue.Samples) in the samples repository.
