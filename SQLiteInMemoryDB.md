@@ -10,6 +10,8 @@ To specify an in memory database, use a Uri connection string and set the mode t
 ConnectionString = "FullUri=file:dbName.db3?mode=memory&cache=shared;Version=3;";
 ```
 
+The `Version=3` in the connection string is the System.Data.SQLite protocol version indicator, not a SQLite runtime version selector. It is required by the System.Data.SQLite.Core driver.
+
 ##### Keeping Connection Alive
 
 SQLite will release the database if no open connections to the database are present. Because of this, you need to either:
@@ -20,6 +22,8 @@ SQLite will release the database if no open connections to the database are pres
 The below example uses option #2.
 
 ##### Sample Code
+
+> **Note:** This sample uses Serilog for logging. Any `ILoggerFactory` implementation works -- Serilog, NLog, the built-in `Microsoft.Extensions.Logging` console provider, etc.
 
 ```csharp
 public class SimpleMessage

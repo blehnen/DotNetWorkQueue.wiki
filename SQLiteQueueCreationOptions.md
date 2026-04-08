@@ -64,6 +64,14 @@ If you pass an priority with a message, and this setting is false, the priority 
 createQueue.Options.EnablePriority = true;
 ```
 
+- Enable Route
+
+Tag messages with a route string. Consumers can filter to process only messages with a specific route.
+
+```csharp
+createQueue.Options.EnableRoute = true;
+```
+
 - Enable Status
 
 You can enable a status column on the queue. This is required if heartbeat is enabled. This allows the queue to rollback messages, and recover from crashed workers.
@@ -76,9 +84,9 @@ createQueue.Options.EnableStatus = true;
 
 - Enable Status Table
 
-The queue can create and update a seperate table that you can query to see the status of queue. This is safer then querying the queue itself, as you may block operations and cause deadlocks.
+The queue can create and update a separate table that you can query to see the status of queue. This is safer then querying the queue itself, as you may block operations and cause deadlocks.
 
-This table is automaticly enabled if user columns are added to the queue. They are stored in this table.
+This table is automatically enabled if user columns are added to the queue. They are stored in this table.
 
 ```csharp
 createQueue.Options.EnableStatusTable = true;
@@ -113,3 +121,8 @@ If true, a transaction will be held open until the message has finished processi
 createQueue.Options.EnableHoldTransactionUntilMessageCommitted = true;
 ```
 
+See [SQLiteOptions](https://github.com/blehnen/DotNetWorkQueue/wiki/SQLiteOptions) for the complete property reference.
+
+See [MessageHistory](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory) for history retention configuration.
+
+See [UserDequeueColumns](https://github.com/blehnen/DotNetWorkQueue/wiki/UserDequeueColumns) for using additional columns in dequeue queries.
