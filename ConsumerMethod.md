@@ -1,6 +1,6 @@
-#### Consuming Linq Statements
+#### Consuming Method Expressions
 
-You may consume Linq statements in a couple of different ways. Either via dedicated worker threads, or via a pool of shared threads between multiple queues [ConsumerLinqAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerLinqAsync)
+You may consume method expressions in a couple of different ways. Either via dedicated worker threads, or via a pool of shared threads between multiple queues [ConsumerMethodAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethodAsync)
 
 ##### Creating the queue
 
@@ -33,7 +33,7 @@ using (var queueContainer = new QueueContainer<QueueInit>())
 }
 ```
 
-Unlike the POCO queue, no delegate for message processing is used. Instead, the Linq statement is executed. All types must be resolvable, or errors will be thrown.
+Unlike the typed-message consumer, no delegate for message processing is used. Instead, the lambda expression is executed. All types must be resolvable, or errors will be thrown.
 
 You may want to check for the following conditions in your code
 
@@ -42,7 +42,7 @@ You may want to check for the following conditions in your code
 
 For example, here is how you can check to see if cancellation is requested, and also force a requeue. Note that we are verifying that the transport supports rollbacks first.
 
-You will have to pass the IWorkerNotifications instance to your statement in order to check these flags.
+You will have to pass the IWorkerNotifications instance to your method expression in order to check these flags.
 
 i.e.
 
@@ -69,3 +69,5 @@ queue.Dispose();
 Calling dispose on the queue container will dispose all queues created by that container as well.
 
 Dispose is a blocking operation. Depending on your configuration settings and how quickly your message consuming code responds to cancels, it may take a while to return.
+
+> For a complete working example, see [SQLServerConsumerLinq](https://github.com/blehnen/DotNetWorkQueue.Samples) in the samples repository.
