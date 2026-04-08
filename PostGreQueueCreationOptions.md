@@ -38,7 +38,7 @@ If you pass a delay with a message, and this setting is false, the delay will be
 createQueue.Options.EnableDelayedProcessing = true;
 ```
 
-- Holding a transaction until the message is commited
+- Holding a transaction until the message is committed
 
 You can tell the queue to keep the de-queue transaction open until the message is done processing. This will strain your server; only enable this if you really need it.
 
@@ -74,6 +74,14 @@ If you pass an priority with a message, and this setting is false, the priority 
 createQueue.Options.EnablePriority = true;
 ```
 
+- Enable Route
+
+Tag messages with a route string. Consumers can filter to process only messages with a specific route.
+
+```csharp
+createQueue.Options.EnableRoute = true;
+```
+
 - Enable Status
 
 You can enable a status column on the queue. This is required if heartbeat is enabled. This allows the queue to rollback messages, and recover from crashed workers.
@@ -86,9 +94,9 @@ createQueue.Options.EnableStatus = true;
 
 - Enable Status Table
 
-The queue can create and update a seperate table that you can query to see the status of queue. This is safer then querying the queue itself, as you may block operations and cause deadlocks.
+The queue can create and update a separate table that you can query to see the status of queue. This is safer then querying the queue itself, as you may block operations and cause deadlocks.
 
-This table is automaticly enabled if user columns are added to the queue. They are stored in this table.
+This table is automatically enabled if user columns are added to the queue. They are stored in this table.
 
 ```csharp
 createQueue.Options.EnableStatusTable = true;
@@ -115,3 +123,8 @@ RPCReceive
 
 When using RPC, you'll need to create two queues. An RpcSend and an RpcReceive. When running the RPC queue, you'll pass it both queues so that it knows where to write requests and listen for responses
 
+See [PostGreOptions](https://github.com/blehnen/DotNetWorkQueue/wiki/PostGreOptions) for the complete property reference and validation rules.
+
+See [MessageHistory](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory) for history retention configuration.
+
+See [UserDequeueColumns](https://github.com/blehnen/DotNetWorkQueue/wiki/UserDequeueColumns) for using additional columns in dequeue queries.
