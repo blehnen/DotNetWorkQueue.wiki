@@ -4,9 +4,10 @@ The LiteDb transport uses LiteDb databases to store messages. It supports the fo
 
 - Delayed messages
 - Message expiration
-- Status based queues
+- Heartbeat (always enabled)
 - Routing
 - History tracking
+- Status tracking (always enabled)
 
 Priority is not supported by the LiteDb transport.
 
@@ -78,3 +79,11 @@ private void HandleMessages(IReceivedMessage<SimpleMessage> message, IWorkerNoti
 }
 
 ```
+
+For more consumer patterns, see [ConsumerMethod](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethod) and [ConsumerAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsync).
+
+If history tracking is enabled, see [MessageHistory](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory) for retention and query options.
+
+###### Full samples
+
+See the [LiteDb samples](https://github.com/blehnen/DotNetWorkQueue.Samples/tree/main/Source/Samples/LiteDb) in the DotNetWorkQueue.Samples repository.
