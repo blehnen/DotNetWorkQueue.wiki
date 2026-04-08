@@ -1,5 +1,14 @@
 # Shipyard History
 
+## 2026-04-08 — Phase 2 Complete
+- **Status:** complete
+- **Phase:** 2
+- **Message:** All 3 waves built, reviewed, verified PASS. Security audit PASS.
+- **Results:** PLAN-1.1 PASS, PLAN-2.1 PASS (1 retry for title fix), PLAN-3.1 PASS
+- **Pages updated:** _Sidebar.md, Home.md, Usage.md, Consumer.md, ConsumerAsync.md, ConsumerAsyncWorkGroup.md, WorkerConfiguration.md, TaskSchedulerConfiguration.md, ProducerConfiguration.md, ConsumerConfiguration.md, ConsumerAsyncConfiguration.md
+- **Pages created:** ProducerMethod.md, ConsumerMethod.md, ConsumerMethodAsync.md
+- **Pages deleted:** ProducerLinq.md, ConsumerLinq.md, ConsumerLinqAsync.md
+
 ## 2026-04-08 — Phase 2 Planned
 - **Status:** planned
 - **Phase:** 2
