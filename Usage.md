@@ -2,11 +2,19 @@
 
 The following queues are available
 
-* [Producer](https://github.com/blehnen/DotNetWorkQueue/wiki/Producer) Add records to a queue
-* [ProducerLinq](https://github.com/blehnen/DotNetWorkQueue/wiki/ProducerLinq) Add records to a queue using a Linq expression
-* [Consumer](https://github.com/blehnen/DotNetWorkQueue/wiki/Consumer) Process records in a queue
-* [ConsumerAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsync) Process records in a queue; threads can be shared among multiple async consumers. Unless you need threads dedicated to particular message types, this is the recommended way to process work.
-* [ConsumerLinq](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerLinq) Process records in a queue using a Linq expression
-* [ConsumerLinqAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerLinqAsync) Process records in a queue using a Linq expression with async support
-* [ConsumerAsyncWorkGroup](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsyncWorkGroup) Process records using multiple async consumers with dedicated thread groups
-* [Scheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/Scheduler) Schedule recurring jobs using Schyntax expressions
+**Producers**
+
+* [Producer](https://github.com/blehnen/DotNetWorkQueue/wiki/Producer) -- Send typed messages to a queue
+* [ProducerMethod](https://github.com/blehnen/DotNetWorkQueue/wiki/ProducerMethod) -- Send lambda expressions to a queue for remote execution
+
+**Consumers**
+
+* [Consumer](https://github.com/blehnen/DotNetWorkQueue/wiki/Consumer) -- Process messages using dedicated worker threads
+* [ConsumerAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsync) -- Process messages using a shared thread pool via the task scheduler
+* [ConsumerMethod](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethod) -- Process lambda expressions using dedicated worker threads
+* [ConsumerMethodAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethodAsync) -- Process lambda expressions using a shared thread pool via the task scheduler
+
+**Advanced**
+
+* [ConsumerAsyncWorkGroup](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsyncWorkGroup) -- Limit thread usage per queue within the task scheduler
+* [Scheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/Scheduler) -- Schedule recurring jobs using cron expressions
