@@ -5,8 +5,10 @@ The SQL server transport uses SQL tables to store messages. It supports the foll
 - Delayed messages
 - Message expiration
 - Message priority
-- User Defined metadata
-- Transactional or status based or FIFO with no rollback
+- Routing
+- History tracking
+- User-defined metadata columns
+- Transactional, status-based, or FIFO processing
 
 The SQL transport requires that the queue be created before usage. This can be done manually, or via the queue creation classes.
 
@@ -75,6 +77,10 @@ private void HandleMessages(IReceivedMessage<SimpleMessage> message, IWorkerNoti
 
 ```
 
+For more consumer patterns, see [ConsumerMethod](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethod) and [ConsumerAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsync).
+
+If history tracking is enabled, see [MessageHistory](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory) for retention and query options.
+
 [**Using a Schema other than 'dbo'**]
 
 'dbo' is the default schema that a queue will be created and then accessed in. You may specifiy a different schema on the connection properties; this same schema must be set whenever you access the queue.
@@ -105,3 +111,7 @@ using (var queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
 ```
 
 The above will use a schema named 'test1' instead of 'dbo'.
+
+###### Full samples
+
+See the [SQL Server samples](https://github.com/blehnen/DotNetWorkQueue.Samples/tree/main/Source/Samples/SQLServer) in the DotNetWorkQueue.Samples repository.
