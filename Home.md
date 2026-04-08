@@ -2,6 +2,8 @@
 
 This library was created to handle distributed work. It was also created due to a specific requirement; the only service guaranteed to be available was Microsoft SQL server.
 
+The library targets .NET 10.0 and .NET 8.0.
+
 A redis transport was added afterwards. Lua scripting is used to handle the operations. A SQLite transport was added in 2016.
 
 The following features are available. Transports may also support additional features. Note that some features depend on how you have configured the transport. For instance, if Redis crashes, you may lose messages not yet committed to disk.
@@ -24,7 +26,7 @@ The following features are available. Transports may also support additional fea
 
 9) Message interception - you can compress or encrypt messages in transit with pluggable interceptors. See [MessageInterception](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageInterception).
 
-10) Job scheduler - schedule recurring work with [Schyntax](https://github.com/schyntax/schyntax) expressions. Multiple schedulers can run for redundancy. See [Scheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/Scheduler).
+10) Job scheduler - schedule recurring work with cron expressions via the [Cronos](https://github.com/HangfireIO/Cronos) library. Multiple schedulers can run for redundancy. See [Scheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/Scheduler).
 
 11) Dashboard - a REST API and Blazor Server UI for monitoring and managing queues. See [Dashboard](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard).
 
