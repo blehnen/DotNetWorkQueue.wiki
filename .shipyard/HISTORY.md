@@ -1,5 +1,12 @@
 # Shipyard History
 
+## 2026-04-08 — Phase 2 Planned
+- **Status:** planned
+- **Phase:** 2
+- **Message:** 3 plans across 3 waves, verified READY
+- **Plans:** PLAN-1.1 (Sidebar/Home/Usage), PLAN-2.1 (Consumer fixes + Linq→Method renames), PLAN-3.1 (Configuration + supporting pages)
+- **Critique:** READY — all files exist, no same-wave conflicts, all 7 success criteria covered
+
 ## 2026-04-08 — Brainstorming Complete
 - **Status:** ready
 - **Phase:** 2
