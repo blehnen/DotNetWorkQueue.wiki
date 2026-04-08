@@ -4,7 +4,7 @@ The Memory transport stores messages in-process using concurrent collections. No
 
 It supports the following features:
 
-- Delayed messages
+- History tracking (opt-in, the only configurable feature)
 - Job scheduler
 
 Queues don't need to be created before usage; storage is allocated on demand.
@@ -18,7 +18,7 @@ Queues don't need to be created before usage; storage is allocated on demand.
 
 ###### Usage
 
-The init type is `MemoryMessageQueueInit`, included in the core `DotNetWorkQueue` NuGet package. No separate transport package needed.
+The init class is `MemoryMessageQueueInit`, included in the core `DotNetWorkQueue` NuGet package. No separate transport NuGet package is needed.
 
 [**Producer**]
 
@@ -60,13 +60,19 @@ private void HandleMessages(IReceivedMessage<SimpleMessage> message, IWorkerNoti
 }
 ```
 
-###### Delayed messages
+For more consumer patterns, see [ConsumerMethod](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethod) and [ConsumerAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsync).
 
-```csharp
-var data = new AdditionalMessageData();
-data.SetDelay(TimeSpan.FromMinutes(5));
-queue.Send(new SimpleMessage { Message = "Delayed" }, data);
-```
+###### Options
+
+The Memory transport has only one configurable option:
+
+| Property | Type | Default | Notes |
+|----------|------|---------|-------|
+| `EnableHistory` | `bool` | `false` | The only settable feature flag |
+
+All other features (`EnablePriority`, `EnableStatus`, `EnableHeartBeat`, `EnableDelayedProcessing`, `EnableStatusTable`, `EnableRoute`, `EnableMessageExpiration`) are permanently `false`.
+
+When `EnableHistory` is `true`, the `HistoryOptions` property (type `HistoryTransportOptions`) controls retention. See [MessageHistory](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory) for the full list of history options.
 
 ###### Dashboard support
 
