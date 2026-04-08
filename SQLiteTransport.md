@@ -5,8 +5,11 @@ The SQLite transport uses SQLite databases to store messages. It supports the fo
 - Delayed messages
 - Message expiration
 - Message priority
-- User Defined metadata
-- Status based queues or a FIFO Queue with no rollback
+- Routing
+- History tracking
+- User-defined metadata columns
+- Status-based or FIFO processing
+- WAL mode for improved concurrent throughput
 
 The SQLite transport requires that the queue be created before usage. This can be done manually, or via the queue creation classes.
 
@@ -73,3 +76,13 @@ private void HandleMessages(IReceivedMessage<SimpleMessage> message, IWorkerNoti
 }
 
 ```
+
+For more consumer patterns, see [ConsumerMethod](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethod) and [ConsumerAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsync).
+
+If history tracking is enabled, see [MessageHistory](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory) for retention and query options.
+
+For in-memory databases, see [SQLiteInMemoryDB](https://github.com/blehnen/DotNetWorkQueue/wiki/SQLiteInMemoryDB).
+
+###### Full samples
+
+See the [SQLite samples](https://github.com/blehnen/DotNetWorkQueue.Samples/tree/main/Source/Samples/SQLite) in the DotNetWorkQueue.Samples repository.
