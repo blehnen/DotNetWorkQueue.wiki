@@ -20,13 +20,7 @@ NOTE: This setting has not or little affect on transports that don't require pol
 queue.Configuration.Worker.SingleWorkerWhenNoWorkFound = true;
 ```
 
-This setting controls how long the queue waits after issuing a cancel. After this time has expired, the queue will:
-
-- Abort the worker threads
-
-Or
-
-- Wait until all threads have died.
+This setting controls how long the queue waits after issuing a cancel request. After this time has expired, the queue will wait until all worker threads have completed.
 
 
 ```csharp
