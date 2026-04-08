@@ -13,7 +13,7 @@ It supports the following
 - Status Table
 - Route
 - Message Expiration
-- Message Delay
+- History tracking (opt-in)
 
 ###### Configuration
 
@@ -59,9 +59,17 @@ using (var queueContainer = new QueueContainer<RedisQueueInit>())
     }
 }
 
-private void HandleMessages(IReceivedMessage<SimpleMessage> m, IWorkerNotification n)
+private void HandleMessages(IReceivedMessage<SimpleMessage> message, IWorkerNotification notifications)
 {
-	n.Log.Log(DotNetWorkQueue.Logging.LogLevel.Debug, () => $"Processing Message {m.Body.Message}");
+    notifications.Log.LogDebug($"Processing Message {message.Body.Message}");
 }
 
 ```
+
+For more consumer patterns, see [ConsumerMethod](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethod) and [ConsumerAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerAsync).
+
+If history tracking is enabled, see [MessageHistory](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory) for retention and query options.
+
+###### Full samples
+
+See the [Redis samples](https://github.com/blehnen/DotNetWorkQueue.Samples/tree/main/Source/Samples/Redis) in the DotNetWorkQueue.Samples repository.
