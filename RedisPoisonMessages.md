@@ -1,6 +1,6 @@
 #### Redis Poison Messages
 
-By default, the Redis transport stores poison messages inside another redis table. This is not ideal, as this consumes resources. However, the default transport has no other realistic options. You can override this behavior and move the bad messges to another storage system for analysis.
+By default, the Redis transport stores poison messages inside another redis table. This is not ideal, as this consumes resources. However, the default transport has no other realistic options. You can override this behavior and move the bad messages to another storage system for analysis.
 
 - Create a new class to handle poison messages
 
@@ -47,9 +47,9 @@ public class MoveMessageToFileSystem : IReceivePoisonMessage
     		//log error here or handle it
     	}
 
-		//delete posion message - don't leave it in the queue, even if saving it failed.  
+		//delete poison message - don't leave it in the queue, even if saving it failed.  
         //You could leave it if you
-		//belive the error above to be transient - i.e. no disk space, etc...
+		//believe the error above to be transient - i.e. no disk space, etc...
     	var result = _commandDeleteRecord.Handle(new DeleteMessageCommand(new RedisQueueId(id)));
     	if(!result)
     	{
@@ -82,17 +82,25 @@ public class MoveMessageToFileSystem : IReceivePoisonMessage
 
 - Inject your new class into the queue container and replace the default implementation
 
-You replace default implemenations of the interfaces as part of the queue container. Here is how you would inject the new class above.  The 'registerService' delegate lets you inject overrides or your own classes into the internal IoC container of the queue.  You do need to be careful to specify the correct lifetime. This can be found by looking at the base queue or transport init module. Most 'services' are singletons, in that a single instance handles multiple requests.
+You replace default implementations of the interfaces as part of the queue container. Here is how you would inject the new class above.  The 'registerService' delegate lets you inject overrides or your own classes into the internal IoC container of the queue.  You do need to be careful to specify the correct lifetime. This can be found by looking at the base queue or transport init module. Most 'services' are singletons, in that a single instance handles multiple requests.
 
 ```csharp
 var queueName = "example";
 var connectionString = "127.0.0.1";
+var queueConnection = new QueueConnection(queueName, connectionString);
 using (var queueContainer = new QueueContainer<RedisQueueInit>(registerService => 
       registerService.Register<IReceivePoisonMessage, MoveMessageToFileSystem>(LifeStyles.Singleton)))
 {
-	using (var queue = queueContainer.CreateConsumer(queueName, connectionString))
+	using (var queue = queueContainer.CreateConsumer(queueConnection))
     {
-    	queue.Start<SimpleMessage>(HandleMessages);
+        var notifications = new ConsumerQueueNotifications(
+            (n) => Console.WriteLine($"Error: {n.Error}"),
+            (n) => Console.WriteLine($"Receive error: {n.Error}"),
+            (n) => Console.WriteLine($"Moved to error queue: {n.MessageId}"),
+            (n) => Console.WriteLine($"Poison message: {n.MessageId}"),
+            (n) => Console.WriteLine($"Rollback: {n.MessageId}"),
+            (n) => Console.WriteLine($"Completed: {n.MessageId}"));
+        queue.Start<SimpleMessage>(HandleMessages, notifications);
         Console.WriteLine("Processing messages - press any key to stop");
         Console.ReadKey((true));
     }
