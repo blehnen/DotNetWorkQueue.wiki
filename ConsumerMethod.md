@@ -12,24 +12,32 @@ You'll need the following
 
 ```csharp
 var queueConnection = new QueueConnection(queueName, connectionString);
-using (var queueContainer = new QueueContainer<QueueInit>())
+using (var schedulerContainer = new SchedulerContainer())
 {
-	using (var queue = queueContainer.CreateConsumerMethodQueueScheduler(queueConnection, factory))
+    using (var scheduler = schedulerContainer.CreateTaskScheduler())
     {
-    	queue.Configuration.Worker.WorkerCount = 4;
+        var factory = schedulerContainer.CreateTaskFactory(scheduler);
+        scheduler.Start();
+        using (var queueContainer = new QueueContainer<QueueInit>())
+        {
+            using (var queue = queueContainer.CreateConsumerMethodQueueScheduler(queueConnection, factory))
+            {
+                queue.Configuration.Worker.WorkerCount = 4;
 
-        var notifications = new ConsumerQueueNotifications(
-            (n) => logger.LogError($"Processing has failed {Environment.NewLine}{n.Error}"),
-            (n) => logger.LogError($"Processing has failed to dequeue a message {Environment.NewLine}{n.Error}"),
-            (n) => logger.LogError($"Processing has failed {Environment.NewLine}{n.MessageId}{Environment.NewLine}{n.Error}"),
-            (n) => logger.LogError($"Processing has triggered a poison message {Environment.NewLine}{n.MessageId}{Environment.NewLine}{n.Error}"),
-            (n) => logger.LogWarning($"Processing has triggered a rollback {Environment.NewLine}{n.MessageId}{Environment.NewLine}{n.Error}"),
-            (n) => logger.LogInformation($"Processing completed {n.MessageId}"));
+                var notifications = new ConsumerQueueNotifications(
+                    (n) => logger.LogError($"Processing has failed {Environment.NewLine}{n.Error}"),
+                    (n) => logger.LogError($"Processing has failed to dequeue a message {Environment.NewLine}{n.Error}"),
+                    (n) => logger.LogError($"Processing has failed {Environment.NewLine}{n.MessageId}{Environment.NewLine}{n.Error}"),
+                    (n) => logger.LogError($"Processing has triggered a poison message {Environment.NewLine}{n.MessageId}{Environment.NewLine}{n.Error}"),
+                    (n) => logger.LogWarning($"Processing has triggered a rollback {Environment.NewLine}{n.MessageId}{Environment.NewLine}{n.Error}"),
+                    (n) => logger.LogInformation($"Processing completed {n.MessageId}"));
 
-        queue.Start(notifications);
-        Console.WriteLine("Processing messages - press any key to stop");
-        Console.ReadKey((true));
-	}
+                queue.Start(notifications);
+                Console.WriteLine("Processing messages - press any key to stop");
+                Console.ReadKey((true));
+            }
+        }
+    }
 }
 ```
 

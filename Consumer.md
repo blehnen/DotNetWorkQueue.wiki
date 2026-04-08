@@ -85,6 +85,8 @@ notifications.Log.LogWarning($"Retrying due to transient error");
 notifications.Log.LogError($"Unhandled exception during processing");
 ```
 
+> For a complete working example, see [SQLServerConsumer](https://github.com/blehnen/DotNetWorkQueue.Samples) in the samples repository.
+
 ##### Stopping the queue
 
 To stop the queue, call dispose on it.

@@ -1,4 +1,4 @@
-#### Consuming messages
+#### Consuming Method Expressions (Async)
 
 You may consume messages in a couple of different ways. Either via dedicated worker threads [ConsumerMethod](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethod), or via a pool of shared threads between multiple queues.
 
