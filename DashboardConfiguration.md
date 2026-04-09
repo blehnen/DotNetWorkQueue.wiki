@@ -10,6 +10,10 @@
 | `EnableConsumerTracking` | bool | `true` | Enable consumer registration and heartbeat tracking |
 | `ConsumerHeartbeatIntervalSeconds` | int | `30` | Heartbeat interval returned to consumers; also controls pruning frequency |
 | `ConsumerStaleThresholdSeconds` | int | `90` | Seconds without heartbeat before a consumer is pruned |
+| `ReadOnly` | bool | `false` | When true, disables all write operations (requeue, delete, edit) |
+| `EnableCors` | bool | `false` | Enable CORS for cross-origin API access |
+| `CorsOrigins` | string[] | empty | Allowed origins when CORS is enabled |
+| `AssemblyPaths` | string[] | empty | Additional directories for message type resolution (used for body display) |
 
 ##### Adding connections
 
