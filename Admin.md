@@ -17,6 +17,6 @@ using (var admin = queueContainer.CreateAdminApi())
 }
 ```
 
-`QueueStatusAdmin` values allow you to narrow the count to a specific message state. Passing `null` returns the total across all states.
+`QueueStatusAdmin` has two values: `Waiting` (queued, not yet picked up) and `Processing` (currently being handled by a consumer). Passing `null` returns the total across all states.
 
 

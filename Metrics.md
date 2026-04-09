@@ -2,6 +2,8 @@
 
 Metrics use `System.Diagnostics.Metrics` from the core library. No extra package needed.
 
+> **Note for advanced users:** The library's metric abstractions map to `System.Diagnostics.Metrics` (SDM) types as follows: Counter = `UpDownCounter<long>`, Meter = `Counter<long>` (monotonic), Histogram = `Histogram<long>`, Timer = `Histogram<double>` (unit: ms), Gauge = `ObservableGauge<double>`. Some metric backends display the SDM type name rather than the library's abstraction name.
+
 Metrics are on by default. The following types are recorded:
 
 - **Counter** - state tracking (up/down counts)
@@ -10,7 +12,7 @@ Metrics are on by default. The following types are recorded:
 - **Timer** - duration tracking
 - **Gauge** - observable values via lambda functions
 
-All metrics are published under the `DotNetWorkQueue` meter name. Each metric is prefixed with `dotnetworkqueue.{queueName}` (e.g. `dotnetworkqueue.myqueue.Serializer.SendMessagesMeter`). Some backends convert dots to underscores (e.g. `dotnetworkqueue_myqueue_Serializer_SendMessagesMeter`).
+All metrics are published under the **`DotNetWorkQueue`** meter name (PascalCase as registered; some backends normalize to lowercase). Each metric is prefixed with `dotnetworkqueue.{queueName}` (e.g. `dotnetworkqueue.myqueue.Serializer.SendMessagesMeter`). Some backends convert dots to underscores (e.g. `dotnetworkqueue_myqueue_Serializer_SendMessagesMeter`).
 
 ##### Available metrics
 
@@ -102,6 +104,8 @@ To import it:
 The dashboard includes panels for message throughput (sent, received, committed, rollbacks, errors, retries), send/receive rates, error and retry rates, message handler duration, commits and rollbacks over time, heartbeat and maintenance counters, serialization time and message sizes, and interceptor encode/decode time.
 
 ![DotNetWorkQueue Grafana Dashboard](https://raw.githubusercontent.com/blehnen/DotNetWorkQueue.Samples/master/Screenshot%202026-03-16%20125801.png)
+
+> This screenshot is hosted in the [samples repo](https://github.com/blehnen/DotNetWorkQueue.Samples). If the image fails to load, visit the samples repo directly.
 
 ###### OTLP (OpenTelemetry Protocol)
 
