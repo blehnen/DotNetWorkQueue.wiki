@@ -18,10 +18,12 @@ using (var jobQueueCreation =
         scheduler.AddUpdateJob<SqlServerMessageQueueInit>(createQueue,
         "test job5",
         queueConnection,
-        "min(*)",
+        "* * * * *",
         (message, workerNotification) => Console.WriteLine(message.MessageId.Id.Value));
     }
 }
 ```
 
 If the queue does not already exist, it will be created with the above options.
+
+The schedule uses a standard 5-field cron expression (`minute hour day-of-month month day-of-week`). For second-level granularity, use a 6-field expression with a leading seconds column. See [Job Scheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/JobScheduler) for cron syntax details.
