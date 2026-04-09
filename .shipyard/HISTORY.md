@@ -1,5 +1,11 @@
 # Shipyard History
 
+## 2026-04-08 — Phase 4 Planned
+- **Status:** planned
+- **Phase:** 4
+- **Message:** 3 plans across 3 waves, verified CONDITIONALLY PASS
+- **Plans:** Plan 01 (Observability + Message pages), Plan 02 (Scheduler + JobScheduler.md), Plan 03 (Dashboard security + Monitoring.md + Sidebar)
+
 ## 2026-04-08 — Phase 3 Complete
 - **Status:** complete
 - **Phase:** 3
