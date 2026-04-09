@@ -21,6 +21,7 @@
 	* [API Reference](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi)
 	* [Dashboard UI](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi)
 	* [Dashboard Client](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardClient)
+	* [Dashboard Docker](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardDocker)
 1. [Maintenance Mode](https://github.com/blehnen/DotNetWorkQueue/wiki/MaintenanceMode)
 1. [Message History](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory)
 1. [Transports](https://github.com/blehnen/DotNetWorkQueue/wiki/Transports)
@@ -40,3 +41,4 @@
 	* [Time Settings](https://github.com/blehnen/DotNetWorkQueue/wiki/SchedulerTimeSettings)
 	* [Queue Creation](https://github.com/blehnen/DotNetWorkQueue/wiki/SchedulerQueueCreation)
 	* [Redundant Schedulers](https://github.com/blehnen/DotNetWorkQueue/wiki/SchedulerRedundancy)
+1. [Migration Guide](https://github.com/blehnen/DotNetWorkQueue/wiki/MigrationGuide)
