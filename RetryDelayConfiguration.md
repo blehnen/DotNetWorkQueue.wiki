@@ -6,7 +6,7 @@ Note that for the delay to be respected, the transport must support delayed proc
 
 This is controlled by a collection of exception types and timestamps on the transport configuration. Each time an is encountered, the worker will record this in the transport. If the count for the exception has been exceeded, the message will be moved to the error queue. Otherwise, the message will be re-processed.
 
-By default, there will be no retries. You'll need to explictly set them.
+By default, there will be no retries. You'll need to explicitly set them.
 
 ```csharp
 var list = new List<TimeSpan>
