@@ -26,6 +26,10 @@ Then open `http://localhost:8080` in your browser.
 
 The Docker image runs `DotNetWorkQueue.Dashboard.Ui.dll`, which hosts both the REST API endpoints and the Blazor Server UI inside a single ASP.NET Core process. You do not need to deploy the API separately when using the Docker image.
 
+The in-process API is automatically registered as a **"Local"** source. The UI resolves the actual listen address at startup via `IServer`, so you do not need to add a `DashboardApi:Sources` entry for the local API. To customize the display name, set `DashboardApi:LocalSourceName` in your config (defaults to "Local").
+
+You can add additional remote sources alongside the auto-registered local source. See [Multi-Source](#multi-source-in-docker) below.
+
 The port is configured via the `ASPNETCORE_URLS` environment variable, which defaults to `http://+:8080` in the image.
 
 ---
@@ -105,6 +109,34 @@ COPY ./publish/MyApp.Contracts.dll /app/plugins/
 ```
 
 `DashboardOptions.AssemblyPaths` (or `Dashboard:AssemblyPaths` in JSON) controls which directories are scanned. The `/app/plugins` default is set in the base image.
+
+---
+
+## Multi-Source in Docker
+
+The auto-registered "Local" source covers the in-process API. To also monitor remote Dashboard API instances, add them to `DashboardApi:Sources` in your `appsettings.json`:
+
+```json
+{
+  "Dashboard": {
+    "EnableSwagger": true,
+    "Connections": [ ... ]
+  },
+  "DashboardApi": {
+    "Sources": [
+      {
+        "Name": "Remote Production",
+        "BaseUrl": "https://dashboard-api.prod.example.com",
+        "ApiKey": "prod-key"
+      }
+    ]
+  }
+}
+```
+
+The local source is added automatically and does not need to appear in the `Sources` array. The home page shows both "Local" and any configured remote sources in collapsible panels with health status.
+
+See [Dashboard UI — Multi-Source](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi#multi-source) for URL routing and health monitoring details.
 
 ---
 

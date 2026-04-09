@@ -1,6 +1,6 @@
 # Migration Guide
 
-This guide covers breaking changes from version 0.8.0 through 0.9.30, organized chronologically. Find your current version and read all sections that follow it.
+This guide covers breaking changes from version 0.8.0 through 0.9.31, organized chronologically. Find your current version and read all sections that follow it.
 
 ---
 
@@ -154,3 +154,46 @@ if (prev.HasValue) { /* use prev.Value */ }
 All heartbeat configuration strings that previously used Schyntax format must also be updated to cron format.
 
 See [Scheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/Scheduler) and [JobScheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/JobScheduler) for current scheduling documentation.
+
+---
+
+## 0.9.31 -- Multi-Source Dashboard Config
+
+The Dashboard UI configuration changed from a flat `DashboardApi:BaseUrl` / `DashboardApi:ApiKey` format to a `DashboardApi:Sources[]` array. The old format throws an `InvalidOperationException` at startup with a migration example.
+
+**Before:**
+```json
+{
+  "DashboardApi": {
+    "BaseUrl": "http://localhost:5000",
+    "ApiKey": "my-key"
+  }
+}
+```
+
+**After:**
+```json
+{
+  "DashboardApi": {
+    "Sources": [
+      {
+        "Name": "Local",
+        "BaseUrl": "http://localhost:5000",
+        "ApiKey": "my-key"
+      }
+    ]
+  }
+}
+```
+
+Each source entry requires a `Name` (used as the display label and to derive the URL slug), `BaseUrl`, and an optional `ApiKey`. Add multiple entries to connect one UI deployment to separate Dashboard API instances.
+
+### URL Routing Change
+
+All page URLs now include a `/source/{slug}` prefix (e.g., `/source/local/connections/{id}`). Single-source deployments redirect automatically from `/` to the source view.
+
+### Self-Contained / Docker Mode
+
+In self-contained mode, the in-process API auto-registers as a "Local" source. You do not need to add a `Sources` entry for it. Remove the old `DashboardApi:BaseUrl` and `DashboardApi:ApiKey` keys after migration.
+
+See [Dashboard UI](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi) and [Dashboard Docker Deployment](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardDocker) for full configuration details.
