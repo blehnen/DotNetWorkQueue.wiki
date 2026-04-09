@@ -1,5 +1,11 @@
 # Shipyard History
 
+## 2026-04-08 — Phase 5 Planned
+- **Status:** planned
+- **Phase:** 5
+- **Message:** 2 plans across 2 waves. Prior phases thorough — only 1 typo remains.
+- **Plans:** Plan 01 (MigrationGuide + DashboardDocker + Sidebar), Plan 02 (Consistency pass + verification)
+
 ## 2026-04-08 — Phase 4 Complete
 - **Status:** complete
 - **Phase:** 4
