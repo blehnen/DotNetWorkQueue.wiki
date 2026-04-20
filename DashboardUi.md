@@ -27,6 +27,20 @@ The Dashboard UI is a Blazor Server app for monitoring and managing queues. It t
 - Collapsible source panels on the home page with health indicators
 - Partial failure resilience: offline sources show warnings without blocking healthy ones
 
+##### Screenshots
+
+Home page — one row per Dashboard API source, connection/queue counts at a glance:
+
+![Dashboard home](images/dashboard/dashboard-home.png)
+
+Queue detail with the History tab — status counts, feature indicators, and a paginated message history with expandable exception rows for error entries:
+
+![Queue detail with history](images/dashboard/queue-detail.png)
+
+Message detail drawer showing the deserialized POCO body plus headers and action buttons (delete, reset, cancel):
+
+![Message body deserialization](images/dashboard/message-body.png)
+
 ##### Installation
 
 ```
