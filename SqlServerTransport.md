@@ -81,6 +81,8 @@ For more consumer patterns, see [ConsumerMethod](https://github.com/blehnen/DotN
 
 If history tracking is enabled, see [MessageHistory](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory) for retention and query options.
 
+To enqueue a queue message inside your own business transaction (transactional outbox pattern), see [Outbox Pattern](https://github.com/blehnen/DotNetWorkQueue/wiki/OutboxPattern).
+
 [**Using a Schema other than 'dbo'**]
 
 'dbo' is the default schema that a queue will be created and then accessed in. You may specifiy a different schema on the connection properties; this same schema must be set whenever you access the queue.
