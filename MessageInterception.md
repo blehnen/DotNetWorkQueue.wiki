@@ -5,15 +5,21 @@ Messages can be intercepted after serialization, but before the transport stores
 - The queue must be able to create the interceptor class
 - Any configuration classes must created and injected into the queue container
 
-There are two built in message interceptors
+There are three built in message interceptors
 
 - Gzip (GZipMessageInterceptor)
 
 This interceptor will use the build in gzip compression class to compress messages after serialization and decompress on dequeue.
 
-- 3DES encryption (TripleDesMessageInterceptor)
+- AES-256-GCM encryption (AesMessageInterceptor) — **recommended**
 
-This interceptor will encrypt the message after serialization and decrypt on dequeue. This class requires that the configuration module be created and injected into the queue container. The configuration module indicates the key and initialization vector to use. Consumers must use the same key and vector in order to decrypt the message. The queue will never save your key; you must provide it on both the producer and consumer.
+This interceptor encrypts the message after serialization and decrypts on dequeue using AES-256-GCM authenticated encryption (confidentiality **and** tamper detection). It requires a 32-byte key, injected via `AesMessageInterceptorConfiguration`. A fresh random nonce is generated per message and stored with the ciphertext — there is no IV to manage. Consumers must use the same key. The queue never saves your key; you must provide it on both the producer and consumer.
+
+- 3DES encryption (TripleDesMessageInterceptor) — **deprecated**
+
+> **Deprecated:** `TripleDesMessageInterceptor` is obsolete (Triple-DES is retired by NIST SP 800-131A and is vulnerable to Sweet32) and will be removed in a future major version. Use `AesMessageInterceptor` for new work. 3DES is retained only so existing 3DES-encrypted messages remain decryptable — see [Migrating from 3DES to AES](#migrating-from-3des-to-aes).
+
+This interceptor encrypts the message after serialization and decrypts on dequeue. It requires a key and initialization vector via `TripleDesMessageInterceptorConfiguration`; consumers must use the same key and vector.
 
 Message interceptors are ran in the order you provide. So, if you are using both compression and encryption, make sure you specify the compression module first.
 
@@ -23,13 +29,13 @@ Message interceptors are ran in the order you provide. So, if you are using both
 var queueContainer = new QueueContainer<TTransportInit>(serviceRegister => serviceRegister.RegisterCollection<IMessageInterceptor>(new[]
 {
  typeof (GZipMessageInterceptor), //gzip compression
- typeof (TripleDesMessageInterceptor) //encryption
-}).Register(() => new TripleDesMessageInterceptorConfiguration((
-Convert.FromBase64String("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")),
-Convert.FromBase64String("aaaaaaaaaaa=")), LifeStyles.Singleton));
+ typeof (AesMessageInterceptor)   //encryption (AES-256-GCM)
+}).Register(() => new AesMessageInterceptorConfiguration(
+    RandomNumberGenerator.GetBytes(32) /* load your stable 32-byte key from a secret store */),
+    LifeStyles.Singleton));
 ```
 
-> **Security warning:** The Base64 strings above are placeholder values only — never use them in production. Generate a cryptographically random key and IV using `RandomNumberGenerator.GetBytes()`. Load keys from environment variables or a secrets manager — never hardcode them in source code. TripleDES is a legacy cipher; consider implementing a custom `IMessageInterceptor` for stronger encryption.
+> **Security warning:** `RandomNumberGenerator.GetBytes(32)` above is a placeholder — it generates a **new** key every run. Real deployments must load a *stable* 32-byte key from a secrets manager or environment variable (the producer and every consumer need the same key), never hardcoded in source. AES-256-GCM needs no IV — a fresh per-message nonce is generated automatically.
 
 In the above example, we are
 
@@ -41,14 +47,22 @@ In the above example, we are
 
 ```csharp
 var queueContainer = new QueueContainer<TTransportInit>(
-serviceRegister => serviceRegister.Register(() => new TripleDesMessageInterceptorConfiguration((
-Convert.FromBase64String("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")),
-Convert.FromBase64String("aaaaaaaaaaa=")), LifeStyles.Singleton));
+serviceRegister => serviceRegister.Register(() => new AesMessageInterceptorConfiguration(
+    yourStable32ByteKey), LifeStyles.Singleton));
 ```
 
 The consumers only need the configuration. They will re-create the interceptors used by the producers as needed. You may register them just like the producer, but it's not required.
 
 > **Note:** The same key management rules apply on the consumer side — see the security warning in the producer section above.
+
+###### Migrating from 3DES to AES
+
+`AesMessageInterceptor` and `TripleDesMessageInterceptor` coexist: the per-message interceptor graph records which one encrypted each message, so a consumer can decrypt both during a migration.
+
+- **If you can drain the queue:** stop producing, let consumers finish the existing 3DES messages, then replace `TripleDesMessageInterceptor` with `AesMessageInterceptor` everywhere.
+- **If you cannot drain (long-lived messages):**
+  - **Producers:** register only `AesMessageInterceptor` — new messages are encrypted with AES (no double-encryption).
+  - **Consumers:** register **both** `AesMessageInterceptor` and `TripleDesMessageInterceptor` (with both configurations). The graph selects AES for new messages and 3DES for old ones; a consumer never re-encrypts, so 3DES only ever decrypts. Once the 3DES backlog is gone, drop `TripleDesMessageInterceptor` from the consumers.
 
 ###### Custom interceptor
 
