@@ -41,7 +41,7 @@ In the above example, we are
 
 - registering the gzip compression first
 - registering the encryption second
-- registering the encryption configuration so that we have a key/vector to use
+- registering the encryption configuration so that we have a key to use (AES-256-GCM needs only a key; the older 3DES interceptor also needs an initialization vector)
 
 ###### Registering the interceptors - Consumer
 
