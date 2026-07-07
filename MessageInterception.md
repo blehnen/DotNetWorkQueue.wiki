@@ -62,7 +62,7 @@ The consumers only need the configuration. They will re-create the interceptors 
 - **If you can drain the queue:** stop producing, let consumers finish the existing 3DES messages, then replace `TripleDesMessageInterceptor` with `AesMessageInterceptor` everywhere.
 - **If you cannot drain (long-lived messages):**
   - **Producers:** register only `AesMessageInterceptor` — new messages are encrypted with AES (no double-encryption).
-  - **Consumers:** register **both** `AesMessageInterceptor` and `TripleDesMessageInterceptor` (with both configurations). The graph selects AES for new messages and 3DES for old ones; a consumer never re-encrypts, so 3DES only ever decrypts. Once the 3DES backlog is gone, drop `TripleDesMessageInterceptor` from the consumers.
+  - **Consumers:** register **both configurations** — `AesMessageInterceptorConfiguration` and `TripleDesMessageInterceptorConfiguration`. As noted above, consumers only need the configuration for built-in interceptors; the queue re-creates the interceptors as needed, and the graph selects AES for new messages and 3DES for old ones (a consumer never re-encrypts, so 3DES only ever decrypts). Once the 3DES backlog is gone, drop the `TripleDesMessageInterceptorConfiguration` from the consumers.
 
 ###### Custom interceptor
 
