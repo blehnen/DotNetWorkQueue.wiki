@@ -15,6 +15,7 @@
 1. [Metrics](https://github.com/blehnen/DotNetWorkQueue/wiki/Metrics)
 1. [Trace](https://github.com/blehnen/DotNetWorkQueue/wiki/Trace)
 1. [Monitoring](https://github.com/blehnen/DotNetWorkQueue/wiki/Monitoring)
+1. [Serialization](https://github.com/blehnen/DotNetWorkQueue/wiki/Serialization)
 1. [Message Interception](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageInterception)
 1. [Dashboard](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard)
 	* [Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration)

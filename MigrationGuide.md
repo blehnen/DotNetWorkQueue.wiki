@@ -197,3 +197,77 @@ All page URLs now include a `/source/{slug}` prefix (e.g., `/source/local/connec
 In self-contained mode, the in-process API auto-registers as a "Local" source. You do not need to add a `Sources` entry for it. Remove the old `DashboardApi:BaseUrl` and `DashboardApi:ApiKey` keys after migration.
 
 See [Dashboard UI](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi) and [Dashboard Docker Deployment](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardDocker) for full configuration details.
+
+
+## 0.9.41 -- Batch Send Is Whole-Batch Atomic
+
+`Send(List<...>)` became a true bulk insert on SQL Server, SQLite and PostgreSQL, and with that the failure semantics changed.
+
+**Before:** one bad message failed on its own and the rest of the batch committed.
+
+**After:** any failure rolls back **every** message in the batch, and each returned `IQueueOutputMessage` reports the failure.
+
+If you rely on per-message isolation, call `Send(message)` in a loop instead of passing a collection.
+
+Two other changes worth knowing:
+
+- **Scheduled-job messages are rejected on the batch path** with a `NotSupportedException`. Send those individually — the "is this job already queued?" check is a check-then-act the batch path deliberately does not lock for.
+- **`Send(List<...>)` returns generated ids in caller input order**, on every transport. Previously a `ConcurrentBag`/`Parallel.ForEach` discarded the order, so matching an id back to its message by position was unreliable.
+
+A new `BatchSize` transport option on SQL Server, SQLite and PostgreSQL caps the chunk size, clamped down to a safe maximum (`0` uses that maximum). You do not normally need to set it.
+
+## 0.9.42 -- Held-Transaction Batch Send Throws
+
+This affects **only** the held-transaction path — `Send(List<...>, DbTransaction)` with `EnableHoldTransactionUntilMessageCommitted`, on SQL Server and PostgreSQL.
+
+**Before:** a failure was swallowed into the per-message results.
+
+**After:** a failure throws, so you can roll back the transaction you own.
+
+That is the point of the change: on this path the caller owns commit and rollback, so the caller has to be told. The standalone batch path is unchanged. SQLite is excluded by design — its single-writer model makes the held-transaction inbox pattern non-viable.
+
+## 0.10.0 -- SQLite Connection Pooling
+
+Connection pooling is now **on by default** for the SQLite transport. `System.Data.SQLite` defaults it off, unlike the SQL Server and PostgreSQL providers, and turning it on is most of why a single send went from ~8.5 ms to ~80 us.
+
+> ⚠️ **Breaking for callers that delete SQLite database files.** Pooled connections are held open for the lifetime of the queue that created them, so the database file handle stays open and `File.Delete` now fails where it previously succeeded.
+
+What to do:
+
+- **Dispose the producer or consumer before deleting its database**, and delete the `-wal` and `-shm` files alongside the main one. `SqLiteMessageQueueCreation.RemoveQueue()` does both for you.
+- `SQLiteConnection.ClearAllPools()` is **not** sufficient on its own — it does not affect connections a live queue is holding open.
+- To opt out entirely, set `Pooling=False` in the connection string. An explicit `Pooling=True` or `Pooling=False` is always respected.
+
+In-memory databases are never pooled: the hold connection already keeps them alive, and with `cache=shared` pooling one would keep a database alive past the point the caller disposed of it.
+
+Two additive API changes, neither of which breaks existing code: `IDbFactory` gains `CreateCommand(IDbConnection, string)` as a default interface method, and `DbFactory` now implements `IDisposable` — disposing it is what closes the pooled connections.
+
+## 0.11.0 -- Serializer Marker, LiteDb Batch, Dashboard Requeue Order
+
+### Messages now name the serializer that wrote them
+
+Every message carries a `Queue-SerializerId` header, and consumers pick the matching serializer to read the body back. This is what makes [switching serializers](https://github.com/blehnen/DotNetWorkQueue/wiki/Serialization) possible at all, and it needs nothing from you if you are staying on the default Newtonsoft serializer.
+
+> ⚠️ **If you switch serializers on a queue that already holds messages, set `ISerializerResolver.Fallback` to whatever wrote them.** Messages written before this release carry no header and fall back to that resolver; point it at the wrong serializer and they cannot be read.
+
+See [Serialization](https://github.com/blehnen/DotNetWorkQueue/wiki/Serialization) for the full migration, including the order to deploy consumers and producers in.
+
+### LiteDb batch send is whole-batch atomic
+
+> ⚠️ LiteDb now matches the other transports: a failure rolls back the whole batch, where previously one bad message failed alone and the rest committed.
+
+Call `Send(message)` in a loop if you need per-message isolation, and send scheduled jobs individually — the batch path rejects them. This is the same change SQL Server, SQLite and PostgreSQL took in 0.9.41.
+
+### LiteDb dashboard requeue ordering
+
+> ⚠️ Where a dashboard requeue **inserts** a new meta record — the single-message requeue always does, and requeue-all does when no meta record survives for that message — the message now goes to the **back** of the queue rather than to the position its original enqueue time would have given it.
+
+Where requeue-all instead **updates** an existing meta record, the record keeps its identifier and therefore its place. The original enqueue time is still stored and still shown in the dashboard.
+
+### API additions and a deprecation
+
+Additive, so existing code keeps compiling: `ISerializer.SerializerId` (a default interface method) and `IStandardHeaders.SerializerId`.
+
+`AddStandardMessageHeaders` takes an additional `ISerializer` constructor argument. That is source-breaking only for code that constructs it directly rather than resolving it from the container.
+
+The `Guard` overloads taking `Expression<Func<T>>` are deprecated (`[Obsolete]`; they still work). Use the overloads that take the value alone — the compiler supplies the parameter name and the reported `ParamName` is unchanged.
