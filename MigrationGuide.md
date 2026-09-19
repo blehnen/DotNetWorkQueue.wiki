@@ -271,3 +271,38 @@ Additive, so existing code keeps compiling: `ISerializer.SerializerId` (a defaul
 `AddStandardMessageHeaders` takes an additional `ISerializer` constructor argument. That is source-breaking only for code that constructs it directly rather than resolving it from the container.
 
 The `Guard` overloads taking `Expression<Func<T>>` are deprecated (`[Obsolete]`; they still work). Use the overloads that take the value alone — the compiler supplies the parameter name and the reported `ParamName` is unchanged.
+
+## 0.16.0 -- 3DES Removal
+
+`TripleDesMessageInterceptor` and `TripleDesMessageInterceptorConfiguration` are gone. They were
+deprecated in 0.9.43, when `AesMessageInterceptor` (AES-256-GCM) replaced them.
+
+> ⚠️ **Nothing in 0.16.0 can read a 3DES-encrypted message.** There is no fallback and no
+> compatibility switch. Finish the migration **before** you upgrade.
+
+### Do the migration on 0.15.0 first
+
+0.15.0 is the last release that ships both interceptors, and it exists partly for this: it carries
+3DES alongside the returning netstandard2.0 target, so a .NET Framework application can move onto
+it, migrate off 3DES, and only then take 0.16.0.
+
+Follow [Migrating from 3DES to AES](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageInterception#migrating-from-3des-to-aes)
+while still on 0.15.0. When no 3DES messages remain anywhere, including error queues and scheduled
+jobs that have not fired yet, upgrade.
+
+### Checking you are done
+
+A 3DES message is one whose interceptor graph names `TripleDesMessageInterceptor`. If you cannot
+account for every queue, drain rather than guess: after upgrading, those messages cannot be read
+back, and the payload is not recoverable from the queue alone.
+
+### Dashboard
+
+The `Interceptors:TripleDes` configuration section is gone with the interceptor.
+
+A configuration that still carries one is **refused at startup** with an `InvalidOperationException`
+naming the setting. That is deliberate. The options binder ignores keys it does not recognise, so
+leaving the section in place would otherwise start a dashboard that silently could not decrypt
+anything, and every 3DES message would fail to deserialize a long way from the cause.
+
+Remove the section and use `Interceptors:Aes`.

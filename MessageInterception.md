@@ -15,11 +15,11 @@ This interceptor will use the build in gzip compression class to compress messag
 
 This interceptor encrypts the message after serialization and decrypts on dequeue using AES-256-GCM authenticated encryption (confidentiality **and** tamper detection). It requires a 32-byte key, injected via `AesMessageInterceptorConfiguration`. A fresh random nonce is generated per message and stored with the ciphertext — there is no IV to manage. Consumers must use the same key. The queue never saves your key; you must provide it on both the producer and consumer.
 
-- 3DES encryption (TripleDesMessageInterceptor) — **deprecated**
+- 3DES encryption (`TripleDesMessageInterceptor`) — **removed in 0.16.0**
 
-> **Deprecated:** `TripleDesMessageInterceptor` is obsolete (Triple-DES is retired by NIST SP 800-131A and is vulnerable to Sweet32) and will be removed in a future major version. Use `AesMessageInterceptor` for new work. 3DES is retained only so existing 3DES-encrypted messages remain decryptable — see [Migrating from 3DES to AES](#migrating-from-3des-to-aes).
+> **Removed in 0.16.0:** `TripleDesMessageInterceptor` no longer exists. Triple-DES was retired by NIST SP 800-131A and is vulnerable to Sweet32; `AesMessageInterceptor` replaced it in 0.9.43 and the deprecated type was removed in 0.16.0. **0.15.0 is the last release that can decrypt a 3DES message** — see [Migrating from 3DES to AES](#migrating-from-3des-to-aes), which has to be completed before you upgrade past it.
 
-This interceptor encrypts the message after serialization and decrypts on dequeue. It requires a key and initialization vector via `TripleDesMessageInterceptorConfiguration`; consumers must use the same key and vector.
+On the releases that had it, this interceptor encrypted the message after serialization and decrypted on dequeue. It required a key and initialization vector via `TripleDesMessageInterceptorConfiguration`, and consumers had to use the same key and vector.
 
 Message interceptors are ran in the order you provide. So, if you are using both compression and encryption, make sure you specify the compression module first.
 
@@ -57,12 +57,17 @@ The consumers only need the configuration. They will re-create the interceptors 
 
 ###### Migrating from 3DES to AES
 
-`AesMessageInterceptor` and `TripleDesMessageInterceptor` coexist: the per-message interceptor graph records which one encrypted each message, so a consumer can decrypt both during a migration.
+> ⚠️ **Do this on 0.15.0 or earlier.** Both interceptors ship there, and neither this page nor any setting brings 3DES back afterwards. Nothing in 0.16.0 can read a 3DES message.
+
+While on 0.15.0, `AesMessageInterceptor` and `TripleDesMessageInterceptor` coexist: the per-message interceptor graph records which one encrypted each message, so a consumer can decrypt both during the migration.
 
 - **If you can drain the queue:** stop producing, let consumers finish the existing 3DES messages, then replace `TripleDesMessageInterceptor` with `AesMessageInterceptor` everywhere.
 - **If you cannot drain (long-lived messages):**
   - **Producers:** register only `AesMessageInterceptor` — new messages are encrypted with AES (no double-encryption).
-  - **Consumers:** register **both configurations** — `AesMessageInterceptorConfiguration` and `TripleDesMessageInterceptorConfiguration`. As noted above, consumers only need the configuration for built-in interceptors; the queue re-creates the interceptors as needed, and the graph selects AES for new messages and 3DES for old ones (a consumer never re-encrypts, so 3DES only ever decrypts). Once the 3DES backlog is gone, drop the `TripleDesMessageInterceptorConfiguration` from the consumers.
+  - **Consumers:** register **both configurations** — `AesMessageInterceptorConfiguration` and `TripleDesMessageInterceptorConfiguration`. Consumers only need the configuration for built-in interceptors; the queue re-creates the interceptors as needed, and the graph selects AES for new messages and 3DES for old ones (a consumer never re-encrypts, so 3DES only ever decrypts).
+  - Once the 3DES backlog is gone, drop `TripleDesMessageInterceptorConfiguration` from the consumers. **Only then upgrade to 0.16.0.**
+
+Do not forget error queues and scheduled jobs that have not fired. A 3DES message sitting in either is still a 3DES message, and upgrading strands it.
 
 ###### Custom interceptor
 
