@@ -1,16 +1,16 @@
 #### Job Scheduler
 
-Jobs may be scheduled using cron expressions (powered by the [Cronos](https://github.com/HangfireIO/Cronos) library). The scheduler and consumers are separate; schedulers don't process any work, they queue it for processing by a consumer. The standard [Method consumers](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethod) are used to process work enqueued by a scheduler / schedule.
+You can schedule jobs with cron expressions, which the [Cronos](https://github.com/HangfireIO/Cronos) library parses. The scheduler and consumers are separate. Schedulers do not process any work. They queue the work, and a consumer processes it. The standard [Method consumers](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethod) process the work that a scheduler or schedule enqueues.
 
-Multiple schedulers with the same schedule may be run if needed for redundancy. However, it's important that the clocks on the machines are in sync, or that the same time provider is injected into the schedulers and consumers. See [Scheduler Redundancy](https://github.com/blehnen/DotNetWorkQueue/wiki/SchedulerRedundancy) for more information on this.
+You can run multiple schedulers with the same schedule if you need redundancy. But it is important that the clocks on the machines are in sync, or that you inject the same time provider into the schedulers and consumers. See [Scheduler Redundancy](https://github.com/blehnen/DotNetWorkQueue/wiki/SchedulerRedundancy) for more information.
 
-Generally speaking, you may get funny results if you are using multiple machines and the clocks are not in sync. The server based transports tend to provide solutions for this if you can't sync the clocks of the local machines; see [Time Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/TimeConfiguration).
+If you use multiple machines and the clocks are not in sync, you may get funny results. If you cannot sync the clocks of the local machines, the server based transports tend to provide solutions for this. See [Time Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/TimeConfiguration).
 
 See [Job Scheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/JobScheduler) for cron expression format and the `IJobSchedule` API.
 
 [**Scheduler**]
 
-The scheduler and container must be kept in scope until you are done scheduling work or shutting down. No work will be queued if the scheduler is disposed or falls out of scope.
+You must keep the scheduler and container in scope until you are done scheduling work or shutting down. If the scheduler is disposed or falls out of scope, no work is queued.
 
 ```csharp
 var queueConnection = new QueueConnection(queueName, connectionString);
@@ -64,17 +64,17 @@ private static void SchedulerOnJobQueueException(IScheduledJob scheduledJob, Exc
 }
 ```
 
-To consume / process scheduled jobs, a [Method Consumer](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethod) is used.
+To consume and process scheduled jobs, use a [Method Consumer](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethod).
 
 
 ##### Stopping the scheduler
 
-To stop the scheduler, call dispose on it. This will stop it from queuing more work, but will not stop jobs in progress, as those are processed by separate consumers.
+To stop the scheduler, call dispose on it. The scheduler then stops queuing more work. It does not stop jobs in progress, because separate consumers process those jobs.
 
 ```csharp
 scheduler.Dispose();
 ```
 
-Calling dispose on the scheduler container will dispose all schedulers created by that container as well.
+If you call dispose on the scheduler container, it also disposes all schedulers that it created.
 
-Dispose is blocking operation. Depending on your configuration settings it may take a while to return.
+Dispose is a blocking operation. Depending on your configuration settings, it may take a while to return.

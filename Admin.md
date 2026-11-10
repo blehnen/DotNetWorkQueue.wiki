@@ -1,8 +1,8 @@
 #### Admin
 
-**Note:** The admin module still works but the [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard) has replaced it for most use cases, with a REST interface and optional [web UI](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi).
+**Note:** The admin module still works, but the [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard) replaces it for most use cases. The Dashboard API has a REST interface and an optional [web UI](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi).
 
-The basic admin module can be created via the queue container, and provides access to methods to interact with data in the queue itself.
+You can create the basic admin module from the queue container. It gives access to methods that interact with the data in the queue itself.
 
 ```csharp
 using (var admin = queueContainer.CreateAdminApi())

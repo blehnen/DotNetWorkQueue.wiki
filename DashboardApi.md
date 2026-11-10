@@ -55,7 +55,7 @@ Returns a single message by ID.
 
 ###### GET `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/body`
 
-Returns the decoded message body and type information. If the queue uses [message interceptors](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageInterception), the same interceptors must be registered on the dashboard to decode the body. See [Dashboard Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration).
+Returns the decoded message body and type information. If the queue uses [message interceptors](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageInterception), you must register the same interceptors on the dashboard so that it can decode the body. See [Dashboard Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration).
 
 ###### GET `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/headers`
 
@@ -116,7 +116,7 @@ Deletes a single message. Returns 204 on success, 404 if not found.
 
 ###### PUT `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/body`
 
-Updates a message body. The body is re-encoded using the queue's serialization and interceptors.
+Updates a message body. The dashboard re-encodes the body with the queue's serialization and interceptors.
 
 Request body:
 
@@ -143,7 +143,7 @@ Returns the raw queue configuration as JSON.
 
 ###### GET `/api/v1/dashboard/queues/{queueId}/maintenance`
 
-Returns the maintenance service status for the queue. Only meaningful when `HostMaintenance` is enabled for the queue in the dashboard configuration. See [Maintenance Mode](https://github.com/blehnen/DotNetWorkQueue/wiki/MaintenanceMode).
+Returns the maintenance service status for the queue. The status is only meaningful when `HostMaintenance` is enabled for the queue in the dashboard configuration. See [Maintenance Mode](https://github.com/blehnen/DotNetWorkQueue/wiki/MaintenanceMode).
 
 | Field | Description |
 |-------|-------------|
@@ -172,7 +172,7 @@ Request body:
 
 ###### POST `/api/v1/dashboard/consumers/heartbeat`
 
-Sends a heartbeat for a registered consumer. Should be called at the interval returned during registration.
+Sends a heartbeat for a registered consumer. Call this endpoint at the interval returned during registration.
 
 Request body:
 
@@ -203,7 +203,7 @@ Returns a dictionary of consumer counts keyed by queue ID.
 | GET | `/api/v1/dashboard/queues/{queueId}/history/count?status=` | Total count of history records, optionally filtered by status |
 | DELETE | `/api/v1/dashboard/queues/{queueId}/history?olderThanDays=30` | Purge history records older than the specified number of days (default 30). Returns `{ "deleted": N }`. |
 
-History endpoints return data only when `IHistoryConfiguration.Enabled = true` on the queue. When disabled, list returns empty, count returns 0, and purge returns 0.
+History endpoints return data only when `IHistoryConfiguration.Enabled = true` on the queue. When history is disabled, the list returns empty, the count returns 0, and the purge returns 0.
 
 See [Message History](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory) for configuration details.
 
@@ -213,4 +213,4 @@ See [Message History](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHis
 |--------|-----|-------------|
 | POST | `/api/v1/dashboard/queues/{queueId}/messages/{messageId}/cancel` | Request cancellation of a running message. Returns 200 if cancellation was requested, 404 if the message is not currently being processed, 409 if no consumer is running in-process. |
 
-Cancellation is cooperative: the message handler must check `workerNotification.MessageCancellation.Token` for it to take effect. Only works when the dashboard and consumer run in the same process.
+Cancellation is cooperative: the message handler must check `workerNotification.MessageCancellation.Token` for it to take effect. Cancellation works only when the dashboard and the consumer run in the same process.

@@ -8,7 +8,7 @@
 
 ##### Time source
 
-The LiteDb transport uses the local machine's clock for all time-dependent operations (delayed processing, expiration, heartbeat). If consumers run on multiple machines sharing the same database file, their clocks should be synchronized.
+The LiteDb transport uses the local machine's clock for all time-dependent operations (delayed processing, expiration, heartbeat). If consumers run on multiple machines that share the same database file, you should synchronize their clocks.
 
 ##### Connection string
 
@@ -20,7 +20,7 @@ Filename=path/to/queue.db;Connection=shared;
 
 ##### Configurable options
 
-These options are set at queue creation time and cannot be changed after the queue exists.
+You set these options when you create the queue. You cannot change them after the queue exists.
 
 | Property | Type | Default | Notes |
 |----------|------|---------|-------|
@@ -47,13 +47,13 @@ When `EnableHistory` is `true`, the `HistoryOptions` property (type `HistoryTran
 
 ##### Fixed options
 
-The following are hardcoded in the LiteDb transport and cannot be changed:
+These options are hardcoded in the LiteDb transport, and you cannot change them:
 
 | Property | Fixed value | Notes |
 |----------|-------------|-------|
 | `EnablePriority` | `false` | Priority queuing is not supported |
 | `EnableStatus` | `true` | Status tracking is always on |
-| `EnableHeartBeat` | `true` | Crashed workers will have their messages recovered |
+| `EnableHeartBeat` | `true` | The queue recovers messages from crashed workers |
 
 LiteDb does not support `EnableHoldTransactionUntilMessageCommitted`, `QueueType`, `AdditionalColumns`, or `AdditionalConstraints`. These properties are not present on the LiteDb options class.
 

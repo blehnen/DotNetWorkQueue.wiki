@@ -1,13 +1,13 @@
 #### Memory Transport
 
-The Memory transport stores messages in-process using concurrent collections. No external dependencies needed. Good for testing, prototyping, and single-process scenarios.
+The Memory transport stores messages in-process in concurrent collections. It has no external dependencies. It is a good fit for testing, prototyping, and single-process scenarios.
 
 It supports the following features:
 
 - History tracking (opt-in, the only configurable feature)
 - Job scheduler
 
-Queues don't need to be created before usage; storage is allocated on demand.
+You do not need to create the queues before you use them. The transport allocates storage on demand.
 
 ###### Limitations
 
@@ -18,7 +18,7 @@ Queues don't need to be created before usage; storage is allocated on demand.
 
 ###### Usage
 
-The init class is `MemoryMessageQueueInit`, included in the core `DotNetWorkQueue` NuGet package. No separate transport NuGet package is needed.
+The init class is `MemoryMessageQueueInit`. It is included in the core `DotNetWorkQueue` NuGet package. You do not need a separate transport NuGet package.
 
 [**Producer**]
 
@@ -76,4 +76,4 @@ When `EnableHistory` is `true`, the `HistoryOptions` property (type `HistoryTran
 
 ###### Dashboard support
 
-The Memory transport can be monitored via the [Dashboard](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard) using `MemoryDashboardInit` as the transport init type.
+You can monitor the Memory transport with the [Dashboard](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard). Use `MemoryDashboardInit` as the transport init type.

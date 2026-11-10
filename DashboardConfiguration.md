@@ -8,7 +8,7 @@
 | `AuthorizationPolicy` | string | `null` | ASP.NET Core authorization policy name applied to all dashboard endpoints |
 | `ApiKey` | string | `null` | When set, all endpoints require an `X-Api-Key` header matching this value |
 | `EnableConsumerTracking` | bool | `true` | Enable consumer registration and heartbeat tracking |
-| `ConsumerHeartbeatIntervalSeconds` | int | `30` | Heartbeat interval returned to consumers; also controls pruning frequency |
+| `ConsumerHeartbeatIntervalSeconds` | int | `30` | Heartbeat interval returned to consumers. It also controls the pruning frequency |
 | `ConsumerStaleThresholdSeconds` | int | `90` | Seconds without heartbeat before a consumer is pruned |
 | `ReadOnly` | bool | `false` | When true, disables all write operations (requeue, delete, edit) |
 | `EnableCors` | bool | `false` | Enable CORS for cross-origin API access |
@@ -46,20 +46,23 @@ The transport init types are:
 
 ##### Message interceptors
 
-If your queues use [message interceptors](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageInterception) (compression or encryption), you must register the same interceptors on the dashboard queue so it can decode message bodies.
+If your queues use [message interceptors](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageInterception) (compression or encryption), you must register the same interceptors on the dashboard queue so that it can decode message bodies.
 
 ```csharp
 conn.AddQueue("EncryptedQueue", container =>
 {
+    container.Register(() => new AesMessageInterceptorConfiguration(key), LifeStyles.Singleton);
     container.RegisterCollection<IMessageInterceptor>(new[]
     {
-        typeof(GZipInterceptor),
-        typeof(EncryptionInterceptor)
+        typeof(GZipMessageInterceptor),
+        typeof(AesMessageInterceptor)
     });
 });
 ```
 
-Without matching interceptors, message body inspection will return encoded/encrypted data.
+`key` is the same 32-byte AES key that the producers and consumers use.
+
+Without matching interceptors, message body inspection returns encoded/encrypted data.
 
 ###### Interceptor profiles
 
@@ -76,46 +79,43 @@ builder.Services.AddDotNetWorkQueueDashboard(options =>
     options.AddConnection<SqlServerMessageQueueInit>(connectionString, conn =>
     {
         conn.DisplayName = "Production";
-        conn.AddQueue("CompressedQueue", interceptorProfile: "compressed");
+        conn.AddQueueWithProfile("CompressedQueue", "compressed");
     });
 });
 ```
 
 ###### JSON-based interceptor configuration
 
-The built-in GZip and TripleDES interceptors can be configured entirely from `appsettings.json` without writing code:
+You can configure the built-in GZip and AES interceptors entirely from `appsettings.json`, without code. The `Interceptors` section applies to every queue in every connection:
 
 ```json
 {
   "Dashboard": {
+    "Interceptors": {
+      "GZip": {
+        "Enabled": true,
+        "MinimumSize": 150
+      },
+      "Aes": {
+        "Enabled": true,
+        "Key": "BASE64_ENCODED_32_BYTE_KEY"
+      }
+    },
     "Connections": [
       {
         "Transport": "SqlServer",
         "ConnectionString": "Server=myserver;Database=mydb;Trusted_Connection=true;",
         "DisplayName": "Production",
-        "Queues": [
-          {
-            "QueueName": "EncryptedQueue",
-            "Interceptors": {
-              "GZip": {
-                "Enabled": true,
-                "MinimumSize": 150
-              },
-              "TripleDes": {
-                "Enabled": true,
-                "Key": "BASE64_ENCODED_KEY",
-                "IV": "BASE64_ENCODED_IV"
-              }
-            }
-          }
-        ]
+        "Queues": [ "EncryptedQueue" ]
       }
     ]
   }
 }
 ```
 
-> **Security warning:** Do not store Key or IV values in appsettings.json files committed to source control. Use .NET User Secrets for development and a secrets manager for production.
+The `Interceptors:TripleDes` section was removed in 0.16.0. If it is still present, the dashboard throws an `InvalidOperationException` at startup. See the [Migration Guide](https://github.com/blehnen/DotNetWorkQueue/wiki/MigrationGuide).
+
+> **Security warning:** Do not store Key values in appsettings.json files committed to source control. Use .NET User Secrets for development and a secrets manager for production.
 
 The priority order for interceptor configuration is: inline delegate > named profile > JSON options.
 
@@ -136,7 +136,7 @@ builder.Services.AddDotNetWorkQueueDashboard(options =>
 });
 ```
 
-When set, all dashboard controllers require the specified policy. When `null` (default), endpoints are open with no authorization.
+When `AuthorizationPolicy` is set, all dashboard controllers require the specified policy. When it is `null` (the default), the endpoints are open with no authorization.
 
 ##### API key authentication
 
@@ -151,7 +151,7 @@ builder.Services.AddDotNetWorkQueueDashboard(options =>
 
 > **Security note:** Never hardcode the API key in source code. Read it from an environment variable, .NET User Secrets, or a vault. Rotate the key periodically.
 
-All requests must then include the `X-Api-Key` header with the matching value. When Swagger is enabled and an API key is configured, the Swagger UI will include an API key input field.
+All requests must then include the `X-Api-Key` header with the matching value. When Swagger is enabled and an API key is configured, the Swagger UI includes an API key input field.
 
 ##### Consumer tracking
 
@@ -161,7 +161,7 @@ Use the [Dashboard Client](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashb
 
 ##### Host maintenance
 
-The dashboard can run queue maintenance monitors (heartbeat reset, expiration cleanup, error cleanup) instead of your consumers. Enable per queue:
+The dashboard can run queue maintenance monitors (heartbeat reset, expiration cleanup, error cleanup) instead of your consumers. Enable it per queue:
 
 ```csharp
 conn.AddQueue("OrderQueue", hostMaintenance: true);

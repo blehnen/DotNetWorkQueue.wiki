@@ -1,6 +1,6 @@
 # Dashboard Docker Deployment
 
-The DotNetWorkQueue Dashboard is available as a pre-built Docker image that runs the API and Blazor Server UI in a single self-contained process. No separate API deployment is needed.
+The DotNetWorkQueue Dashboard is available as a pre-built Docker image that runs the API and Blazor Server UI in a single self-contained process. You do not need a separate API deployment.
 
 ---
 
@@ -26,11 +26,11 @@ Then open `http://localhost:8080` in your browser.
 
 The Docker image runs `DotNetWorkQueue.Dashboard.Ui.dll`, which hosts both the REST API endpoints and the Blazor Server UI inside a single ASP.NET Core process. You do not need to deploy the API separately when using the Docker image.
 
-The in-process API is automatically registered as a **"Local"** source. The UI resolves the actual listen address at startup via `IServer`, so you do not need to add a `DashboardApi:Sources` entry for the local API. To customize the display name, set `DashboardApi:LocalSourceName` in your config (defaults to "Local").
+The dashboard automatically registers the in-process API as a **"Local"** source. The UI resolves the actual listen address at startup via `IServer`, so you do not need to add a `DashboardApi:Sources` entry for the local API. To customize the display name, set `DashboardApi:LocalSourceName` in your config (the default is "Local").
 
-You can add additional remote sources alongside the auto-registered local source. See [Multi-Source](#multi-source-in-docker) below.
+You can add more remote sources next to the auto-registered local source. See [Multi-Source](#multi-source-in-docker) below.
 
-The port is configured via the `ASPNETCORE_URLS` environment variable, which defaults to `http://+:8080` in the image.
+The `ASPNETCORE_URLS` environment variable sets the port. In the image, it defaults to `http://+:8080`.
 
 ---
 
@@ -88,9 +88,9 @@ docker run \
 
 ## Plugin Assemblies (/app/plugins)
 
-The dashboard deserializes message bodies for display in the UI. To show the actual content of your messages, it needs the POCO type assemblies your producers used to create them.
+The dashboard deserializes message bodies for display in the UI. To show the actual content of your messages, it needs the POCO type assemblies that your producers used to create them.
 
-The official Docker image creates `/app/plugins` by default. Assemblies placed there are loaded via `Assembly.LoadFrom()` at startup, allowing the dashboard to deserialize any types they define.
+The official Docker image creates `/app/plugins` by default. At startup, the dashboard loads the assemblies in that directory with `Assembly.LoadFrom()`. Then it can deserialize any types that they define.
 
 **Volume mount (for local DLLs):**
 
@@ -101,14 +101,14 @@ docker run \
   blehnen74/dotnetworkqueue-dashboard
 ```
 
-**Alternative -- extend the image:**
+**Alternative (extend the image):**
 
 ```dockerfile
 FROM blehnen74/dotnetworkqueue-dashboard
 COPY ./publish/MyApp.Contracts.dll /app/plugins/
 ```
 
-`DashboardOptions.AssemblyPaths` (or `Dashboard:AssemblyPaths` in JSON) controls which directories are scanned. The `/app/plugins` default is set in the base image.
+`DashboardOptions.AssemblyPaths` (or `Dashboard:AssemblyPaths` in JSON) controls which directories the dashboard scans. The base image sets the `/app/plugins` default.
 
 ---
 
@@ -134,25 +134,25 @@ The auto-registered "Local" source covers the in-process API. To also monitor re
 }
 ```
 
-The local source is added automatically and does not need to appear in the `Sources` array. The home page shows both "Local" and any configured remote sources in collapsible panels with health status.
+The dashboard adds the local source automatically, so it does not need to appear in the `Sources` array. The home page shows both "Local" and any configured remote sources in collapsible panels with health status.
 
-See [Dashboard UI — Multi-Source](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi#multi-source) for URL routing and health monitoring details.
+See [Dashboard UI: Multi-Source](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi#multi-source) for URL routing and health monitoring details.
 
 ---
 
 ## Security Notes
 
-> **Note:** The container serves HTTP on port 8080. Production deployments should place the container behind a reverse proxy (nginx, Traefik, Caddy, etc.) that terminates HTTPS.
+> **Note:** The container serves HTTP on port 8080. For production deployments, put the container behind a reverse proxy (nginx, Traefik, Caddy, etc.) that terminates HTTPS.
 
 - Set `Dashboard:ApiKey` to require an API key on all requests. See [DashboardConfiguration](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration) for details.
-- The Blazor UI authentication options are documented in [DashboardUi](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi).
+- For the Blazor UI authentication options, see [DashboardUi](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardUi).
 - For a working Docker Compose example, see [DotNetWorkQueue.Samples](https://github.com/blehnen/DotNetWorkQueue.Samples).
 
 ---
 
 ## SQLite Native Library
 
-The official Docker image includes `libsqlite3-0` and a `libdl.so` symlink required for `System.Data.SQLite.Core` compatibility on Linux. This is handled automatically; no user action is needed unless you are building a custom image, in which case you should add these packages in your `Dockerfile`:
+The official Docker image includes `libsqlite3-0` and a `libdl.so` symlink required for `System.Data.SQLite.Core` compatibility on Linux. The image handles this automatically, so you do not need to do anything. If you build a custom image, add these packages in your `Dockerfile`:
 
 ```dockerfile
 RUN apt-get update && apt-get install -y libsqlite3-0 && \

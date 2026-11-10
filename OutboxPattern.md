@@ -1,8 +1,8 @@
 #### Outbox Pattern
 
-The transactional outbox pattern guarantees that a queue message and a business database write either both commit or both roll back. The default DotNetWorkQueue producer opens and manages its own connection and transaction, which is the right default for fire-and-forget enqueue but precludes the outbox pattern because the queue INSERT is not part of the caller's business transaction.
+The transactional outbox pattern guarantees that a queue message and a business database write either both commit or both roll back. The default DotNetWorkQueue producer opens and manages its own connection and transaction. This is the right default for fire-and-forget enqueue. But it prevents the outbox pattern, because the queue INSERT is not part of the caller's business transaction.
 
-`IRelationalProducerQueue<T>` is the opt-in surface that fixes this. It is a derived interface that accepts a caller-supplied `DbTransaction`, runs all queue INSERTs inside it, and never commits, rolls back, or disposes the caller's resources.
+`IRelationalProducerQueue<T>` is the opt-in surface that fixes this. It is a derived interface that accepts a caller-supplied `DbTransaction` and runs all queue INSERTs inside it. It never commits, rolls back, or disposes the caller's resources.
 
 ##### Supported transports
 
@@ -15,7 +15,7 @@ The transactional outbox pattern guarantees that a queue message and a business 
 | Memory     | No        |
 | LiteDb     | No        |
 
-On unsupported transports the producer instance returned by `CreateProducer<T>` does not implement `IRelationalProducerQueue<T>`. The `is` capability cast returns false; no `NotSupportedException` is thrown. A misconfigured caller fails at the cast rather than at the first `Send`.
+On unsupported transports, the producer instance that `CreateProducer<T>` returns does not implement `IRelationalProducerQueue<T>`. The `is` capability cast returns false. The producer does not throw `NotSupportedException`. A misconfigured caller fails at the cast, not at the first `Send`.
 
 ##### Prerequisites
 
@@ -69,19 +69,19 @@ if (result.HasError)
 transaction.Commit();
 ```
 
-A rollback after a successful `Send` rolls back the queue row too, so no message is delivered. That is the guarantee.
+A rollback after a successful `Send` also rolls back the queue row, so the queue delivers no message. This is the outbox guarantee.
 
 `IRelationalProducerQueue<T>` also has `SendAsync` overloads with matching signatures.
 
 [**PostgreSQL**]
 
-The same pattern works with `NpgsqlConnection`, `NpgsqlTransaction`, and `PostgreSqlMessageQueueInit` as the transport initializer. The capability cast succeeds identically.
+The same pattern works with `NpgsqlConnection`, `NpgsqlTransaction`, and `PostgreSqlMessageQueueInit` as the transport initializer. The capability cast succeeds in the same way.
 
 ##### Retry
 
-The producer's internal Polly retry decorator chain is bypassed on the caller-transaction path. The caller owns the transaction lifecycle and must own retry semantics. A retry inside the transport would re-execute the INSERT while the connection may be in an inconsistent state after a transient failure mid-transaction.
+On the caller-transaction path, the producer bypasses its internal Polly retry decorator chain. The caller owns the transaction lifecycle and must own retry semantics. After a transient failure in the middle of a transaction, the connection may be in an inconsistent state. A retry inside the transport would run the INSERT again on that connection.
 
-To retry the whole business operation, wrap your business writes and the `Send` call in your own retry policy (for example Polly) and re-call `Send` from scratch on each attempt:
+To retry the whole business operation, wrap your business writes and the `Send` call in your own retry policy (for example Polly). On each attempt, call `Send` again from scratch:
 
 ```text
 Retry policy
@@ -93,7 +93,7 @@ Retry policy
 
 ##### Database-name validation
 
-At the start of every caller-transaction `Send`, the validator checks that the connection's reported database matches the queue's configured catalog. The comparison is byte-for-byte ordinal with no case folding on either transport. Configure your connection string's `Database=` value with the exact case as the catalog name on the server. If the names do not match, `Send` throws `InvalidOperationException` before writing any data.
+At the start of every caller-transaction `Send`, the validator checks that the connection's reported database matches the queue's configured catalog. The comparison is byte-for-byte ordinal with no case folding on either transport. Configure your connection string's `Database=` value with the same case as the catalog name on the server. If the names do not match, `Send` throws `InvalidOperationException` before writing any data.
 
 ##### Full reference
 

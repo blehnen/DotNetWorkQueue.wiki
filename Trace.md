@@ -6,7 +6,7 @@ DotNetWorkQueue uses `System.Diagnostics.ActivitySource` for tracing, which plug
 
 ###### Packages
 
-You will need the OpenTelemetry hosting extension plus an exporter of your choice:
+You need the OpenTelemetry hosting extension and an exporter of your choice:
 
 ```
 OpenTelemetry.Extensions.Hosting
@@ -35,11 +35,11 @@ Keep the `tracerProvider` instance alive for the lifetime of your application. D
 
 ###### Trace Context Propagation
 
-Trace context flows from producer to consumer automatically via message headers. When a producer enqueues a message, the current `Activity` context gets captured and stored in the message. The consumer restores that context before running your handler, so the full producer-to-consumer span chain shows up in your tracing backend without any extra configuration.
+Trace context flows from the producer to the consumer automatically through message headers. When a producer enqueues a message, it captures the current `Activity` context and stores it in the message. The consumer restores that context before it runs your handler. Thus the full producer-to-consumer span chain shows up in your tracing backend without any extra configuration.
 
 ###### Activities Reference
 
-The following activities are emitted by DotNetWorkQueue. All activity names are emitted under the `dotnetworkqueue.instrumentationlibrary` source.
+DotNetWorkQueue emits these activities. It emits all of them under the `dotnetworkqueue.instrumentationlibrary` source.
 
 | Activity | Description |
 |----------|-------------|
@@ -62,11 +62,11 @@ The following activities are emitted by DotNetWorkQueue. All activity names are 
 | `SendMessage` | Message send (Memory transport) |
 | `SchedulerMessageHandler` | Scheduler handler execution |
 
-The `{Name}` suffix on serializer and interceptor activities is substituted at runtime with the display name of the specific serializer or interceptor implementation in use (e.g., `MessageSerializerMessageToBytesJsonSerializer`, `MessageInterceptorMessageToBytesGZip`).
+At runtime, the library replaces the `{Name}` suffix on serializer and interceptor activities with the display name of the specific serializer or interceptor implementation in use (e.g., `MessageSerializerMessageToBytesJsonSerializer`, `MessageInterceptorMessageToBytesGZip`).
 
 ###### Common Span Tags
 
-Every activity is tagged with contextual metadata:
+The library tags every activity with context metadata:
 
 | Tag | Source | Notes |
 |-----|--------|-------|
@@ -76,11 +76,11 @@ Every activity is tagged with contextual metadata:
 | `Route` | Message route | Only present when routing is enabled |
 | `MessageId` | Queue message ID | Added by message-specific activities |
 
-You can also attach custom tags via `IAdditionalMessageData.TraceTags` when sending a message. These tags are propagated to all downstream activities for that message.
+When you send a message, you can also attach custom tags through `IAdditionalMessageData.TraceTags`. The library propagates these tags to all downstream activities for that message.
 
 ###### Creating Child Spans
 
-Inside a consumer handler, `IWorkerNotification` exposes the queue's `ActivitySource` via the `Tracer` property. Use it to create child spans that are automatically parented to the queue's current activity:
+Inside a consumer handler, `IWorkerNotification` exposes the queue's `ActivitySource` through the `Tracer` property. Use it to create child spans. The library automatically makes the queue's current activity their parent:
 
 ```csharp
 consumer.Start<MyMessage>((message, notification) =>

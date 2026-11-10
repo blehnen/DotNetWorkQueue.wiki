@@ -1,22 +1,22 @@
 #### Relational Database additional dequeue columns
 
-The transports that use relational databases support adding and using additional columns as part of the de-queue statement.
+The transports that use relational databases let you add additional columns and use them in the de-queue statement.
 
-To enable - when creating the queue
+To enable this feature, set this option when you create the queue:
 
 ```csharp
  createQueue.Options.AdditionalColumnsOnMetaData = true;
 ```
 
-The above will cause any user created columns to be placed on the metadata data used for de-queueing items
+With this option, any user-created columns go on the metadata table that is used to de-queue items.
 
-Any columns added as part of the creating will be created on the metadata table, instead of the status table.
+Any columns that you add during queue creation are created on the metadata table, instead of the status table.
 
 ```csharp
  createQueue.Options.AdditionalColumns.Add(new Column("DayOfWeek", ColumnTypes.Int, true, null));
 ```
 
-When adding items to the queue via the producer, pass in a value for your column(s); these values will be added the queue record.
+When you add items to the queue through the producer, pass in a value for your column(s). These values are added to the queue record.
 
 ```csharp
 private static IAdditionalMessageData CreateData()
@@ -27,7 +27,7 @@ private static IAdditionalMessageData CreateData()
 }
 ```
 
-When creating the consumer, you can specify static where/params or use a factory to set dynamic where/params as part of the de-queue
+When you create the consumer, you can specify a static where clause and parameters. You can also use a factory to set a dynamic where clause and parameters for the de-queue.
 
 > **Note:** The parameter type passed to `SetUserParametersAndClause` depends on the transport:
 > - **SQL Server:** `Microsoft.Data.SqlClient.SqlParameter`
@@ -59,4 +59,4 @@ private static List<SqlParameter> Parameters(int dayOfWeek)
 }
 ```
 
-This allows your consumers to only de-queue items based on criteria that the queue does not directly support. You could also disable the consumer by simply returning (1=0) in the where clause; for instance, if you wanted to control processing to be between particular hours, but wanted to keep your service always running.
+This lets your consumers de-queue only the items that match criteria that the queue does not directly support. You could also disable the consumer: return (1=0) in the where clause. For instance, you can do this if you want processing to happen only between particular hours, but want your service to keep running at all times.

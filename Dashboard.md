@@ -1,6 +1,6 @@
 #### Dashboard API
 
-The Dashboard API is a REST service for monitoring and managing queues across all transports. Built on ASP.NET Core with Swagger/OpenAPI docs included.
+The Dashboard API is a REST service for monitoring and managing queues across all transports. It uses ASP.NET Core and includes Swagger/OpenAPI docs.
 
 ##### Features
 
@@ -25,7 +25,7 @@ Install the Dashboard API NuGet package:
 Install-Package DotNetWorkQueue.Dashboard.Api
 ```
 
-You will also need the transport package(s) for the queues you want to monitor (e.g., `DotNetWorkQueue.Transport.SqlServer`).
+You also need the transport package(s) for the queues that you want to monitor (e.g., `DotNetWorkQueue.Transport.SqlServer`).
 
 ##### Setup
 
@@ -57,7 +57,7 @@ app.MapControllers();
 app.Run();
 ```
 
-Multiple connections and transports can be registered in a single dashboard instance:
+You can register multiple connections and transports in a single dashboard instance:
 
 ```csharp
 builder.Services.AddDotNetWorkQueueDashboard(options =>
@@ -78,7 +78,7 @@ builder.Services.AddDotNetWorkQueueDashboard(options =>
 
 ##### Configuration-based setup
 
-Connections can also be driven from `appsettings.json`. See the [sample project](https://github.com/blehnen/DotNetWorkQueue.Samples) for a full example using configuration binding.
+You can also define connections in `appsettings.json`. See the [sample project](https://github.com/blehnen/DotNetWorkQueue.Samples) for a full example using configuration binding.
 
 ```json
 {
@@ -98,7 +98,7 @@ Connections can also be driven from `appsettings.json`. See the [sample project]
 
 ##### Swagger
 
-Swagger UI is enabled by default. Once the application is running, navigate to `/swagger` to explore and test the API endpoints.
+Swagger UI is enabled by default. After the application starts, go to `/swagger` to explore and test the API endpoints.
 
 ##### See also
 

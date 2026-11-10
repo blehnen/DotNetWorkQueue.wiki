@@ -1,6 +1,6 @@
 #### LiteDb Transport
 
-The LiteDb transport uses LiteDb databases to store messages. It supports the following features
+The LiteDb transport uses LiteDb databases to store messages. It supports the following features:
 
 - Delayed messages
 - Message expiration
@@ -9,9 +9,9 @@ The LiteDb transport uses LiteDb databases to store messages. It supports the fo
 - History tracking
 - Status tracking (always enabled)
 
-Priority is not supported by the LiteDb transport.
+The LiteDb transport does not support priority.
 
-The LiteDb transport requires that the queue be created before usage. This can be done manually, or via the queue creation classes.
+You must create the queue before you use the LiteDb transport. You can create it manually or with the queue creation classes.
 
 ###### Creating queues
 

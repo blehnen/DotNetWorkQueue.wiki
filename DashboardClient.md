@@ -1,6 +1,6 @@
 #### Dashboard Client
 
-`DotNetWorkQueue.Dashboard.Client` is a standalone NuGet package with a typed C# client for the [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi). It has no dependency on the core DotNetWorkQueue library; it talks to the API over HTTP using `System.Text.Json`.
+`DotNetWorkQueue.Dashboard.Client` is a standalone NuGet package with a typed C# client for the [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardApi). It has no dependency on the core DotNetWorkQueue library. It talks to the API over HTTP and uses `System.Text.Json`.
 
 ##### Installation
 
@@ -10,7 +10,7 @@ Install-Package DotNetWorkQueue.Dashboard.Client
 
 ##### DashboardApiClient
 
-Typed wrapper around all Dashboard API endpoints. Methods return `ApiReturnValue<T>` with `Success`, `StatusCode`, `ErrorMessage`, and `Value` properties instead of throwing on non-2xx responses.
+This client is a typed wrapper around all Dashboard API endpoints. Its methods return `ApiReturnValue<T>` with `Success`, `StatusCode`, `ErrorMessage`, and `Value` properties. They do not throw on non-2xx responses.
 
 ```csharp
 var options = new DashboardClientOptions
@@ -41,7 +41,7 @@ var result = await client.RequeueAllErrorsAsync(queueId);
 Console.WriteLine($"Requeued: {result.Value.Count}");
 ```
 
-The client can also be created with an `HttpClient` or `IHttpClientFactory` for dependency injection scenarios:
+You can also create the client with an `HttpClient` or `IHttpClientFactory` for dependency injection scenarios:
 
 ```csharp
 // With IHttpClientFactory
@@ -55,7 +55,7 @@ var client = new DashboardApiClient(httpClientFactory, options);
 
 ##### DashboardConsumerClient
 
-Handles consumer registration, heartbeats, and unregistration with the Dashboard API. Use this in your consumer apps to enable [consumer tracking](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration#consumer-tracking) in the dashboard.
+This client handles consumer registration, heartbeats, and unregistration with the Dashboard API. Use this in your consumer apps to enable [consumer tracking](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardConfiguration#consumer-tracking) in the dashboard.
 
 ```csharp
 var options = new DashboardClientOptions
@@ -76,12 +76,12 @@ Console.WriteLine($"Registered as: {consumer.ConsumerId}");
 await consumer.StopAsync(); // stops heartbeat and unregisters
 ```
 
-Key behaviors:
+Behavior:
 
 - `StartAsync()` registers the consumer and starts a background heartbeat timer at the interval specified by the server (default 30 seconds)
 - If heartbeats fail and the server prunes the consumer, the client detects the 404 and clears its registration
-- `StopAsync()` and `Dispose()` attempt to unregister but swallow failures (best-effort)
-- `StartAsync()` is idempotent — calling it multiple times only registers once
+- `StopAsync()` and `Dispose()` try to unregister but swallow failures (best-effort)
+- `StartAsync()` is idempotent. If you call it multiple times, it registers only once
 
 ##### DashboardClientOptions
 

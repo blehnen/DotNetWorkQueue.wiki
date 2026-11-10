@@ -8,15 +8,15 @@
 
 ##### Time source
 
-The PostgreSQL transport gets its time from the PostgreSQL server, not the application host. If you have consumers on multiple machines, they all agree on what time it is.
+The PostgreSQL transport gets its time from the PostgreSQL server, not the application host. If you have consumers on multiple machines, they all use the same time.
 
 ##### Queue creation options
 
-All feature flags below are set at queue creation time via the creation class and cannot be changed after the queue exists. See [PostGreQueueCreationOptions](https://github.com/blehnen/DotNetWorkQueue/wiki/PostGreQueueCreationOptions) for usage examples.
+You set all of the feature flags below through the creation class when you create the queue. You cannot change them after the queue exists. See [PostGreQueueCreationOptions](https://github.com/blehnen/DotNetWorkQueue/wiki/PostGreQueueCreationOptions) for usage examples.
 
 | Property | Type | Default | Notes |
 |----------|------|---------|-------|
-| `EnablePriority` | `bool` | `false` | Adds a priority column; higher-priority messages dequeue first |
+| `EnablePriority` | `bool` | `false` | Adds a priority column. Higher-priority messages dequeue first |
 | `EnableStatus` | `bool` | `true` | Required when `EnableHeartBeat` is `true` |
 | `EnableHeartBeat` | `bool` | `true` | Must be `false` when `EnableHoldTransactionUntilMessageCommitted` is `true` |
 | `EnableDelayedProcessing` | `bool` | `false` | Required for retry delays |
@@ -47,7 +47,7 @@ When `EnableHistory` is `true`, the `HistoryOptions` property (type `HistoryTran
 
 ##### Validation rules
 
-The options class runs `ValidConfiguration()` before creating the queue. The following constraints are enforced:
+The options class runs `ValidConfiguration()` before the queue is created. It enforces these constraints:
 - `EnableHoldTransactionUntilMessageCommitted = true` requires `EnableHeartBeat = false` and `EnableStatus = false`
 - `EnableHeartBeat = true` requires `EnableStatus = true`
 

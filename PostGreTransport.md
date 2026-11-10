@@ -1,6 +1,6 @@
 #### PostGre Transport
 
-The PostGre transport uses SQL tables to store messages. It supports the following features
+The PostGre transport uses SQL tables to store messages. It supports the following features:
 
 - Delayed messages
 - Message expiration
@@ -10,7 +10,7 @@ The PostGre transport uses SQL tables to store messages. It supports the followi
 - User-defined metadata columns
 - Transactional, status-based, or FIFO processing
 
-The PostGre transport requires that the queue be created before usage. This can be done manually, or via the queue creation classes.
+You must create the queue before you use the PostGre transport. You can create it manually or with the queue creation classes.
 
 ###### Creating queues
 
@@ -86,7 +86,7 @@ To enqueue a queue message inside your own business transaction (transactional o
 
 ###### Performance tuning: Npgsql automatic statement preparation
 
-Npgsql can prepare statements automatically. It is **off by default in Npgsql, and this transport does not turn it on** — but the send path issues the same handful of statements over and over, which is exactly the shape automatic preparation targets. Enabling it is a connection-string change, not a code one:
+Npgsql can prepare statements automatically. This feature is **off by default in Npgsql, and this transport does not turn it on**. But the send path issues the same handful of statements again and again, and automatic preparation targets exactly that pattern. To enable it, change the connection string. You do not need to change code:
 
 ```text
 Host=localhost;Database=MyDb;Username=user;Password=pass;Max Auto Prepare=20;Auto Prepare Min Usages=2;
@@ -99,9 +99,9 @@ Measured on this transport (net10, LAN PostgreSQL, 256-byte payload), across two
 | single send | **no measurable difference** |
 | batch of 100 | **13-17% faster** |
 
-Allocation is unchanged. The benefit is on the batch path and only there — a single send showed a 6% gain in one run and none in another, which is noise rather than a small win. **If you send one message at a time, this setting is not for you.**
+Allocation is unchanged. The benefit is on the batch path only. A single send showed a 6% gain in one run and no gain in the other. That result is noise, not a small win. **If you send one message at a time, this setting is not for you.**
 
-> ⚠️ **Know the trade-off before enabling it.** Prepared statements live on the physical connection, and the pool hands that connection back out — so dropping or recreating a table invalidates any prepared statement referencing it. This library creates and drops queues as a normal operation, so that is not hypothetical. A create/drop/recreate cycle is covered by an integration test and does not fail, but Npgsql exposes no public counter for auto-prepared statements, so that test shows the scenario working rather than proving the invalidation path was exercised.
+> ⚠️ **Know the trade-off before enabling it.** Prepared statements live on the physical connection, and the pool hands that connection out again. As a result, when a table is dropped or recreated, every prepared statement that references it becomes invalid. This library creates and drops queues as a normal operation, so this case is not hypothetical. An integration test covers a create/drop/recreate cycle, and the test does not fail. But Npgsql exposes no public counter for auto-prepared statements. So the test shows that the scenario works, but it does not prove that the test exercised the invalidation path.
 
 If your application creates and drops queues at runtime, measure your own workload before turning this on. If your queues are long-lived and you send in batches, it is close to free.
 

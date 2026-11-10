@@ -1,6 +1,6 @@
 #### SQLite Transport
 
-The SQLite transport uses SQLite databases to store messages. It supports the following features
+The SQLite transport uses SQLite databases to store messages. It supports the following features:
 
 - Delayed messages
 - Message expiration
@@ -11,7 +11,7 @@ The SQLite transport uses SQLite databases to store messages. It supports the fo
 - Status-based or FIFO processing
 - WAL mode for improved concurrent throughput
 
-The SQLite transport requires that the queue be created before usage. This can be done manually, or via the queue creation classes.
+You must create the queue before you use the SQLite transport. You can create it manually or with the queue creation classes.
 
 ###### Creating queues
 

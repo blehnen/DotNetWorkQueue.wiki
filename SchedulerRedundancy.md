@@ -1,17 +1,17 @@
 #### Job Scheduler Redundancy
 
-Since a job scheduler only queues work, but does not process it there is no performance benefit to having multiple schedulers with the same schedules.
+A job scheduler only queues work and does not process it. Thus multiple schedulers with the same schedules give no performance benefit.
 
-However, you may wish to have have multiple schedulers for redundancy. This is possible, but a little tricky. In order for this to work correctly, the system time clocks on each machine must be in sync. Ideally, they should have less than 1 second of difference.
+But you may want multiple schedulers for redundancy. This is possible, but a little tricky. For this to work correctly, the system time clocks on each machine must be in sync. Ideally, they should differ by less than 1 second.
 
-In order for the time windows to be calculated correctly by the consumers, there clocks should be in sync as well.
+For the consumers to calculate the time windows correctly, their clocks should be in sync as well.
 
-There are a couple of options:
+There are two options:
 
-1) Ensure that all machines running scheduler or consumer instances have in-sync clocks.
+1) Make sure that all machines that run scheduler or consumer instances have in-sync clocks.
 
-2) Use a common time provider for all schedulers and consumers. The same instance isn't required, but they should all be the same type.
+2) Use a common time provider for all schedulers and consumers. They do not need to be the same instance, but they should all be the same type.
 
-See [Time Settings](https://github.com/blehnen/DotNetWorkQueue/wiki/SchedulerTimeSettings) for details on injecting time providers
+See [Time Settings](https://github.com/blehnen/DotNetWorkQueue/wiki/SchedulerTimeSettings) for details on how to inject time providers.
 
 

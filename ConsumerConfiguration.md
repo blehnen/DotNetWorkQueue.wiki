@@ -1,11 +1,11 @@
 #### Consumer configuration
 
-All configuration settings should be set before starting the queue.
+Set all configuration settings before you start the queue.
 
 * [Time Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/TimeConfiguration)
 * [Worker Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/WorkerConfiguration)
 * [HeartBeat Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/HeartBeatConfiguration)
 * [Message Expiration Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageExpirationConfiguration)
 * [Transport Configuration](https://github.com/blehnen/DotNetWorkQueue/wiki/TransportConfiguration)
-* [Message History](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory) -- message history is enabled at queue creation time (`EnableHistory = true`), not at consumer runtime
-* Message Error Configuration - controls automatic removal of messages in error status (`Enabled`, `MessageAge` to set how old an error message must be before deletion, `MonitorTime` to set how often the queue checks; defaults: enabled, 30-day age, checked daily)
+* [Message History](https://github.com/blehnen/DotNetWorkQueue/wiki/MessageHistory): you enable message history at queue creation time (`EnableHistory = true`), not at consumer runtime
+* Message Error Configuration: controls automatic removal of messages in error status. The settings are `Enabled`, `MessageAge` (how old an error message must be before deletion) and `MonitorTime` (how often the queue checks). The defaults are: enabled, 30-day age, checked daily.

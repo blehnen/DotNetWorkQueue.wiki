@@ -1,10 +1,10 @@
 #### Monitoring
 
-DotNetWorkQueue emits metrics and traces via `System.Diagnostics` APIs. This page shows how to wire up observability for your queue application using [OpenTelemetry](https://opentelemetry.io/).
+DotNetWorkQueue emits metrics and traces through `System.Diagnostics` APIs. This page shows how to wire up observability for your queue application using [OpenTelemetry](https://opentelemetry.io/).
 
 For detailed reference, see:
-- [Metrics](https://github.com/blehnen/DotNetWorkQueue/wiki/Metrics) -- all available metrics and instrument types
-- [Trace](https://github.com/blehnen/DotNetWorkQueue/wiki/Trace) -- all activity/span names and trace context propagation
+- [Metrics](https://github.com/blehnen/DotNetWorkQueue/wiki/Metrics): all available metrics and instrument types
+- [Trace](https://github.com/blehnen/DotNetWorkQueue/wiki/Trace): all activity/span names and trace context propagation
 
 ##### Quick Setup
 
@@ -62,7 +62,7 @@ using var meterProvider = Sdk.CreateMeterProviderBuilder()
 
 ##### Prometheus + Grafana
 
-A pre-built Grafana dashboard is included in the [samples repo](https://github.com/blehnen/DotNetWorkQueue.Samples). It covers message throughput, handler duration, error and retry rates, heartbeat counters, serialization time, and message sizes.
+The [samples repo](https://github.com/blehnen/DotNetWorkQueue.Samples) includes a pre-built Grafana dashboard. It covers message throughput, handler duration, error and retry rates, heartbeat counters, serialization time, and message sizes.
 
 To set it up:
 1. Configure Prometheus to scrape your app's `/metrics` endpoint
@@ -79,8 +79,8 @@ See [Metrics](https://github.com/blehnen/DotNetWorkQueue/wiki/Metrics) for the f
 | Metrics | `DotNetWorkQueue` | Send/receive timers, commit/rollback counters, error rates, serialization sizes, heartbeat counters |
 | Traces | `dotnetworkqueue.instrumentationlibrary` | 18 activity types: send, receive, handler, commit, rollback, heartbeat, serializer, interceptor, scheduler, error, poison message |
 
-Trace context propagates automatically from producer to consumer via message headers (W3C TraceContext format). No configuration required.
+Trace context propagates automatically from the producer to the consumer through message headers (W3C TraceContext format). You do not need to configure it.
 
 ##### Dashboard Integration
 
-The [Dashboard](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard) provides a web UI and REST API for real-time queue monitoring (message counts, consumer tracking, job status, message history). It is complementary to metrics/tracing -- the dashboard shows current state while metrics/tracing show historical trends.
+The [Dashboard](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard) provides a web UI and REST API for real-time queue monitoring (message counts, consumer tracking, job status, message history). It complements metrics and tracing. The dashboard shows the current state, and metrics and tracing show historical trends.

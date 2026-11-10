@@ -1,8 +1,8 @@
 #### Job Scheduler Queue Creation
 
-By default, the scheduler will create queues using the transport default settings.  However, you may pass in your own queue creation module.  This lets you pick the options that will be used. For instance, here is how you would have the scheduler use a SQL server queue in which transactions are enabled.
+By default, the scheduler creates queues with the default settings of the transport. You can pass in your own queue creation module to pick the options that the scheduler uses. For example, this code makes the scheduler use a SQL server queue in which transactions are enabled.
 
-This example assumes a scheduler instance named 'scheduler' has already been created.
+This example assumes that a scheduler instance named 'scheduler' already exists.
 
 ```csharp
 var queueConnection = new QueueConnection("sampleSQL", connectionString);
@@ -24,6 +24,6 @@ using (var jobQueueCreation =
 }
 ```
 
-If the queue does not already exist, it will be created with the above options.
+If the queue does not already exist, it is created with the options above.
 
 The schedule uses a standard 5-field cron expression (`minute hour day-of-month month day-of-week`). For second-level granularity, use a 6-field expression with a leading seconds column. See [Job Scheduler](https://github.com/blehnen/DotNetWorkQueue/wiki/JobScheduler) for cron syntax details.

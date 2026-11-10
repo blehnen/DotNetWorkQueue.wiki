@@ -8,7 +8,7 @@
 
 ##### Always-on features
 
-Unlike the relational transports, Redis features are always enabled. There is no queue creation step required -- queues are created on demand.
+Unlike the relational transports, Redis features are always enabled. Redis does not need a queue creation step. Queues are created on demand.
 
 | Feature | Value | Notes |
 |---------|-------|-------|
@@ -25,7 +25,7 @@ When `EnableHistory` is set to `true`, the `HistoryOptions` property (type `Hist
 
 ##### Batch processing limits
 
-These control how many items are processed per LUA script execution on the Redis server.
+These properties set how many items one LUA script execution processes on the Redis server.
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -43,7 +43,7 @@ queue.Configuration.Options().ResetHeartBeatBatchLimit = 10;
 
 ##### Delayed processing monitor
 
-Controls how frequently the transport checks for delayed messages that are ready to process. Lower values reduce latency; higher values reduce Redis load.
+This setting controls how often the transport checks for delayed messages that are ready to process. Lower values reduce latency. Higher values reduce the load on Redis.
 
 ```csharp
 queue.Configuration.Options().DelayedProcessingConfiguration.MonitorTime = TimeSpan.FromSeconds(1);
@@ -53,7 +53,7 @@ The default is `TimeSpan.FromSeconds(1)`.
 
 ##### Time source
 
-The Redis transport supports multiple ways to obtain the current time. All time-dependent operations (delayed processing, expiration, heartbeat) use the configured time source.
+The Redis transport can get the current time in several ways. All time-dependent operations (delayed processing, expiration, heartbeat) use the configured time source.
 
 | `TimeServer` value | Description |
 |---------------------|-------------|
@@ -83,7 +83,7 @@ queue.Configuration.Options().SntpTimeConfiguration.Port = 123;
 
 ##### Message ID generation
 
-Controls how message IDs are generated.
+This setting controls how message IDs are generated.
 
 | `MessageIdLocation` value | Description |
 |---------------------------|-------------|

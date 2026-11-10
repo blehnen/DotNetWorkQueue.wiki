@@ -1,29 +1,29 @@
 #### SQLite In Memory DB
 
-You may use in-memory SQLite databases inside of the same process. Here is an example.
+You can use in-memory SQLite databases inside the same process. Here is an example.
 
 ##### Connection String
 
-To specify an in memory database, use a Uri connection string and set the mode to memory, and the cache to shared.
+To specify an in-memory database, use a Uri connection string. Set the mode to memory and the cache to shared.
 
 ```csharp
 ConnectionString = "FullUri=file:dbName.db3?mode=memory&cache=shared;Version=3;";
 ```
 
-The `Version=3` in the connection string is the System.Data.SQLite protocol version indicator, not a SQLite runtime version selector. It is required by the System.Data.SQLite.Core driver.
+The `Version=3` in the connection string is the System.Data.SQLite protocol version indicator, not a SQLite runtime version selector. The System.Data.SQLite.Core driver requires it.
 
 ##### Keeping Connection Alive
 
-SQLite will release the database if no open connections to the database are present. Because of this, you need to either:
+SQLite releases the database when no open connections to it are present. Because of this, you need to do one of the following:
 
-1) Keep the creation context alive for as long as the producers and consumers are running.
-2) Obtain the scope from the creation context and hold onto it while the producers and consumers are running. When processing is complete, dispose of the scope to close the last connection.
+1) Keep the creation context alive for as long as the producers and consumers run.
+2) Get the scope from the creation context and keep it while the producers and consumers run. When processing is complete, dispose of the scope to close the last connection.
 
-The below example uses option #2.
+The example below uses option #2.
 
 ##### Sample Code
 
-> **Note:** This sample uses Serilog for logging. Any `ILoggerFactory` implementation works -- Serilog, NLog, the built-in `Microsoft.Extensions.Logging` console provider, etc.
+> **Note:** This sample uses Serilog for logging. Any `ILoggerFactory` implementation works: Serilog, NLog, the built-in `Microsoft.Extensions.Logging` console provider, etc.
 
 ```csharp
 public class SimpleMessage

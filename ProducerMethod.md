@@ -1,6 +1,6 @@
 #### Producing Method Expressions
 
-There are options for sending lambda expressions for execution.
+You can send lambda expressions for execution.
 
 ###### Send a compiled lambda expression ######
 
@@ -10,7 +10,7 @@ queue.Send((message, workerNotification) => Console.WriteLine(message.MessageId.
 
 ##### Creating the queue
 
-Creating the queue is pretty straightforward. You'll need to specify the transport you want to use. Unlike the typed-message producer, you do not need to specify the type when creating the queue. Any method producer queue can send any lambda expression.
+You must specify the transport that you want to use. Unlike the typed-message producer, you do not need to specify the type when you create the queue. Any method producer queue can send any lambda expression.
 
 ```csharp
 var queueConnection = new QueueConnection(queueName, connectionString);
@@ -23,11 +23,11 @@ using (var queueContainer = new QueueContainer<InitModule>())
 }
 ```
 
-If you dispose of the container, all queues created from the container will be disposed as well. If you will be sending many expressions over time, you should hang on to the container/queues instead of constantly creating them.
+If you dispose of the container, it also disposes all queues that it created. If you send many expressions over time, you should keep the container and queues instead of creating new ones each time.
 
 The send commands are thread safe.
 
-Method expressions can be sent in a few different ways.
+You can send method expressions in a few different ways.
 
 ###### A single expression with no additional message metadata
 
@@ -63,6 +63,6 @@ All methods return the result of the operation. This includes the following:
 	-The message ID
     -The correlation ID
 
-Methods that take in a collection of messages return a collection of results. The collection contains a boolean named 'HasErrors' that will indicate if any result failed.
+Methods that take a collection of messages return a collection of results. The result collection has a boolean named 'HasErrors' that shows if any result failed.
 
 > For a complete working example, see [SQLServerProducerLinq](https://github.com/blehnen/DotNetWorkQueue.Samples) in the samples repository.

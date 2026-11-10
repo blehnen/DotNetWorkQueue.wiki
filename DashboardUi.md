@@ -29,15 +29,15 @@ The Dashboard UI is a Blazor Server app for monitoring and managing queues. It t
 
 ##### Screenshots
 
-Home page — one row per Dashboard API source, connection/queue counts at a glance:
+The home page shows one row per Dashboard API source, with connection/queue counts at a glance:
 
 ![Dashboard home](images/dashboard/dashboard-home.png)
 
-Queue detail with the History tab — status counts, feature indicators, and a paginated message history with expandable exception rows for error entries:
+The queue detail page with the History tab shows status counts, feature indicators, and a paginated message history with expandable exception rows for error entries:
 
 ![Queue detail with history](images/dashboard/queue-detail.png)
 
-Message detail drawer showing the deserialized POCO body plus headers and action buttons (delete, reset, cancel):
+The message detail drawer shows the deserialized POCO body, the headers, and action buttons (delete, reset, cancel):
 
 ![Message body deserialization](images/dashboard/message-body.png)
 
@@ -92,13 +92,13 @@ Configure API sources and optional authentication in `appsettings.json`:
 | Setting | Description |
 |---------|-------------|
 | `DashboardApi:Sources` | Array of Dashboard API sources to connect to |
-| `Sources[].Name` | Display name for this source (must be unique; used to derive the URL slug) |
+| `Sources[].Name` | Display name for this source (must be unique, used to derive the URL slug) |
 | `Sources[].BaseUrl` | URL of the Dashboard API service |
 | `Sources[].ApiKey` | API key sent as `X-Api-Key` header (must match the API's `ApiKey` setting) |
 | `DashboardAuth:Username` | Login username (leave empty to disable login) |
 | `DashboardAuth:PasswordHash` | SHA256 hash of the login password |
 
-> **Breaking (0.9.31):** The flat `DashboardApi:BaseUrl` / `DashboardApi:ApiKey` format is no longer supported. See the [Migration Guide](https://github.com/blehnen/DotNetWorkQueue/wiki/MigrationGuide#0931----multi-source-dashboard-config) for upgrade steps. Using the old format throws an `InvalidOperationException` at startup with a migration example.
+> **Breaking (0.9.31):** The flat `DashboardApi:BaseUrl` / `DashboardApi:ApiKey` format is no longer supported. See the [Migration Guide](https://github.com/blehnen/DotNetWorkQueue/wiki/MigrationGuide#0931----multi-source-dashboard-config) for upgrade steps. If you use the old format, the UI throws an `InvalidOperationException` at startup. The exception includes a migration example.
 
 ##### Multi-Source
 
@@ -123,7 +123,7 @@ The UI can connect to multiple Dashboard API instances from a single deployment.
 }
 ```
 
-Each source name is converted to a URL slug (lowercased, non-alphanumeric characters replaced with hyphens). All page URLs include a `/source/{slug}` prefix:
+The UI converts each source name to a URL slug. It lowercases the name and replaces non-alphanumeric characters with hyphens. All page URLs include a `/source/{slug}` prefix:
 
 | URL | Page |
 |-----|------|
@@ -136,10 +136,10 @@ For single-source deployments, the home page shows a flat connection list withou
 
 ##### Health Monitoring
 
-The UI polls each source every 30 seconds (5-second timeout per source). Health state is cached and displayed on the home page:
+The UI polls each source every 30 seconds (5-second timeout per source). The UI caches the health state and shows it on the home page:
 
-- **Healthy** -- API responded successfully
-- **Unhealthy** -- API unreachable or timed out; error message displayed
+- **Healthy**: the API responded successfully.
+- **Unhealthy**: the API is unreachable or timed out. The UI shows an error message.
 
 Offline sources show a warning banner without blocking healthy ones. A per-source **Retry** button triggers an immediate re-poll.
 
@@ -158,14 +158,14 @@ Bash:
 echo -n 'yourpassword' | sha256sum | cut -d' ' -f1
 ```
 
-> **Security warning:** SHA256 is a general-purpose digest, not a password hash. It offers no resistance to brute-force attacks. This authentication is intended for internal/intranet tooling. For internet-facing deployments, prefer a proper identity solution configured via `DashboardOptions.AuthorizationPolicy`. If using the built-in login, choose a long, random password (16+ characters).
+> **Security warning:** SHA256 is a general-purpose digest, not a password hash. It offers no resistance to brute-force attacks. This authentication is intended for internal/intranet tooling. For internet-facing deployments, prefer a proper identity solution configured via `DashboardOptions.AuthorizationPolicy`. If you use the built-in login, choose a long, random password (16+ characters).
 
 ##### Authentication
 
-When `DashboardAuth:Username` and `DashboardAuth:PasswordHash` are configured, the UI displays a login page at `/login`. Sessions expire after 8 hours. When both values are empty, the UI is accessible without login.
+When `DashboardAuth:Username` and `DashboardAuth:PasswordHash` are configured, the UI displays a login page at `/login`. Sessions expire after 8 hours. When both values are empty, the UI does not require a login.
 
 ##### Architecture
 
-The UI is a standalone web app that talks to one or more [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard) services. You can host UI and API together or separately. The UI never connects to queue databases directly; everything goes through the API.
+The UI is a standalone web app that talks to one or more [Dashboard API](https://github.com/blehnen/DotNetWorkQueue/wiki/Dashboard) services. You can host UI and API together or separately. The UI never connects to queue databases directly. All access goes through the API.
 
 In self-contained / Docker mode, the in-process API auto-registers as a "Local" source and resolves its own listen address via `IServer`. You do not need to manually add a "Local" entry when the UI and API run in the same process. See [Dashboard Docker Deployment](https://github.com/blehnen/DotNetWorkQueue/wiki/DashboardDocker) for details.

@@ -1,8 +1,8 @@
 #### Fatal exception delays
 
-When a worker encounters a fatal exception, it can be configured to backoff and delay before issuing another dequeue command.
+When a worker encounters a fatal exception, you can configure the worker to back off and delay before it issues another dequeue command.
 
-This is controlled by a collection of timestamps on the transport configuration. Each time a fatal exception is encountered, the worker will increment a count, and then pause for the length of time indicated by the time span.
+A collection of time spans on the transport configuration controls this behavior. Each time the worker encounters a fatal exception, it increments a count and then pauses for the length of time that the time span gives.
 
 The configuration has default delays, but you can change them.
 

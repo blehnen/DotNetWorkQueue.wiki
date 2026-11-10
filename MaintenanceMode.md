@@ -13,13 +13,13 @@ queue.Configuration.MaintenanceMode = MaintenanceMode.External;
 | Value | Behavior |
 |-------|----------|
 | `Consumer` (default) | Each consumer runs its own maintenance monitors |
-| `External` | Consumer skips maintenance monitors; they must run elsewhere |
+| `External` | Consumer skips maintenance monitors. They must run elsewhere |
 
-Per-message heartbeat updates are unaffected by this setting. Consumers always update heartbeats for messages they are actively processing, regardless of mode.
+This setting does not affect per-message heartbeat updates. Consumers always update heartbeats for messages they are actively processing, regardless of mode.
 
 ##### Running maintenance externally
 
-Use `IQueueMaintenanceService` to run maintenance outside the consumer. This is registered in the queue container and can be resolved directly:
+Use `IQueueMaintenanceService` to run maintenance outside the consumer. The queue container registers this service, so you can resolve it directly:
 
 ```csharp
 var maintenanceService = container.GetInstance<IQueueMaintenanceService>();
@@ -48,12 +48,12 @@ builder.Services.AddDotNetWorkQueueDashboard(options =>
 });
 ```
 
-When enabled, the dashboard starts maintenance monitors for the queue at startup and exposes status via `GET /api/v1/dashboard/queues/{queueId}/maintenance`.
+When this option is enabled, the dashboard starts maintenance monitors for the queue at startup. It exposes the maintenance status through `GET /api/v1/dashboard/queues/{queueId}/maintenance`.
 
 The corresponding consumers should set `MaintenanceMode = External` to avoid duplicate work.
 
 ##### When to use external maintenance
 
-- When running many consumer instances and you want to reduce redundant maintenance work
+- When you run many consumer instances and want to reduce redundant maintenance work
 - When you want centralized control over maintenance scheduling
-- When using the Dashboard API and want a single place to manage queue health
+- When you use the Dashboard API and want a single place to manage queue health

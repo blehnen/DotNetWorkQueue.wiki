@@ -8,11 +8,11 @@
 
 ##### Time source
 
-The SQLite transport uses the local machine's clock for all time-dependent operations (delayed processing, expiration, heartbeat). If consumers run on multiple machines, their clocks should be synchronized.
+The SQLite transport uses the local machine's clock for all time-dependent operations (delayed processing, expiration, heartbeat). If consumers run on multiple machines, you should synchronize their clocks.
 
 ##### EnableWalMode
 
-SQLite has an `EnableWalMode` option (default: `true`) that turns on WAL (Write-Ahead Logging) journal mode. In WAL mode, readers do not block the writer and the writer does not block readers, improving throughput.
+SQLite has an `EnableWalMode` option (default: `true`) that turns on WAL (Write-Ahead Logging) journal mode. In WAL mode, readers do not block the writer, and the writer does not block readers. This improves throughput.
 
 This setting only applies to file-based databases. In-memory databases ignore it.
 
@@ -22,7 +22,7 @@ createQueue.Options.EnableWalMode = false;
 
 ##### Queue creation options
 
-All feature flags below are set at queue creation time via the creation class and cannot be changed after the queue exists. See [SQLiteQueueCreationOptions](https://github.com/blehnen/DotNetWorkQueue/wiki/SQLiteQueueCreationOptions) for usage examples.
+You set all of the feature flags below through the creation class when you create the queue. You cannot change them after the queue exists. See [SQLiteQueueCreationOptions](https://github.com/blehnen/DotNetWorkQueue/wiki/SQLiteQueueCreationOptions) for usage examples.
 
 | Property | Type | Default | Notes |
 |----------|------|---------|-------|

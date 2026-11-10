@@ -1,12 +1,12 @@
 #### Consuming Method Expressions
 
-You may consume method expressions in a couple of different ways. Either via dedicated worker threads, or via a pool of shared threads between multiple queues [ConsumerMethodAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethodAsync)
+You can consume method expressions in two ways: with dedicated worker threads, or with a pool of threads that multiple queues share ([ConsumerMethodAsync](https://github.com/blehnen/DotNetWorkQueue/wiki/ConsumerMethodAsync)).
 
 ##### Creating the queue
 
-You'll need the following
+You need the following:
 
-- The transport you're connecting to, determined by the transport init module you specify when creating the container.
+- The transport that you connect to. The transport init module that you specify when you create the container determines the transport.
 - The connection string to the transport
 - The name of the queue
 
@@ -41,16 +41,16 @@ using (var schedulerContainer = new SchedulerContainer())
 }
 ```
 
-Unlike the typed-message consumer, no delegate for message processing is used. Instead, the lambda expression is executed. All types must be resolvable, or errors will be thrown.
+Unlike the typed-message consumer, this consumer does not use a delegate for message processing. Instead, it executes the lambda expression. All types must be resolvable, or errors will be thrown.
 
-You may want to check for the following conditions in your code
+You may want to check for the following condition in your code:
 
 - The queue shutting down. A cancel token is provided for this.
-	- If the transport supports rollback, you may throw an operation canceled exception to requeue the message
+	- If the transport supports rollback, you can throw an operation canceled exception to requeue the message
 
-For example, here is how you can check to see if cancellation is requested, and also force a requeue. Note that we are verifying that the transport supports rollbacks first.
+For example, the code below checks if cancellation is requested and forces a requeue. Before it does this, it confirms that the transport supports rollbacks.
 
-You will have to pass the IWorkerNotifications instance to your method expression in order to check these flags.
+To check these flags, you must pass the IWorkerNotifications instance to your method expression.
 
 i.e.
 
@@ -74,8 +74,8 @@ To stop the queue, call dispose on it.
 queue.Dispose();
 ```
 
-Calling dispose on the queue container will dispose all queues created by that container as well.
+If you dispose of the queue container, it also disposes all queues that it created.
 
-Dispose is a blocking operation. Depending on your configuration settings and how quickly your message consuming code responds to cancels, it may take a while to return.
+Dispose is a blocking operation. It may take a while to return. The time depends on your configuration settings and on how quickly your message consuming code responds to cancels.
 
 > For a complete working example, see [SQLServerConsumerLinq](https://github.com/blehnen/DotNetWorkQueue.Samples) in the samples repository.

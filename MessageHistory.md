@@ -2,7 +2,7 @@
 
 Message history tracks the lifecycle of every message after it leaves the queue: when it was enqueued, when processing started, whether it succeeded or failed, the exception if any, and how long it took.
 
-Once a message is committed or deleted, it's gone from the queue tables. History gives you an audit trail so you can answer "what happened to message X last Tuesday?"
+After a message is committed or deleted, it is gone from the queue tables. History gives you an audit trail, so you can answer "what happened to message X last Tuesday?"
 
 ##### Enabling history
 
@@ -25,7 +25,7 @@ using (var creator = new QueueCreationContainer<SqLiteMessageQueueInit>())
 }
 ```
 
-If the queue already exists without a history table, you'll need to recreate it or manually create the history table.
+If the queue already exists without a history table, you need to recreate the queue or create the history table manually.
 
 **Step 2: Enable history on the consumer**
 
@@ -46,13 +46,13 @@ using (var consumer = queueContainer.CreateConsumer(queueConnection))
 }
 ```
 
-The consumer tracks: processing start, complete, error, rollback, delete, and expire events.
+The consumer tracks processing start, complete, error, rollback, delete, and expire events.
 
-**Note:** The producer-side enqueue tracking also requires `IHistoryConfiguration.Enabled = true` in the producer's container. If you only enable it on the consumer, enqueue events won't be recorded (but processing/complete/error events will be).
+**Note:** Enqueue tracking on the producer side also requires `IHistoryConfiguration.Enabled = true` in the producer's container. If you enable it only on the consumer, the library does not record enqueue events. It still records processing, complete, and error events.
 
 ##### What gets tracked
 
-Each message gets a single history record that's updated as it moves through lifecycle states:
+Each message has one history record. The library updates the record as the message moves through the lifecycle states:
 
 | Status | When recorded |
 |--------|--------------|
@@ -63,7 +63,7 @@ Each message gets a single history record that's updated as it moves through lif
 | Deleted | Message is deleted |
 | Expired | Message expires before being processed |
 
-Rollbacks increment a retry counter and reset the status back to Enqueued.
+A rollback increments a retry counter and resets the status to Enqueued.
 
 ##### History record fields
 
@@ -85,13 +85,13 @@ Rollbacks increment a retry counter and reset the status back to Enqueued.
 
 ##### Body storage
 
-By default, history does not store the message body. It's an audit trail, not a backup. Set `StoreBody = true` to store the serialized body and headers with each history record. This lets the dashboard display the body for completed messages, but increases storage on high-throughput queues.
+By default, history does not store the message body. It is an audit trail, not a backup. Set `StoreBody = true` to store the serialized body and headers with each history record. This lets the dashboard show the body for completed messages. It also increases storage on high-throughput queues.
 
-Error messages already persist bodies in the error table, so the most common debugging scenario is covered without body storage.
+The error table already keeps the bodies of error messages. Thus the most common debugging case does not need body storage.
 
 ##### Retention and purge
 
-A `ClearHistoryMonitor` runs periodically (default: once per day) and deletes records older than `RetentionDays` (default: 30). It works the same way as the error message cleanup monitor, running as part of the maintenance monitors with both `MaintenanceMode.Consumer` and `MaintenanceMode.External`.
+A `ClearHistoryMonitor` runs periodically (default: once per day) and deletes records older than `RetentionDays` (default: 30). It works the same way as the error message cleanup monitor. It runs as part of the maintenance monitors with both `MaintenanceMode.Consumer` and `MaintenanceMode.External`.
 
 ##### Configuration reference
 
@@ -111,12 +111,12 @@ A `ClearHistoryMonitor` runs periodically (default: once per day) and deletes re
 
 ##### Dashboard
 
-The Dashboard API exposes history data via these endpoints:
+The Dashboard API exposes history data through these endpoints:
 
-- `GET /api/v1/dashboard/queues/{queueId}/history` — paged list with optional status filter
-- `GET /api/v1/dashboard/queues/{queueId}/history/{messageId}` — single message history
-- `GET /api/v1/dashboard/queues/{queueId}/history/count` — count with optional filter
-- `DELETE /api/v1/dashboard/queues/{queueId}/history` — purge by age
+- `GET /api/v1/dashboard/queues/{queueId}/history`: paged list with optional status filter
+- `GET /api/v1/dashboard/queues/{queueId}/history/{messageId}`: single message history
+- `GET /api/v1/dashboard/queues/{queueId}/history/count`: count with optional filter
+- `DELETE /api/v1/dashboard/queues/{queueId}/history`: purge by age
 
 The Dashboard UI has a History tab on the queue detail page with status filtering, color-coded status chips, duration formatting, expandable exception text, and a purge button.
 

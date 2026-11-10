@@ -4,7 +4,7 @@ The redis transport uses LUA scripting to enqueue and dequeue records.
 
 It uses [StackExchange.Redis](https://github.com/StackExchange/StackExchange.Redis) and is tested against modern Redis versions.
 
-It supports the following
+It supports the following features:
 
 - Priority
 - Status
@@ -17,7 +17,7 @@ It supports the following
 
 ###### Configuration
 
-Unlike the SQL server transport, the queues do not need to be created before usage.
+Unlike with the SQL Server transport, you do not need to create the queues before you use them.
 
 * [Redis Options](https://github.com/blehnen/DotNetWorkQueue/wiki/RedisOptions)
 

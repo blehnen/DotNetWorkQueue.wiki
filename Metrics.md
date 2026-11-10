@@ -1,18 +1,18 @@
 #### Metrics
 
-Metrics use `System.Diagnostics.Metrics` from the core library. No extra package needed.
+Metrics use `System.Diagnostics.Metrics` from the core library. You do not need an extra package.
 
 > **Note for advanced users:** The library's metric abstractions map to `System.Diagnostics.Metrics` (SDM) types as follows: Counter = `UpDownCounter<long>`, Meter = `Counter<long>` (monotonic), Histogram = `Histogram<long>`, Timer = `Histogram<double>` (unit: ms), Gauge = `ObservableGauge<double>`. Some metric backends display the SDM type name rather than the library's abstraction name.
 
-Metrics are on by default. The following types are recorded:
+Metrics are on by default. The library records these types:
 
-- **Counter** - state tracking (up/down counts)
-- **Meter** - rate measurement (events per second)
-- **Histogram** - distribution of values
-- **Timer** - duration tracking
-- **Gauge** - observable values via lambda functions
+- **Counter**: state tracking (up/down counts)
+- **Meter**: rate measurement (events per second)
+- **Histogram**: distribution of values
+- **Timer**: duration tracking
+- **Gauge**: observable values through lambda functions
 
-All metrics are published under the **`DotNetWorkQueue`** meter name (PascalCase as registered; some backends normalize to lowercase). Each metric is prefixed with `dotnetworkqueue.{queueName}` (e.g. `dotnetworkqueue.myqueue.Serializer.SendMessagesMeter`). Some backends convert dots to underscores (e.g. `dotnetworkqueue_myqueue_Serializer_SendMessagesMeter`).
+All metrics are published under the **`DotNetWorkQueue`** meter name (PascalCase as registered, but some backends normalize it to lowercase). Each metric is prefixed with `dotnetworkqueue.{queueName}` (e.g. `dotnetworkqueue.myqueue.Serializer.SendMessagesMeter`). Some backends convert dots to underscores (e.g. `dotnetworkqueue_myqueue_Serializer_SendMessagesMeter`).
 
 ##### Available metrics
 
@@ -48,11 +48,11 @@ All metrics are published under the **`DotNetWorkQueue`** meter name (PascalCase
 
 ##### Collecting and exporting metrics
 
-DotNetWorkQueue doesn't ship an exporter. Use [OpenTelemetry.Metrics](https://github.com/open-telemetry/opentelemetry-dotnet) with whatever backend you prefer.
+DotNetWorkQueue does not ship an exporter. Use [OpenTelemetry.Metrics](https://github.com/open-telemetry/opentelemetry-dotnet) with whatever backend you prefer.
 
 ###### Prometheus (example)
 
-One option is exporting metrics to Prometheus via the ASP.NET Core exporter and visualizing in Grafana.
+One option is to export metrics to Prometheus through the ASP.NET Core exporter and show them in Grafana.
 
 **1. Add NuGet packages:**
 
@@ -78,7 +78,7 @@ app.MapPrometheusScrapingEndpoint();           // exposes /metrics
 app.Run();
 ```
 
-**3. Scrape from Prometheus** — add to `prometheus.yml`:
+**3. Scrape from Prometheus.** Add this to `prometheus.yml`:
 
 ```yaml
 scrape_configs:
@@ -88,11 +88,11 @@ scrape_configs:
       - targets: ['localhost:5000']    # your app's host:port
 ```
 
-**4. Query in Prometheus** — go to `http://localhost:9090`, type `dotnetworkqueue_` and autocomplete will show all queue metrics.
+**4. Query in Prometheus.** Go to `http://localhost:9090` and type `dotnetworkqueue_`. Autocomplete then shows all queue metrics.
 
 > **Note:** OTLP export converts dots to underscores in some backends. Metric names may appear as `dotnetworkqueue_myqueue_Serializer_ConvertMessageToBytesHistogram_Bytes_bucket`. All DotNetWorkQueue metrics share the `dotnetworkqueue` prefix.
 
-**5. Grafana** (optional) — a pre-built Grafana dashboard is included in the [samples repo](https://github.com/blehnen/DotNetWorkQueue.Samples). It works with any Prometheus-compatible data source.
+**5. Grafana** (optional). The [samples repo](https://github.com/blehnen/DotNetWorkQueue.Samples) includes a pre-built Grafana dashboard. It works with any Prometheus-compatible data source.
 
 To import it:
 1. Add your metrics backend as a data source in Grafana
@@ -134,7 +134,7 @@ For gRPC-based OTLP collectors (Jaeger, OpenTelemetry Collector), use `http://lo
 
 ###### Console (debugging)
 
-Useful for verifying metrics are being emitted:
+Use this exporter to check that DotNetWorkQueue emits metrics:
 
 ```
 dotnet add package OpenTelemetry.Exporter.Console
@@ -151,7 +151,7 @@ builder.Services.AddOpenTelemetry()
 
 ###### Non-ASP.NET Core hosts (console apps, Windows services)
 
-If you're not using `WebApplication`, create the meter provider directly:
+If you do not use `WebApplication`, create the meter provider directly:
 
 ```csharp
 using OpenTelemetry;
@@ -197,4 +197,4 @@ The [samples repo](https://github.com/blehnen/DotNetWorkQueue.Samples) includes 
 
 ##### Disabling metrics
 
-If you don't configure an OpenTelemetry exporter, metrics are still recorded internally but the overhead from `System.Diagnostics.Metrics` instrumentation alone is negligible.
+If you do not configure an OpenTelemetry exporter, the library still records metrics internally. The overhead of the `System.Diagnostics.Metrics` instrumentation alone is negligible.

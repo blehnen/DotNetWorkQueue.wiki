@@ -1,6 +1,6 @@
 #### Job Scheduler Time settings
 
-You may inject time providers from any transport into a scheduler or into a transport of another type.
+You can inject time providers from any transport into a scheduler or into a transport of another type.
 
 [**Scheduler**]
 
@@ -42,8 +42,8 @@ private static void SetRedisOption(IContainer container)
 
 [**Consumers**]
 
-If injecting a time provider into a scheduler, you might want the same time provider added to the consumers. This can be done the exact same way, except on a QueueContainer instead of a JobSchedulerContainer.
+If you inject a time provider into a scheduler, you might want to add the same time provider to the consumers. Do this the same way, but on a QueueContainer instead of a JobSchedulerContainer.
 
-Note that you can inject a time provider from one transport into another. For instance, you could make a redis queue obtain it's time from a SQL server instance.
+You can inject a time provider from one transport into another. For instance, you could make a redis queue get its time from a SQL server instance.
 
-The only thing to keep in mind is that the container that created the time provider must stay alive / in scope. If it's disposed or goes out of scope before the consumer has finished running, errors will be thrown when the time factory is accessed.
+The only thing to keep in mind is that the container that created the time provider must stay alive and in scope. If it is disposed or goes out of scope before the consumer finishes running, errors are thrown when the time factory is accessed.

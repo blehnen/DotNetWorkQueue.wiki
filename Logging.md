@@ -1,8 +1,8 @@
 #### Logging
 
-[Microsoft.Extensions.Logging.Abstractions](https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions) is used for the logging abstraction.
+DotNetWorkQueue uses [Microsoft.Extensions.Logging.Abstractions](https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions) for the logging abstraction.
 
-No logger is explicitly created; the queue uses the Null logger if nothing is set by the caller. If you want logging you need to inject your instance of ILoggerFactory as a singleton.
+The queue does not create a logger explicitly. If the caller does not set a logger, the queue uses the Null logger. If you want logging, you need to inject your instance of ILoggerFactory as a singleton.
 
 Here is a simple serilog example
 
@@ -27,11 +27,11 @@ var loggerFactory = LoggerFactory.Create(builder =>
 container.Register<ILoggerFactory>(() => loggerFactory, LifeStyles.Singleton);
 ```
 
-The integration tests uses a custom log provider to log errors - it can be found [Here](https://github.com/blehnen/DotNetWorkQueue/blob/master/Source/DotNetWorkQueue.IntegrationTests.Shared/LoggerShared.cs)
+The integration tests use a custom log provider to log errors. You can find it [Here](https://github.com/blehnen/DotNetWorkQueue/blob/master/Source/DotNetWorkQueue.IntegrationTests.Shared/LoggerShared.cs)
 
 ##### Message ID logging scope
 
-When a message handler runs, `MessageId` and `CorrelationId` are automatically pushed into the `ILogger` scope. Any logging you do inside your handler carries these values with no extra configuration.
+When a message handler runs, the consumer automatically pushes `MessageId` and `CorrelationId` into the `ILogger` scope. Any logging you do inside your handler carries these values with no extra configuration.
 
 ```csharp
 consumer.Start<MyMessage>((message, notification) =>
@@ -42,6 +42,6 @@ consumer.Start<MyMessage>((message, notification) =>
 }, notifications);
 ```
 
-This works with any structured logging provider (Serilog, NLog, etc.). You can query your log backend by message ID to see all logs for a specific message, no extra code needed.
+This works with any structured logging provider (Serilog, NLog, etc.). You can query your log backend by message ID to see all logs for a specific message. You do not need extra code for this.
 
-Always on, no configuration required.
+The logging scope is always on and needs no configuration.

@@ -1,10 +1,10 @@
 #### Redis Poison Messages
 
-By default, the Redis transport stores poison messages inside another redis table. This is not ideal, as this consumes resources. However, the default transport has no other realistic options. You can override this behavior and move the bad messages to another storage system for analysis.
+By default, the Redis transport stores poison messages inside another redis table. This is not ideal, because it consumes resources. But the default transport has no other realistic options. You can override this behavior and move the bad messages to another storage system for analysis.
 
 - Create a new class to handle poison messages
 
-Here is a basic, working example. It will take poison messages and write them to the file system, and then remove the message from Redis.
+Here is a basic, working example. It writes poison messages to the file system and then removes each message from Redis.
 
 ```csharp
 public class MoveMessageToFileSystem : IReceivePoisonMessage
@@ -82,7 +82,7 @@ public class MoveMessageToFileSystem : IReceivePoisonMessage
 
 - Inject your new class into the queue container and replace the default implementation
 
-You replace default implementations of the interfaces as part of the queue container. Here is how you would inject the new class above.  The 'registerService' delegate lets you inject overrides or your own classes into the internal IoC container of the queue.  You do need to be careful to specify the correct lifetime. This can be found by looking at the base queue or transport init module. Most 'services' are singletons, in that a single instance handles multiple requests.
+You replace the default implementations of the interfaces through the queue container. The example below shows how to inject the new class above. The 'registerService' delegate lets you inject overrides or your own classes into the internal IoC container of the queue. You must be careful to specify the correct lifetime. To find it, look at the base queue or transport init module. Most 'services' are singletons: a single instance handles multiple requests.
 
 ```csharp
 var queueName = "example";

@@ -1,6 +1,6 @@
 #### SQL Server Transport
 
-The SQL server transport uses SQL tables to store messages. It supports the following features
+The SQL Server transport uses SQL tables to store messages. It supports the following features:
 
 - Delayed messages
 - Message expiration
@@ -10,7 +10,7 @@ The SQL server transport uses SQL tables to store messages. It supports the foll
 - User-defined metadata columns
 - Transactional, status-based, or FIFO processing
 
-The SQL transport requires that the queue be created before usage. This can be done manually, or via the queue creation classes.
+You must create the queue before you use the SQL Server transport. You can create it manually or with the queue creation classes.
 
 ###### Creating queues
 
@@ -85,7 +85,7 @@ To enqueue a queue message inside your own business transaction (transactional o
 
 [**Using a Schema other than 'dbo'**]
 
-'dbo' is the default schema that a queue will be created and then accessed in. You may specifiy a different schema on the connection properties; this same schema must be set whenever you access the queue.
+By default, the transport creates and accesses the queue in the 'dbo' schema. You can specify a different schema on the connection properties. If you do, you must set the same schema each time you access the queue.
 
 ```csharp
 var queueName = "testing";
@@ -112,7 +112,7 @@ using (var queueContainer = new QueueContainer<SqlServerMessageQueueInit>())
 }
 ```
 
-The above will use a schema named 'test1' instead of 'dbo'.
+This example uses a schema named 'test1' instead of 'dbo'.
 
 ###### Full samples
 
